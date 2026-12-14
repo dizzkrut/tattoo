@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Art — тату в Астане, работы и запись</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Работы по стилям, цены и запись на сеанс онлайн.">
+<meta property="og:title" content="Dream Art — тату в Астане, работы и запись">
+<meta property="og:image" content="https://dizzkrut.github.io/tattoo/img/artist.jpg">
+<meta property="og:description" content="Работы по стилям, цены и запись на сеанс онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121112; --bg2:#1a181a; --card:#201e20; --ink:#f3ede6; --muted:#a59d95; --line:#322e30;
+  --acc:#d9483b; --acc-d:#b93a2f; --soft:#3a2321; --free:#1f2e22; --busy:#3a2523;
+  --green:#25d366; --r:18px; --sh:0 16px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Onest,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:var(--ink)}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.demo{background:#2b2440;font-size:13px;color:#d9d0f5;text-align:center;padding:7px 12px}
+.switch{display:flex;justify-content:center;gap:6px;padding:8px;background:#000}
+.switch button{color:#a59d95;padding:7px 14px;border-radius:10px;font-size:14px;font-weight:600}
+.switch button.on{background:var(--ink);color:#121112}
+header{position:sticky;top:0;z-index:20;background:rgba(18,17,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;height:62px}
+.logo{font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;transition:background .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-d)}
+.btn.soft{background:var(--soft);color:#ffb3aa}
+.btn.ghost{border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff8f84;outline-offset:2px}
+@media(max-width:820px){.links{display:none}.nav .btn.soft{margin-left:auto}}
+@media(max-width:480px){.nav .btn.soft{padding:10px 14px;font-size:14px}}
+
+.hero{padding:30px 0 44px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);margin-bottom:16px}
+h1{font-size:44px;line-height:1.06;letter-spacing:-.02em;font-weight:800;margin-bottom:14px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:22px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-img{border-radius:24px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/4.2}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;max-width:480px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--muted)}
+.trust b{display:block;font-size:15px;color:var(--ink)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}h1{font-size:33px}.hero-img{order:-1;aspect-ratio:4/3.4}}
+
+section{padding:40px 0}
+h2{font-size:30px;letter-spacing:-.01em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--ink);color:#121112;border-color:var(--ink)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.work .ph{aspect-ratio:3/3.4;overflow:hidden;position:relative}
+.work .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.work:hover .ph img{transform:scale(1.04)}
+.work .tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.work .body{padding:12px 14px 14px}
+.work h3{font-size:16px;margin-bottom:2px}
+.work .meta{font-size:13px;color:var(--muted)}
+.work .pr{font-weight:800;margin-top:6px}
+@media(max-width:900px){.works{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.works{grid-template-columns:1fr 1fr;gap:10px}.work .body{padding:10px}.work h3{font-size:14px}}
+
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:18px}
+.lb.on{display:flex}
+.lb-box{background:var(--card);border-radius:20px;overflow:hidden;max-width:820px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;max-height:92vh}
+.lb-box img{width:100%;height:100%;object-fit:cover;max-height:92vh}
+.lb-info{padding:22px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.lb-x{position:absolute;right:18px;top:14px;color:#fff;font-size:30px;line-height:1}
+@media(max-width:700px){.lb-box{grid-template-columns:1fr}.lb-box img{max-height:46vh}}
+
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel > *{min-width:0}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.opt{padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;font-weight:600;text-align:left}
+.opt small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.opt.on{border-color:var(--acc);background:var(--soft)}
+.total{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.note{font-size:13px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+
+.book{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.book > *{min-width:0}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.day{flex:0 0 auto;min-width:66px;padding:9px 8px;border-radius:12px;border:1.5px solid var(--line);text-align:center;font-size:13px}
+.day b{display:block;font-size:17px}
+.day.on{border-color:var(--acc);background:var(--soft)}
+.day.full{opacity:.4}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.slot{padding:11px 6px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:15px;background:var(--free)}
+.slot.busy{background:var(--busy);color:#8a6d69;text-decoration:line-through;cursor:not-allowed}
+.slot.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.fld{display:block;margin-bottom:10px}
+.fld span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);font-size:15px}
+.fld textarea{min-height:76px;resize:vertical}
+.ref{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.ref img{width:54px;height:54px;object-fit:cover;border-radius:10px}
+.pay{background:var(--bg2);border:1px dashed #5a4a48;border-radius:14px;padding:14px;margin:6px 0 14px;font-size:14px}
+.pay b{color:#ffb3aa}
+.ok{display:none;text-align:center;padding:24px 8px}
+.ok.on{display:block}
+.ok .big{font-size:44px}
+.steps{list-style:none;text-align:left;margin:14px auto;max-width:380px;display:grid;gap:8px}
+.steps li{background:var(--bg2);border-radius:12px;padding:10px 12px;font-size:14px}
+@media(max-width:860px){.book{grid-template-columns:1fr}.slots{grid-template-columns:repeat(4,1fr)}}
+
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--muted);margin-top:8px;font-size:15px}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+.about .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--muted)}
+.facts b{display:block;font-size:18px;color:var(--ink)}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.contacts .ph{border-radius:var(--r);overflow:hidden;min-height:240px}
+.contacts .ph img{width:100%;height:100%;object-fit:cover}
+#contactList div{padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.contacts{grid-template-columns:1fr}}
+footer{padding:26px 0 90px;color:var(--muted);font-size:13px;text-align:center}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--green);color:#fff;border-radius:999px;padding:13px 18px;font-weight:700;box-shadow:var(--sh)}
+
+/* Кабинет мастера */
+#admin{display:none;padding:26px 0 60px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi b{display:block;font-size:26px;margin-top:4px}
+.kpi small{color:#7fd18b;font-size:12px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.tblw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:22px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{color:var(--muted);font-weight:600;font-size:13px}
+.tbl tr.new td{background:#2a1f1e}
+.st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.st.paid{background:#1f3a25;color:#8fe39c}
+.st.wait{background:#3d3420;color:#f0cd7a}
+.load{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-bottom:22px}
+.load div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;color:var(--muted)}
+.load b{display:block;font-size:15px;color:var(--ink)}
+.load .l3{background:#4a2420}.load .l2{background:#3a2a22}.load .l1{background:#262a22}
+@media(max-width:760px){.load{grid-template-columns:repeat(7,1fr)}}
+h3.sec{font-size:19px;margin:6px 0 10px}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar">Демо-версия сайта. Фото, цены и факты — пример, подставим ваши.</div>
+<div class="switch"><button class="on" id="swSite" onclick="setMode(false)">Сайт для клиентов</button><button id="swAdm" onclick="setMode(true)">Кабинет мастера</button></div>
+
+<div id="site">
+<header><div class="wrap nav">
+  <div class="logo" id="logoName">Тату-студия</div>
+  <nav class="links"><a href="#works">Работы</a><a href="#about">О мастере</a><a href="#price">Цены</a><a href="#book">Запись</a><a href="#faq">Уход</a></nav>
+  <a class="btn soft" href="#book">Записаться</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="kicker" id="kicker">Тату-студия в Астане</div>
+    <h1>Тату, которое <em>хочется показывать</em></h1>
+    <p class="lead">Посмотрите работы по стилям, посчитайте примерную цену и выберите свободное время для сеанса — без долгой переписки в директе.</p>
+    <div class="cta"><a class="btn pri" href="#book">Выбрать время</a><a class="btn ghost" href="#works">Смотреть работы</a></div>
+    <div class="trust">
+      <div><b>Эскиз</b>под вашу идею</div>
+      <div><b>Стерильно</b>одноразовые иглы</div>
+      <div><b>Коррекция</b>бесплатно</div>
+    </div>
+  </div>
+  <div class="hero-img"><img src="../img/artist.jpg" alt="Мастер делает татуировку"></div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2>Работы</h2>
+  <p class="sub">Нажмите на работу, чтобы посмотреть ближе и записаться на похожую.</p>
+  <div class="chips" id="chips"></div>
+  <div class="works" id="worksGrid"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div class="ph"><img src="../img/studio.jpg" alt="Студия" loading="lazy"></div>
+  <div>
+    <h2>О мастере</h2>
+    <p class="sub">Тату остаётся на всю жизнь, поэтому важно, кому вы доверяете кожу.</p>
+    <div class="facts">
+      <div><b>7+ лет</b>в тату</div>
+      <div><b>1000+</b>работ</div>
+      <div><b>Стерильно</b>одноразовые иглы и плёнки</div>
+      <div><b>Официально</b>ИП, оплата Kaspi</div>
+    </div>
+    <p class="note" style="margin:14px 0">Можно прийти просто с идеей — эскиз нарисуем вместе. Перед сеансом согласуем размер и место, после — памятка по уходу и бесплатная коррекция.</p>
+    <a class="btn ghost" id="revBtn" href="#" target="_blank" rel="noopener">Отзывы в 2ГИС</a>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>Сколько стоит</h2>
+  <p class="sub">Цена зависит от размера, места и сложности. Это ориентир — точную сумму мастер скажет после эскиза.</p>
+  <div class="calc">
+    <div class="panel">
+      <div class="lbl">Размер</div><div class="opts" id="optSize"></div>
+      <div class="lbl">Цвет</div><div class="opts" id="optColor"></div>
+    </div>
+    <div class="panel">
+      <div class="note">Примерно</div>
+      <div class="total" id="calcTotal">—</div>
+      <div class="note" id="calcTime"></div>
+      <div style="margin:14px 0">
+        <div class="row"><span>Эскиз</span><b>бесплатно</b></div>
+        <div class="row"><span>Предоплата для брони</span><b id="calcPre"></b></div>
+        <div class="row"><span>Коррекция через месяц</span><b>бесплатно</b></div>
+        <div class="row"><span>Kaspi Red / рассрочка</span><b>можно</b></div>
+      </div>
+      <a class="btn pri" style="width:100%" href="#book" onclick="useCalc()">Записаться с этим размером</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <h2>Запись на сеанс</h2>
+  <p class="sub">Свободное время видно сразу. Бронь подтверждается предоплатой — она входит в стоимость.</p>
+  <div class="book">
+    <div class="panel">
+      <div class="lbl">День</div><div class="days" id="days"></div>
+      <div class="lbl">Время начала</div><div class="slots" id="slots"></div>
+      <div class="note" id="slotNote"></div>
+    </div>
+    <div class="panel">
+      <div id="form">
+        <label class="fld"><span>Идея</span><textarea id="fIdea" placeholder="Например: тонкие цветы на предплечье, 10 см"></textarea></label>
+        <label class="ref"><input type="file" id="fRef" accept="image/*" style="display:none"><span class="btn ghost" style="padding:9px 14px">Прикрепить референс</span><span id="refName">необязательно</span></label>
+        <label class="fld"><span>Имя</span><input id="fName" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label class="fld"><span>Телефон</span><input id="fPhone" type="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+        <div class="pay" id="payBox"></div>
+        <button class="btn pri" style="width:100%" id="sendBtn" onclick="sendBooking()">Забронировать</button>
+        <p class="note" style="margin-top:8px">Заявка придёт мастеру, а вам откроется WhatsApp с текстом брони.</p>
+      </div>
+      <div class="ok" id="ok">
+        <div class="big">🖤</div>
+        <h3 style="font-size:22px;margin:6px 0">Заявка отправлена</h3>
+        <p class="note" id="okText"></p>
+        <ol class="steps">
+          <li>1. Мастер <span id="okWho"></span> подтвердит время в WhatsApp</li>
+          <li>2. Предоплата по Kaspi — время закрепляется за вами</li>
+          <li>3. Эскиз согласуем до сеанса</li>
+        </ol>
+        <button class="btn ghost" onclick="resetForm()">Новая запись</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Перед сеансом и после</h2>
+  <p class="sub">Ответы на частые вопросы — чтобы не спрашивать в директе.</p>
+  <div class="faq">
+    <details open><summary>Как подготовиться к сеансу?</summary><p>Выспитесь и поешьте. За сутки — без алкоголя. Наденьте удобную одежду, которая открывает место татуировки.</p></details>
+    <details><summary>Больно ли?</summary><p>Зависит от места. Предплечье и плечо — терпимо, рёбра и стопа — чувствительнее. Делаем перерывы, когда нужно.</p></details>
+    <details><summary>Как ухаживать после?</summary><p>Первые дни — плёнка и мазь по схеме мастера. Не загорать и не ходить в баню 2–3 недели. Памятку пришлём в WhatsApp.</p></details>
+    <details><summary>Можно перенести запись?</summary><p>Да, предупредите за сутки — предоплата перейдёт на новую дату.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap contacts">
+  <div class="panel">
+    <h2 id="fName2">Тату-студия</h2>
+    <div id="contactList" style="margin:10px 0 16px"></div>
+    <div class="cta"><a class="btn pri" id="waBtn" href="#">Написать в WhatsApp</a><a class="btn ghost" id="gisBtn" href="#" target="_blank" rel="noopener">Маршрут в 2ГИС</a></div>
+  </div>
+  <div class="ph"><img src="../img/blackwork.jpg" alt="Работа мастера" loading="lazy"></div>
+</div></section>
+<footer>Демо-сайт · сделан под вашу студию · фото сгенерированы для примера</footer>
+<a class="fab" id="fab" href="#">WhatsApp</a>
+</div>
+
+<div id="admin"><div class="wrap">
+  <h2>Кабинет мастера</h2>
+  <p class="sub">Все записи, предоплаты и клиенты в одном месте. Это видит только мастер.</p>
+  <div class="kpis">
+    <div class="kpi"><span>Сеансов в этом месяце</span><b id="kSes"></b><small>с сайта и директа</small></div>
+    <div class="kpi"><span>Выручка за месяц</span><b id="kRev"></b><small>по записям</small></div>
+    <div class="kpi"><span>Предоплаты получены</span><b id="kPre"></b><small id="kPreN"></small></div>
+    <div class="kpi"><span>Неявок</span><b>0</b><small>бронь с предоплатой</small></div>
+  </div>
+  <h3 class="sec">Загрузка на 14 дней</h3>
+  <div class="load" id="load"></div>
+  <h3 class="sec">Ближайшие сеансы</h3>
+  <div class="tblw"><table class="tbl"><thead><tr><th>Дата</th><th>Время</th><th>Клиент</th><th>Идея</th><th>Сумма</th><th>Предоплата</th></tr></thead><tbody id="tSes"></tbody></table></div>
+  <h3 class="sec">Клиенты</h3>
+  <div class="tblw"><table class="tbl"><thead><tr><th>Клиент</th><th>Телефон</th><th>Сеансов</th><th>Последний</th><th>Сумма</th></tr></thead><tbody id="tCli"></tbody></table></div>
+</div></div>
+
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <button class="lb-x" onclick="closeLb()" aria-label="Закрыть">×</button>
+  <div class="lb-box"><img id="lbImg" alt=""><div class="lb-info" id="lbInfo"></div></div>
+</div>
+
+<script>
+var CONFIG = /*CONFIG_START*/{
+  name: "Dream Art",
+  wa: "77074531319",
+  phone: "+7 707 453 13 19",
+  instagram: "dream.art.tattoo",
+  address: "улица Алексея Петрова, 10",
+  rating: "4,3",
+  reviews: "18 оценок",
+  gis: "https://2gis.kz/astana/firm/70000001115004450",
+  demo: true
+}/*CONFIG_END*/;
+
+// Стили и работы (фото — пример)
+var STYLES = ['Все','Fine line','Реализм','Япония','Минимализм','Олд скул','Блэкворк'];
+var WORKS = [
+  {img:'../img/fineline.jpg', style:'Fine line', title:'Букет полевых цветов', place:'Предплечье', size:'12 см', hours:3, price:45000},
+  {img:'../img/realism.jpg', style:'Реализм', title:'Портрет льва', place:'Плечо', size:'20 см', hours:7, price:120000},
+  {img:'../img/japan.jpg', style:'Япония', title:'Карп кои и волны', place:'Рука', size:'рукав', hours:9, price:150000},
+  {img:'../img/minimal.jpg', style:'Минимализм', title:'Горы и луна', place:'Запястье', size:'5 см', hours:1, price:15000},
+  {img:'../img/oldschool.jpg', style:'Олд скул', title:'Ласточка и роза', place:'Икра', size:'14 см', hours:4, price:55000},
+  {img:'../img/blackwork.jpg', style:'Блэкворк', title:'Мандала-орнамент', place:'Спина', size:'25 см', hours:8, price:130000}
+];
+var SIZES = [
+  {name:'Мини', hint:'до 5 см', base:15000, hours:'около 1 часа'},
+  {name:'Маленькая', hint:'до 10 см', base:20000, hours:'1–2 часа'},
+  {name:'Средняя', hint:'до 15 см', base:35000, hours:'2–4 часа'},
+  {name:'Большая', hint:'до 25 см', base:50000, hours:'4–7 часов'},
+  {name:'Рукав / спина', hint:'несколько сеансов', base:200000, hours:'3–5 сеансов'}
+];
+var CSTYLE = [
+  {name:'Линии / минимализм', k:1},
+  {name:'Fine line', k:1.1},
+  {name:'Блэкворк / графика', k:1.2},
+  {name:'Реализм', k:1.4}
+];
+var CCOLOR = [{name:'Чёрно-белая', add:0},{name:'Цветная', add:0.2}];
+var PREPAY = 5000;
+var SLOTS = [11, 14, 17, 20];
+
+var calc = {size:2, style:1, color:0};
+var styleFilter = 'Все';
+var today = new Date(); today.setHours(0,0,0,0);
+var sel = {day:0, slot:null};
+
+function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ') + ' ₸'; }
+function hh(h){ return String(h).padStart(2,'0') + ':00'; }
+function dname(d){ var n = Math.round((d - today)/86400000); return n === 0 ? 'Сегодня' : n === 1 ? 'Завтра' : d.toLocaleDateString('ru-RU',{weekday:'short'}); }
+function dlong(d){ return d.toLocaleDateString('ru-RU',{day:'numeric', month:'long'}); }
+function waLink(text){ return 'https://wa.me/' + CONFIG.wa + (text ? '?text=' + encodeURIComponent(text) : ''); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+// Пример записей: всегда одинаковый относительно сегодняшнего дня
+var CLIENTS = ['Айгерим','Данияр','Мадина','Арман','Камила','Ерлан','Алина','Тимур','Жанна','Руслан','Дина','Санжар'];
+var IDEAS = ['Цветы, fine line','Надпись на ключице','Лев, реализм','Горы, минимализм','Кои, полурукав','Орнамент на спине','Ласточка, олд скул','Луна и звёзды'];
+var SEED = [];
+(function(){
+  var r = 7;
+  function rnd(){ r = (r * 9301 + 49297) % 233280; return r / 233280; }
+  for (var d = -20; d < 14; d++) {
+    SLOTS.forEach(function(h){
+      var p = d < 0 ? 0.4 : d < 3 ? 0.5 : d < 7 ? 0.35 : 0.2;
+      if (rnd() < p) {
+        var c = Math.floor(rnd() * CLIENTS.length), i = Math.floor(rnd() * IDEAS.length);
+        SEED.push({client:CLIENTS[c], phone:'+7 70' + (1 + c % 8) + ' ' + (300 + c * 37) + ' ' + (10 + c * 7) + ' ' + (20 + c * 3), date:addDays(today, d), start:h, idea:IDEAS[i], price:[25000,45000,60000,80000,120000][Math.floor(rnd()*5)], paid: d < 0 || rnd() < 0.8});
+      }
+    });
+  }
+})();
+var STORE = 'tattoo-demo-' + CONFIG.wa;
+function allSessions(){
+  var list = SEED.slice();
+  JSON.parse(localStorage.getItem(STORE) || '[]').forEach(function(b){ list.push({client:b.client, phone:b.phone, date:new Date(b.date), start:b.start, idea:b.idea, price:b.price, paid:false, isNew:true}); });
+  return list;
+}
+function busySlots(date){
+  var t = date.getTime(), out = {};
+  allSessions().forEach(function(s){ if (s.date.getTime() === t) out[s.start] = true; });
+  var now = new Date();
+  if (t === today.getTime()) SLOTS.forEach(function(h){ if (h <= now.getHours()) out[h] = true; });
+  return out;
+}
+
+// Портфолио
+function renderWorks(){
+  document.getElementById('chips').innerHTML = STYLES.map(function(s){
+    return '<button class="chip' + (s === styleFilter ? ' on' : '') + '" onclick="styleFilter=\'' + s + '\';renderWorks()">' + s + '</button>';
+  }).join('');
+  document.getElementById('worksGrid').innerHTML = WORKS.map(function(w, i){
+    if (styleFilter !== 'Все' && w.style !== styleFilter) return '';
+    return '<button class="work" onclick="openLb(' + i + ')"><div class="ph"><img src="' + w.img + '" alt="' + esc(w.title) + '" loading="lazy"><span class="tag">' + w.style + '</span></div>' +
+      '<div class="body"><h3>' + esc(w.title) + '</h3><div class="meta">' + w.place + ' · ' + w.size + ' · ' + w.hours + ' ч</div><div class="pr">от ' + fmt(w.price) + '</div></div></button>';
+  }).join('');
+}
+function openLb(i){
+  var w = WORKS[i];
+  document.getElementById('lbImg').src = w.img;
+  document.getElementById('lbInfo').innerHTML = '<span class="note">' + w.style + '</span><h3 style="font-size:22px">' + esc(w.title) + '</h3>' +
+    '<div class="row"><span>Место</span><b>' + w.place + '</b></div><div class="row"><span>Размер</span><b>' + w.size + '</b></div>' +
+    '<div class="row"><span>Время работы</span><b>' + w.hours + ' ч</b></div><div class="row"><span>Цена</span><b>от ' + fmt(w.price) + '</b></div>' +
+    '<button class="btn pri" style="margin-top:8px" onclick="likeWork(' + i + ')">Хочу похожую</button>';
+  document.getElementById('lb').classList.add('on');
+}
+function closeLb(){ document.getElementById('lb').classList.remove('on'); }
+function likeWork(i){
+  var w = WORKS[i];
+  document.getElementById('fIdea').value = 'Хочу похожую: «' + w.title + '» (' + w.style + '), ' + w.place.toLowerCase() + ', ' + w.size;
+  closeLb(); location.hash = ''; location.hash = 'book';
+}
+
+// Калькулятор
+function calcPrice(){
+  var s = SIZES[calc.size];
+  return s.base * (1 + CCOLOR[calc.color].add);
+}
+function renderCalc(){
+  function opts(id, arr, key, hint){
+    document.getElementById(id).innerHTML = arr.map(function(o, i){
+      return '<button class="opt' + (calc[key] === i ? ' on' : '') + '" onclick="calc.' + key + '=' + i + ';renderCalc()">' + o.name + (hint && o.hint ? '<small>' + o.hint + '</small>' : '') + '</button>';
+    }).join('');
+  }
+  opts('optSize', SIZES, 'size', true);
+  opts('optColor', CCOLOR, 'color');
+  var p = calcPrice();
+  document.getElementById('calcTotal').textContent = 'от ' + fmt(Math.round(p / 1000) * 1000);
+  document.getElementById('calcTime').textContent = 'Время работы: ' + SIZES[calc.size].hours;
+  document.getElementById('calcPre').textContent = fmt(PREPAY);
+}
+function useCalc(){
+  var f = document.getElementById('fIdea');
+  if (!f.value) f.value = SIZES[calc.size].name + ' (' + SIZES[calc.size].hint + '), ' + CCOLOR[calc.color].name.toLowerCase();
+}
+
+// Запись
+function renderBook(){
+  var h = '';
+  for (var i = 0; i < 14; i++) {
+    var d = addDays(today, i), b = busySlots(d), free = SLOTS.filter(function(s){ return !b[s]; }).length;
+    h += '<button class="day' + (sel.day === i ? ' on' : '') + (free ? '' : ' full') + '" onclick="sel.day=' + i + ';sel.slot=null;renderBook()">' + dname(d) + '<b>' + d.getDate() + '</b>' + (free ? free + ' своб.' : 'занято') + '</button>';
+  }
+  document.getElementById('days').innerHTML = h;
+  var date = addDays(today, sel.day), busy = busySlots(date);
+  document.getElementById('slots').innerHTML = SLOTS.map(function(s){
+    if (busy[s]) return '<button class="slot busy" disabled>' + hh(s) + '</button>';
+    return '<button class="slot' + (sel.slot === s ? ' on' : '') + '" onclick="sel.slot=' + s + ';renderBook()">' + hh(s) + '</button>';
+  }).join('');
+  var free = SLOTS.filter(function(s){ return !busy[s]; }).length;
+  document.getElementById('slotNote').textContent = free ? 'Сеанс до 3 часов. Большие работы — на целый день, уточним в WhatsApp.' : 'На этот день всё занято — выберите другой.';
+  document.getElementById('payBox').innerHTML = sel.slot === null ? 'Выберите день и время' :
+    '<b>' + dname(date) + ', ' + dlong(date) + ' в ' + hh(sel.slot) + '</b><br>Предоплата ' + fmt(PREPAY) + ' по Kaspi — входит в стоимость тату.';
+  document.getElementById('sendBtn').disabled = sel.slot === null;
+}
+function sendBooking(){
+  var name = document.getElementById('fName').value.trim(), phone = document.getElementById('fPhone').value.trim(), idea = document.getElementById('fIdea').value.trim();
+  if (!name || phone.replace(/\D/g,'').length < 10) { alertField(!name ? 'fName' : 'fPhone'); return; }
+  var date = addDays(today, sel.day);
+  var mine = JSON.parse(localStorage.getItem(STORE) || '[]');
+  mine.push({client:name, phone:phone, date:date.toISOString(), start:sel.slot, idea:idea || 'Обсудим', price:Math.round(calcPrice() / 1000) * 1000});
+  localStorage.setItem(STORE, JSON.stringify(mine));
+  document.getElementById('okWho').textContent = CONFIG.name;
+  document.getElementById('okText').textContent = dname(date) + ', ' + dlong(date) + ' в ' + hh(sel.slot) + '. Идея: ' + (idea || 'обсудим');
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('ok').classList.add('on');
+  var text = 'Здравствуйте! Хочу записаться на тату: ' + dlong(date) + ' в ' + hh(sel.slot) + '.\nИдея: ' + (idea || 'обсудим') + '\nИмя: ' + name + ', ' + phone;
+  window.open(waLink(text), '_blank');
+  sel.slot = null; renderBook();
+}
+function alertField(id){ var f = document.getElementById(id); f.focus(); f.style.borderColor = 'var(--acc)'; setTimeout(function(){ f.style.borderColor = ''; }, 1500); }
+function resetForm(){ ['fIdea','fName','fPhone'].forEach(function(id){ document.getElementById(id).value = ''; }); document.getElementById('form').style.display = ''; document.getElementById('ok').classList.remove('on'); }
+document.getElementById('fRef').addEventListener('change', function(){
+  var f = this.files[0]; if (!f) return;
+  var n = document.getElementById('refName');
+  n.innerHTML = '<img src="' + URL.createObjectURL(f) + '" alt="">' + esc(f.name.slice(0, 24));
+  n.style.display = 'flex'; n.style.alignItems = 'center'; n.style.gap = '8px';
+});
+
+// Кабинет мастера
+function renderAdmin(){
+  var all = allSessions(), m = today.getMonth(), month = all.filter(function(s){ return s.date.getMonth() === m; });
+  document.getElementById('kSes').textContent = month.length;
+  document.getElementById('kRev').textContent = fmt(month.reduce(function(a, s){ return a + s.price; }, 0));
+  var up = all.filter(function(s){ return s.date >= today; });
+  var paid = up.filter(function(s){ return s.paid; });
+  document.getElementById('kPre').textContent = fmt(paid.length * PREPAY);
+  document.getElementById('kPreN').textContent = paid.length + ' из ' + up.length + ' будущих сеансов';
+  var h = '';
+  for (var i = 0; i < 14; i++) {
+    var d = addDays(today, i), n = all.filter(function(s){ return s.date.getTime() === d.getTime(); }).length;
+    h += '<div class="l' + Math.min(3, n) + '">' + dname(d) + '<b>' + d.getDate() + '</b>' + n + '/' + SLOTS.length + '</div>';
+  }
+  document.getElementById('load').innerHTML = h;
+  up.sort(function(a, b){ return a.date - b.date || a.start - b.start; });
+  document.getElementById('tSes').innerHTML = up.slice(0, 12).map(function(s){
+    return '<tr' + (s.isNew ? ' class="new"' : '') + '><td>' + dname(s.date) + ', ' + dlong(s.date) + '</td><td>' + hh(s.start) + '</td><td>' + esc(s.client) + (s.isNew ? ' 🆕' : '') + '</td><td>' + esc(s.idea) + '</td><td>' + fmt(s.price) + '</td><td>' +
+      (s.paid ? '<span class="st paid">получена</span>' : '<span class="st wait">ждём</span>') + '</td></tr>';
+  }).join('');
+  var cl = {};
+  all.forEach(function(s){
+    var c = cl[s.client] || (cl[s.client] = {phone:s.phone, n:0, last:s.date, sum:0});
+    c.n++; c.sum += s.price; if (s.date > c.last) c.last = s.date;
+  });
+  document.getElementById('tCli').innerHTML = Object.keys(cl).sort(function(a, b){ return cl[b].n - cl[a].n; }).map(function(k){
+    var c = cl[k];
+    return '<tr><td>' + esc(k) + (c.n > 1 ? ' ⭐' : '') + '</td><td>' + esc(c.phone) + '</td><td>' + c.n + '</td><td>' + dlong(c.last) + '</td><td>' + fmt(c.sum) + '</td></tr>';
+  }).join('');
+}
+function setMode(adm){
+  document.getElementById('site').style.display = adm ? 'none' : '';
+  document.getElementById('admin').style.display = adm ? 'block' : 'none';
+  document.getElementById('swSite').classList.toggle('on', !adm);
+  document.getElementById('swAdm').classList.toggle('on', adm);
+  if (adm) renderAdmin();
+  window.scrollTo(0, 0);
+}
+
+// Данные студии
+(function(){
+  document.getElementById('logoName').textContent = CONFIG.name;
+  document.getElementById('fName2').textContent = CONFIG.name;
+  document.title = CONFIG.name + ' — тату в Астане, работы и запись';
+  if (CONFIG.rating) document.getElementById('kicker').textContent = '⭐ ' + CONFIG.rating + (CONFIG.reviews ? ' · ' + CONFIG.reviews : '') + ' в 2ГИС';
+  var c = '<div>' + CONFIG.phone + '</div>';
+  if (CONFIG.instagram) c += '<div>Instagram: @' + CONFIG.instagram + '</div>';
+  if (CONFIG.address) c += '<div>' + CONFIG.address + '</div>';
+  document.getElementById('contactList').innerHTML = c;
+  document.getElementById('waBtn').href = waLink('Здравствуйте! Хочу записаться на тату');
+  document.getElementById('fab').href = waLink('Здравствуйте! Хочу записаться на тату');
+  var gis = CONFIG.gis || 'https://2gis.kz/astana/search/' + encodeURIComponent(CONFIG.name);
+  document.getElementById('revBtn').href = gis + (CONFIG.gis ? '/tab/reviews' : '');
+  document.getElementById('gisBtn').href = gis;
+  if (CONFIG.demo) document.getElementById('demoBar').textContent = 'Демо-версия сайта для ' + CONFIG.name + '. Фото, цены и факты — пример, подставим ваши.';
+})();
+// По умолчанию — первый день, где есть свободное время
+for (var i = 0; i < 14; i++) { var b = busySlots(addDays(today, i)); if (SLOTS.some(function(s){ return !b[s]; })) { sel.day = i; break; } }
+renderWorks(); renderCalc(); renderBook();
+</script>
+</body>
+</html>
