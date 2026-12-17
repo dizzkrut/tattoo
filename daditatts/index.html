@@ -165,6 +165,13 @@ footer{padding:26px 0 90px;color:var(--muted);font-size:13px;text-align:center}
 .load .l3{background:#4a2420}.load .l2{background:#3a2a22}.load .l1{background:#262a22}
 @media(max-width:760px){.load{grid-template-columns:repeat(7,1fr)}}
 h3.sec{font-size:19px;margin:6px 0 10px}
+.healed{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.healed figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.healed .ph{aspect-ratio:3/3.6;position:relative;overflow:hidden}
+.healed img{width:100%;height:100%;object-fit:cover}
+.healed .tag{position:absolute;left:10px;top:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px}
+.healed figcaption{padding:10px 14px 12px;font-weight:700;font-size:15px}
+@media(max-width:700px){.healed{grid-template-columns:1fr 1fr;gap:10px}.healed figcaption{font-size:14px;padding:9px 10px}}
 .price-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
 .price-main{background:var(--acc);color:#fff;border-radius:var(--r);padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .price-main .lbl,.price-main .note{color:rgba(255,255,255,.82);margin:0}
@@ -224,7 +231,7 @@ section[id]{scroll-margin-top:64px}
 <div id="site">
 <header><div class="wrap nav">
   <div class="logo" id="logoName">Тату-студия</div>
-  <nav class="links"><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#prepay">Предоплата</a><a href="#care">Уход</a><a href="#about">О мастере</a><a href="#book">Запись</a><a href="#faq">Вопросы</a></nav>
+  <nav class="links"><a href="#works">Работы</a><a href="#healed">Зажившие</a><a href="#prices">Цены</a><a href="#prepay">Предоплата</a><a href="#care">Уход</a><a href="#about">О мастере</a><a href="#book">Запись</a><a href="#faq">Вопросы</a></nav>
   <a class="btn soft" href="#book">Записаться</a>
 </div></header>
 
@@ -248,6 +255,19 @@ section[id]{scroll-margin-top:64px}
   <p class="sub">Нажмите на работу, чтобы посмотреть ближе и записаться на похожую.</p>
   <div class="chips" id="chips"></div>
   <div class="works" id="worksGrid"></div>
+</div></section>
+
+<section id="healed"><div class="wrap">
+  <h2>Зажившие работы</h2>
+  <p class="sub">Так работы выглядят после заживления — фото из сторис «Зажившие TATTOO».</p>
+  <div class="healed">
+    <figure><div class="ph"><img src="img/healed-dragon.jpg" style="object-position:50% 0%" alt="Дракон — зажившая тату" loading="lazy"><span class="tag">Через месяц</span></div><figcaption>Дракон</figcaption></figure>
+    <figure><div class="ph"><img src="img/healed-skull-spider.jpg" alt="Паук с черепом — зажившая тату" loading="lazy"><span class="tag">Зажило</span></div><figcaption>Паук с черепом</figcaption></figure>
+    <figure><div class="ph"><img src="img/healed-spider.jpg" alt="Паук-сигил — зажившая тату" loading="lazy"><span class="tag">Зажило</span></div><figcaption>Паук-сигил</figcaption></figure>
+    <figure><div class="ph"><img src="img/healed-snake-dragon.jpg" alt="Дракон-змей — зажившая тату" loading="lazy"><span class="tag">Зажило</span></div><figcaption>Дракон-змей</figcaption></figure>
+    <figure><div class="ph"><img src="img/healed-mini-dragons.jpg" style="object-position:50% 15%" alt="Мини-драконы — зажившая тату" loading="lazy"><span class="tag">Зажило</span></div><figcaption>Мини-драконы</figcaption></figure>
+    <figure><div class="ph"><img src="img/healed-butterflies.jpg" alt="Две бабочки — зажившая тату" loading="lazy"><span class="tag">Зажило</span></div><figcaption>Две бабочки</figcaption></figure>
+  </div>
 </div></section>
 
 <section id="prices"><div class="wrap">
