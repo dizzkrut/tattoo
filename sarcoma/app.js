@@ -48,21 +48,24 @@ function renderWorks() {
   }).join('');
 }
 
+// Эскизы из её актуального designs (снимки сторис лежат в img/st).
+// Новые сверху; после C.designs.shown остальные прячутся до «показать ещё».
+function sketch(name) { return 'img/st/' + name + '.webp'; }
+
 function renderDesigns() {
   return C.designs.items.map(function (d, i) {
+    var more = i >= C.designs.shown ? ' more' : '';
     var label = C.designs.statuses[d.status];
-    var cross = d.status === 'taken'
-      ? '<svg class="cross" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 10 Q50 55 90 92"/><path d="M88 8 Q48 50 10 90"/></svg>'
-      : '';
-    var hold = d.status === 'hold' ? '<span class="hold">бронь</span>' : '';
-    var btn = d.status === 'free'
-      ? '<button type="button" class="btn btn-red want" data-design="' + esc(d.name) + '">хочу этот</button>'
-      : '';
-    return '<li class="design is-' + d.status + '">' +
+    // Кнопка заявки: для свободного эскиза и для флеш-листа (там надо указать номер)
+    var btn = '';
+    if (d.status === 'free') btn = '<button type="button" class="btn btn-red want" data-design="' + esc(d.name) + '" data-kind="free">хочу этот</button>';
+    if (d.status === 'flash') btn = '<button type="button" class="btn want" data-design="' + esc(d.name) + '" data-kind="flash">хочу с этого листа</button>';
+    return '<li class="design is-' + d.status + more + '">' +
       '<span class="num">' + (i + 1) + '.</span>' +
-      '<div class="design-pic"><img src="' + thumb(d.img) + '" alt="Эскиз ' + esc(d.name) + '" loading="lazy" width="560" height="420">' + cross + hold + '</div>' +
+      '<button type="button" class="design-pic" data-i="' + i + '" aria-label="Открыть эскиз ' + esc(d.name) + '">' +
+      '<img src="' + sketch(d.img) + '" alt="Эскиз ' + esc(d.name) + '" loading="lazy" width="517" height="770"></button>' +
       '<p class="design-name">' + esc(d.name) + '</p>' +
-      '<p class="design-status">• ' + esc(label) + ' •</p>' + btn +
+      '<p class="design-status">• ' + esc(label) + ' •' + (d.note ? ' <span>' + esc(d.note) + '</span>' : '') + '</p>' + btn +
       '</li>';
   }).join('');
 }
@@ -150,33 +153,46 @@ if (typeof document !== 'undefined') {
     initBooking();
   }
 
-  // «показать ещё» в работах
+  // «показать ещё»: кнопка раскрывает спрятанные карточки своего раздела
   function initMore() {
-    var btn = $('#more');
-    if (!btn) return;
-    if (!$$('.work.more').length) { btn.hidden = true; return; }
-    btn.addEventListener('click', function () {
-      $$('.work.more').forEach(function (li) { li.classList.remove('more'); });
-      btn.hidden = true;
+    [['#more', '.work.more'], ['#more-designs', '.design.more']].forEach(function (p) {
+      var btn = $(p[0]);
+      if (!btn) return;
+      if (!$$(p[1]).length) { btn.hidden = true; return; }
+      btn.addEventListener('click', function () {
+        $$(p[1]).forEach(function (li) { li.classList.remove('more'); });
+        btn.hidden = true;
+      });
     });
   }
 
-  // Просмотр работы во весь экран: стрелки, свайп, Esc
+  // Просмотр во весь экран: работы или эскизы. Стрелки, свайп, Esc
   function initLightbox() {
     var box = $('#lightbox'), img = $('#lb-img'), name = $('#lb-name'), note = $('#lb-note'), count = $('#lb-count');
-    var cur = 0, lastFocus = null;
+    var cur = 0, lastFocus = null, list = [];
+
+    // Приводим работы и эскизы к одному виду: картинка, название, подпись
+    var sets = {
+      works: C.works.map(function (w) {
+        return { src: full(w.img), name: w.name, note: [w.note, w.date].filter(Boolean).join(' · '), alt: 'Тату ' + w.name };
+      }),
+      designs: C.designs.items.map(function (d) {
+        return { src: sketch(d.img), name: d.name, note: [C.designs.statuses[d.status], d.note].filter(Boolean).join(' · '), alt: 'Эскиз ' + d.name };
+      })
+    };
 
     function show(i) {
-      cur = (i + C.works.length) % C.works.length;
-      var w = C.works[cur];
-      img.src = full(w.full || w.img);
-      img.alt = 'Тату ' + w.name;
-      name.textContent = w.name;
-      note.textContent = [w.note, w.date].filter(Boolean).join(' · ');
-      count.textContent = (cur + 1) + ' / ' + C.works.length;
+      cur = (i + list.length) % list.length;
+      var it = list[cur];
+      img.src = it.src;
+      img.alt = it.alt;
+      name.textContent = it.name;
+      note.textContent = it.note;
+      count.textContent = (cur + 1) + ' / ' + list.length;
     }
-    function open(i) {
+    function open(set, i) {
       lastFocus = document.activeElement;
+      list = sets[set];
       show(i);
       box.hidden = false;
       document.body.classList.add('lock');
@@ -189,7 +205,10 @@ if (typeof document !== 'undefined') {
     }
 
     $$('.work-btn').forEach(function (b) {
-      b.addEventListener('click', function () { open(+b.getAttribute('data-i')); });
+      b.addEventListener('click', function () { open('works', +b.getAttribute('data-i')); });
+    });
+    $$('.design-pic').forEach(function (b) {
+      b.addEventListener('click', function () { open('designs', +b.getAttribute('data-i')); });
     });
     $('#lb-close').addEventListener('click', close);
     $('#lb-prev').addEventListener('click', function () { show(cur - 1); });
@@ -243,8 +262,13 @@ if (typeof document !== 'undefined') {
     $$('.want').forEach(function (b) {
       b.addEventListener('click', function () {
         var name = b.getAttribute('data-design');
-        openSheet('• эскиз ' + name + ' •',
-          'привет! хочу свободный эскиз «' + name + '».\nместо на теле: \nкогда удобно: ');
+        if (b.getAttribute('data-kind') === 'flash') {
+          openSheet('• лист ' + name + ' •',
+            'привет! хочу эскиз с листа «' + name + '», номер: \nместо на теле: \nкогда удобно: ');
+        } else {
+          openSheet('• эскиз ' + name + ' •',
+            'привет! хочу свободный эскиз «' + name + '».\nместо на теле: \nкогда удобно: ');
+        }
       });
     });
     $('#sheet-copy').addEventListener('click', function () { copy(sheetText.value); });

@@ -58,16 +58,33 @@
   "worksShown": 8,
 
   "designs": {
-    "note": "свободный эскиз бьётся один раз. занятые перечёркиваю.",
+    "note": "свободный эскиз бьётся один раз. на флеш-листах занятые перечёркнуты красным. нажми, чтобы рассмотреть.",
+    "shown": 8,
     "items": [
-      { "img": "skin", "name": "skin.png", "status": "free" },
-      { "img": "sketchbook2", "name": "two faces", "status": "hold" },
-      { "img": "someshit2", "name": "white noise", "status": "taken" }
+      { "img": "18", "name": "teeth.png", "status": "free" },
+      { "img": "17", "name": "hand.png", "status": "free" },
+      { "img": "16", "name": "schoolgirl.png", "status": "free" },
+      { "img": "15", "name": "knife.png", "status": "free" },
+      { "img": "14", "name": "knight.png", "status": "art" },
+      { "img": "13", "name": "elf.png", "status": "done", "note": "это vol.14" },
+      { "img": "12", "name": "wings.png", "status": "art" },
+      { "img": "11", "name": "angel_inv.png", "status": "art" },
+      { "img": "10", "name": "angel_eye.png", "status": "art" },
+      { "img": "09", "name": "twins.png", "status": "free" },
+      { "img": "08", "name": "crown.png", "status": "free", "note": "свободный проект" },
+      { "img": "07", "name": "familymart.png", "status": "flash" },
+      { "img": "06", "name": "alternative.png", "status": "flash" },
+      { "img": "05", "name": "yum!!.png", "status": "flash" },
+      { "img": "04", "name": "weapons.png", "status": "flash" },
+      { "img": "03", "name": "cats.png", "status": "flash" },
+      { "img": "02", "name": "cats_solo.png", "status": "flash" },
+      { "img": "01", "name": "cats_15k.png", "status": "flash" }
     ],
     "statuses": {
       "free": "available design",
-      "hold": "бронь",
-      "taken": "занято"
+      "flash": "флеш-лист",
+      "art": "авторский эскиз",
+      "done": "набит"
     }
   },
 
