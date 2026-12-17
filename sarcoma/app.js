@@ -1,0 +1,254 @@
+// Сайт Евы (sarcoma.tatt).
+// 1) Функции render* превращают данные из content.json в HTML.
+//    Их вызывает build.js (Node) и вписывает результат прямо в index.html.
+// 2) Код в конце файла работает в браузере: просмотр работ, «показать ещё»,
+//    календарь записи, копирование текста заявки.
+
+var C = null; // данные из content.json
+
+function setData(d) { C = d; }
+
+// Безопасно вставить текст в HTML
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+  });
+}
+
+// Пути к картинкам: маленькая для сетки, большая для просмотра
+function thumb(name) { return 'img/thumb/' + name + '.webp'; }
+function full(name) { return 'img/full/' + name + '.webp'; }
+
+// Звёздочка-искра из её работ (4 луча). Только SVG — эмодзи на iPhone ломаются.
+var SPARK = '<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 2.6 10.6 12 12-9.4 1.4-11.4 5.6-12 12-.6-6.4-2.6-10.6-12-12 9.4-1.4 11.4-5.6 12-12z"/></svg>';
+
+// ---------- Разделы страницы ----------
+
+function renderHeroTags() {
+  return C.hero.tags.map(function (t) { return '<span class="plate">• ' + esc(t) + ' •</span>'; }).join('');
+}
+
+function renderMe() {
+  var text = C.me.text.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+  var facts = C.me.facts.map(function (f) {
+    return '<li><span>&gt; ' + esc(f[0]) + ':</span> ' + esc(f[1]) + '</li>';
+  }).join('');
+  return text + '<ul class="facts">' + facts + '</ul>';
+}
+
+function renderWorks() {
+  return C.works.map(function (w, i) {
+    var more = i >= C.worksShown ? ' more' : '';
+    return '<li class="work' + more + '">' +
+      '<button type="button" class="work-btn" data-i="' + i + '" aria-label="Открыть работу ' + esc(w.name) + '">' +
+      '<img src="' + thumb(w.img) + '" alt="Тату ' + esc(w.name) + '" loading="lazy" width="560" height="747">' +
+      '<span class="file">' + esc(w.name) + '</span>' +
+      (w.note ? '<span class="work-note">' + esc(w.note) + '</span>' : '') +
+      '</button></li>';
+  }).join('');
+}
+
+function renderDesigns() {
+  return C.designs.items.map(function (d, i) {
+    var label = C.designs.statuses[d.status];
+    var cross = d.status === 'taken'
+      ? '<svg class="cross" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 10 Q50 55 90 92"/><path d="M88 8 Q48 50 10 90"/></svg>'
+      : '';
+    var hold = d.status === 'hold' ? '<span class="hold">бронь</span>' : '';
+    var btn = d.status === 'free'
+      ? '<button type="button" class="btn btn-red want" data-design="' + esc(d.name) + '">хочу этот</button>'
+      : '';
+    return '<li class="design is-' + d.status + '">' +
+      '<span class="num">' + (i + 1) + '.</span>' +
+      '<div class="design-pic"><img src="' + thumb(d.img) + '" alt="Эскиз ' + esc(d.name) + '" loading="lazy" width="560" height="420">' + cross + hold + '</div>' +
+      '<p class="design-name">' + esc(d.name) + '</p>' +
+      '<p class="design-status">• ' + esc(label) + ' •</p>' + btn +
+      '</li>';
+  }).join('');
+}
+
+// Календарь месяца: неделя с понедельника, полоски «скотча» как в её сторис
+function renderCalendar() {
+  var b = C.booking;
+  var first = new Date(b.year, b.monthIndex, 1);
+  var days = new Date(b.year, b.monthIndex + 1, 0).getDate();
+  var shift = (first.getDay() + 6) % 7; // 0 = понедельник
+  var head = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map(function (d) { return '<li class="wd">' + d + '</li>'; }).join('');
+  var cells = '';
+  for (var s = 0; s < shift; s++) cells += '<li class="empty"></li>';
+  for (var d = 1; d <= days; d++) {
+    if (b.busy.indexOf(d) >= 0) cells += '<li class="day busy"><span>' + d + '</span><i class="tape red"></i></li>';
+    else if (b.off.indexOf(d) >= 0) cells += '<li class="day off"><span>' + d + '</span><i class="tape blue"></i></li>';
+    else cells += '<li class="day free"><button type="button" data-day="' + d + '" aria-label="' + d + ' — свободно, записаться">' + d + '</button></li>';
+  }
+  return head + cells;
+}
+
+function renderSteps() {
+  return C.booking.steps.map(function (s, i) {
+    return '<li><span class="step-n">0' + (i + 1) + '</span>' + esc(s) + '</li>';
+  }).join('');
+}
+
+function renderReviews() {
+  return C.reviews.items.map(function (r, i) {
+    return '<li class="bubble' + (i % 2 ? ' right' : '') + '"><p>' + esc(r) + '</p><span class="meta">клиент · директ</span></li>';
+  }).join('');
+}
+
+function renderStickers() {
+  return C.stickers.packs.map(function (p) {
+    return '<li><img src="' + thumb(p.img) + '" alt="Стикеры sarcoma, ' + esc(p.name) + '" loading="lazy" width="560" height="697"><span class="file">' + esc(p.name) + '</span></li>';
+  }).join('');
+}
+
+function renderSpecs() {
+  return C.stickers.specs.map(function (s) { return '<li>- ' + esc(s) + '</li>'; }).join('');
+}
+
+function renderFaq() {
+  return C.faq.map(function (q) {
+    return '<details><summary>' + esc(q[0]) + '<i aria-hidden="true">+</i></summary><p>' + esc(q[1]) + '</p></details>';
+  }).join('');
+}
+
+// Все списки для build.js: ключ = метка <!--@ключ--> в index.html
+function listsHtml() {
+  return {
+    heroTags: renderHeroTags(),
+    me: renderMe(),
+    works: renderWorks(),
+    designs: renderDesigns(),
+    calendar: renderCalendar(),
+    steps: renderSteps(),
+    reviews: renderReviews(),
+    stickers: renderStickers(),
+    specs: renderSpecs(),
+    faq: renderFaq()
+  };
+}
+
+// Для Node (build.js)
+if (typeof module !== 'undefined') {
+  module.exports = { setData: setData, esc: esc, listsHtml: listsHtml };
+}
+
+// ---------- Браузер ----------
+
+if (typeof document !== 'undefined') {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  // Данные нужны для просмотра работ и текста заявки — берём из той же страницы
+  fetch('content.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { C = d; init(); });
+
+  function init() {
+    initMore();
+    initLightbox();
+    initBooking();
+  }
+
+  // «показать ещё» в работах
+  function initMore() {
+    var btn = $('#more');
+    if (!btn) return;
+    if (!$$('.work.more').length) { btn.hidden = true; return; }
+    btn.addEventListener('click', function () {
+      $$('.work.more').forEach(function (li) { li.classList.remove('more'); });
+      btn.hidden = true;
+    });
+  }
+
+  // Просмотр работы во весь экран: стрелки, свайп, Esc
+  function initLightbox() {
+    var box = $('#lightbox'), img = $('#lb-img'), name = $('#lb-name'), note = $('#lb-note'), count = $('#lb-count');
+    var cur = 0, lastFocus = null;
+
+    function show(i) {
+      cur = (i + C.works.length) % C.works.length;
+      var w = C.works[cur];
+      img.src = full(w.full || w.img);
+      img.alt = 'Тату ' + w.name;
+      name.textContent = w.name;
+      note.textContent = [w.note, w.date].filter(Boolean).join(' · ');
+      count.textContent = (cur + 1) + ' / ' + C.works.length;
+    }
+    function open(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      box.hidden = false;
+      document.body.classList.add('lock');
+      $('#lb-close').focus();
+    }
+    function close() {
+      box.hidden = true;
+      document.body.classList.remove('lock');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    $$('.work-btn').forEach(function (b) {
+      b.addEventListener('click', function () { open(+b.getAttribute('data-i')); });
+    });
+    $('#lb-close').addEventListener('click', close);
+    $('#lb-prev').addEventListener('click', function () { show(cur - 1); });
+    $('#lb-next').addEventListener('click', function () { show(cur + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    // Свайп на телефоне
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+
+  // Запись: клик по свободному дню или «хочу этот» → текст заявки копируется,
+  // снизу выезжает панель с кнопками tg и директ
+  function initBooking() {
+    var sheet = $('#sheet'), sheetTitle = $('#sheet-title'), sheetText = $('#sheet-text');
+    var months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+    function openSheet(title, text) {
+      sheetTitle.textContent = title;
+      sheetText.value = text;
+      sheet.hidden = false;
+      copy(text);
+    }
+    function copy(text) {
+      var done = function () { $('#sheet-copied').textContent = 'текст скопирован — вставь в сообщение'; };
+      var fail = function () { $('#sheet-copied').textContent = 'скопируй текст ниже и отправь'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+      else fail();
+    }
+
+    $$('.day.free button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('.day.free button').forEach(function (x) { x.classList.remove('picked'); });
+        b.classList.add('picked');
+        var date = b.getAttribute('data-day') + ' ' + months[C.booking.monthIndex];
+        openSheet('• ' + date + ' — свободно •',
+          'привет! хочу записаться на ' + date + '.\nидея / эскиз: \nместо на теле: \nпримерный размер: ');
+      });
+    });
+    $$('.want').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-design');
+        openSheet('• эскиз ' + name + ' •',
+          'привет! хочу свободный эскиз «' + name + '».\nместо на теле: \nкогда удобно: ');
+      });
+    });
+    $('#sheet-copy').addEventListener('click', function () { copy(sheetText.value); });
+    $('#sheet-close').addEventListener('click', function () { sheet.hidden = true; });
+  }
+
+}

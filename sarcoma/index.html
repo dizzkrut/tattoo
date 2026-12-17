@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sarcoma.tatt — тату в Астане · Eva Sarcoma</title>
+<meta name="description" content="Eva Sarcoma — тату в Астане: графика, аниме, фэнтези. Свободные эскизы, календарь записи, стикеры и обучение. Запись — dm / tg.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<style>
+/* ===== Основа: цвета и шрифты ===== */
+:root {
+  --paper: #c9c8c3;      /* серый «скан» бумаги, как фон её сторис */
+  --paper-2: #b8b7b1;
+  --ink: #0d0d0d;        /* чёрные плашки */
+  --white: #f3f2ee;
+  --red: #d3141c;        /* единственный яркий акцент: кровь, кресты, стрелки */
+  --blue: #3a86e2;       /* синий скотч в календаре = нерабочий день */
+  --tape: rgba(236, 228, 202, .78);
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --sans: 'Golos Text', system-ui, sans-serif;
+  --tag: 'Sedgwick Ave Display', 'JetBrains Mono', cursive;
+  --wrap: 1120px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 var(--sans); overflow-x: hidden;
+}
+body.lock { overflow: hidden; }
+/* Зерно поверх всей страницы — эффект скана */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .32; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { width: min(100% - 32px, var(--wrap)); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 2px dashed var(--red); outline-offset: 3px; }
+
+/* ===== Общие детали стиля ===== */
+.plate {
+  display: inline-block; background: var(--ink); color: var(--white);
+  font: 400 14px/1.3 var(--mono); padding: .45em .8em; letter-spacing: .02em;
+}
+.plate.red { background: var(--red); }
+.mono { font-family: var(--mono); }
+.spark { width: 1em; height: 1em; fill: currentColor; display: inline-block; }
+.tape {
+  position: absolute; width: 96px; height: 26px; background: var(--tape); z-index: 3;
+  box-shadow: 0 1px 2px rgba(0,0,0,.15);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 0, 80% 2%, 88% 0, 94% 12%, 100% 4%, 100% 92%, 94% 100%, 88% 90%, 80% 100%, 20% 98%, 12% 100%, 6% 88%, 0 96%);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: 0 1.3em; border: 2px solid var(--ink);
+  font: 700 15px/1 var(--mono); text-decoration: none; letter-spacing: .02em;
+  background: var(--ink); color: var(--white); transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--red); }
+.btn-red { background: var(--red); border-color: var(--red); }
+.btn-red:hover { box-shadow: 4px 4px 0 var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Заголовок раздела: плашка + большое граффити-слово */
+.sec { padding: 72px 0; position: relative; scroll-margin-top: 50px; }
+.sec-head { margin-bottom: 30px; }
+.sec-head h2 {
+  margin: 10px 0 0; font: 400 clamp(56px, 14vw, 120px)/.85 var(--tag); letter-spacing: -.01em;
+  position: relative; display: inline-block;
+}
+.sec-head h2::after { /* красная «подчёркивающая» черта маркером */
+  content: ''; position: absolute; left: 4%; right: -6%; bottom: -.08em; height: .1em;
+  background: var(--red); transform: rotate(-2deg); border-radius: 40% 60% 50% 50%; z-index: -1;
+}
+.sec-sub { font: 14px/1.5 var(--mono); margin: 14px 0 0; max-width: 560px; }
+
+/* Окно «старой ОС» вокруг картинок */
+.win { background: var(--white); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.win-bar {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--ink); color: var(--white);
+  font: 12px/1 var(--mono);
+}
+.win-bar b { font-weight: 400; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win-bar i { width: 11px; height: 11px; border: 1.5px solid var(--white); display: inline-block; }
+.win-bar i:last-child { background: var(--red); border-color: var(--red); }
+
+/* ===== Шапка ===== */
+.top {
+  position: sticky; top: 0; z-index: 50; background: var(--ink); color: var(--white);
+  padding-top: env(safe-area-inset-top);
+}
+.top .wrap { display: flex; align-items: center; gap: 18px; min-height: 56px; }
+.logo { font: 400 28px/1 var(--tag); text-decoration: none; color: var(--white); }
+.logo span { color: var(--red); }
+.nav { display: flex; gap: 18px; margin-left: auto; font: 13px/1 var(--mono); }
+.nav a { text-decoration: none; opacity: .8; }
+.nav a:hover { opacity: 1; color: #ff5a60; }
+.top .btn { min-height: 38px; font-size: 13px; padding: 0 1em; }
+@media (max-width: 860px) { .nav { display: none; } .top .btn { margin-left: auto; } }
+
+/* ===== Первый экран ===== */
+.hero { position: relative; padding: 34px 0 56px; overflow: hidden; }
+.blueprint { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; pointer-events: none; }
+.typed {
+  position: absolute; font: 10.5px/1.35 var(--mono); color: rgba(0,0,0,.42); white-space: pre; pointer-events: none;
+}
+.typed.t1 { top: 18px; right: 4%; }
+.typed.t2 { bottom: 16px; left: 3%; }
+@media (max-width: 899px) { .typed { display: none; } }
+.hero-grid { position: relative; display: grid; gap: 34px; }
+@media (min-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; }
+}
+.hero h1 { margin: 0; line-height: .8; }
+.hero h1 .tagword {
+  display: block; font: 400 clamp(64px, 19.5vw, 210px)/.8 var(--tag); letter-spacing: -.02em;
+  text-shadow: .045em .04em 0 var(--red); transform: rotate(-3deg); transform-origin: left;
+}
+.hero h1 .who { display: block; margin-top: 18px; font: 400 15px/1.3 var(--mono); }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+.lead { max-width: 470px; margin: 0 0 24px; font: 400 17px/1.55 var(--sans); background: rgba(243,242,238,.7); padding: 14px 16px; border-left: 4px solid var(--red); }
+
+/* Коллаж справа: эскиз + фото работы на скотче, стрелка, стикеры */
+.collage { position: relative; min-height: 470px; max-width: 520px; margin: 0 auto; width: 100%; }
+.collage .card { position: absolute; background: var(--white); padding: 10px 10px 34px; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+.collage .card .cap { position: absolute; left: 10px; bottom: 9px; font: 12px/1 var(--mono); }
+.collage .c-sketch { width: 58%; left: 0; top: 18px; transform: rotate(-7deg); }
+.collage .c-photo { width: 56%; right: 2%; top: 60px; transform: rotate(4deg); z-index: 2; }
+.collage .c-photo img { aspect-ratio: 3/4; object-fit: cover; width: 100%; }
+.collage .c-sketch .tape { top: -12px; left: 34%; transform: rotate(-4deg); }
+.collage .c-photo .tape { top: -12px; right: 18%; transform: rotate(6deg); }
+.arrow { position: absolute; z-index: 4; width: 128px; left: 6%; bottom: 6px; color: var(--red); }
+.arrow-note { position: absolute; z-index: 4; left: 4%; bottom: 0; font: 700 14px/1 var(--mono); color: var(--red); transform: rotate(-4deg); }
+.hello {
+  position: absolute; z-index: 5; right: -2%; bottom: 4px; width: 168px; transform: rotate(7deg);
+  background: var(--red); border-radius: 12px; padding: 8px 8px 9px; color: #fff; text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.3); font-family: var(--sans);
+}
+.hello b { display: block; font: 700 26px/1 var(--sans); letter-spacing: .06em; }
+.hello small { display: block; font: 500 11px/1.2 var(--sans); margin: 2px 0 6px; }
+.hello span { display: block; background: #fff; color: var(--ink); border-radius: 5px; padding: 8px 4px 6px; font: 400 30px/1 var(--tag); }
+.warn {
+  position: absolute; z-index: 5; right: 6%; top: 0; width: 86px; transform: rotate(-8deg); text-align: center;
+  font: 700 10px/1.2 var(--mono); color: var(--ink);
+}
+.warn svg { width: 64px; display: block; margin: 0 auto 2px; }
+.sparks .spark { position: absolute; color: var(--ink); }
+@media (max-width: 520px) {
+  .collage { min-height: 400px; }
+  .hello { width: 140px; right: 0; }
+  .hello span { font-size: 24px; }
+  .arrow { width: 100px; }
+}
+
+@media (min-width: 900px) {
+  .hero h1 .tagword { font-size: min(11.2vw, 158px); }
+  .collage { min-height: 540px; }
+}
+
+/* Бегущая строка */
+.ticker { background: var(--ink); color: var(--white); overflow: hidden; border-block: 2px solid var(--red); }
+.ticker-in { display: flex; width: max-content; animation: run 38s linear infinite; font: 14px/44px var(--mono); }
+.ticker-in span { padding-right: 2.2em; white-space: nowrap; }
+.ticker-in .r { color: #ff4b52; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* ===== me ? ===== */
+.me-grid { display: grid; gap: 34px; }
+@media (min-width: 860px) { .me-grid { grid-template-columns: .95fr 1.05fr; align-items: start; } }
+.me-text p { margin: 0 0 14px; font-size: 17px; max-width: 520px; }
+.facts { list-style: none; margin: 22px 0 0; padding: 16px 18px; background: var(--ink); color: var(--white); font: 14px/1.9 var(--mono); }
+.facts span { color: #ff5a60; }
+.facts li::after { content: ''; }
+.facts li:last-child::after { content: '_'; animation: blink 1s steps(1) infinite; margin-left: 4px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ===== works ===== */
+.works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 760px) { .works { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+@media (min-width: 1040px) { .works { grid-template-columns: repeat(4, 1fr); } }
+.work.more { display: none; }
+.work-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--ink); text-align: left; overflow: hidden; }
+.work-btn img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform .5s, filter .5s; filter: grayscale(.15) contrast(1.05); }
+.work-btn:hover img { transform: scale(1.04); filter: none; }
+.file {
+  position: absolute; left: 8px; top: 8px; background: var(--ink); color: var(--white);
+  font: 12px/1 var(--mono); padding: 6px 7px;
+}
+.work-note {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; background: var(--red); color: #fff;
+  font: 11px/1.3 var(--mono); padding: 5px 7px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.more-wrap { text-align: center; margin-top: 26px; }
+
+/* ===== designs: флеш-лист ===== */
+.sheet-paper {
+  background: #e9e8e3; border: 2px solid var(--ink); padding: 26px 18px 22px; position: relative;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.sheet-paper::before { /* надпись поверх листа, как у неё на флешах */
+  content: 'sarcoma.tatt'; position: absolute; top: 10px; right: 14px; font: 12px/1 var(--mono); opacity: .5;
+}
+.designs { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.design { position: relative; }
+.design .num { font: 400 34px/1 var(--tag); position: absolute; left: -4px; top: -16px; z-index: 2; }
+.design-pic { position: relative; border: 1.5px solid var(--ink); background: #fff; }
+.design-pic img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.design.is-taken .design-pic img { filter: grayscale(1) opacity(.6); }
+.cross { position: absolute; inset: 6% 10%; width: 80%; height: 88%; }
+.cross path { fill: none; stroke: var(--red); stroke-width: 9; stroke-linecap: round; }
+.hold {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg);
+  background: var(--ink); color: var(--white); font: 700 20px/1 var(--mono); padding: 10px 18px;
+}
+.design-name { margin: 10px 0 2px; font: 700 15px/1.2 var(--mono); }
+.design-status { margin: 0 0 10px; font: 13px/1.2 var(--mono); }
+.design.is-free .design-status { color: var(--red); }
+.design .btn { min-height: 40px; font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font: 13px/1.4 var(--mono); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 28px; height: 10px; display: inline-block; transform: rotate(-20deg); border-radius: 6px; }
+
+/* ===== booking: календарь ===== */
+.book-grid { display: grid; gap: 34px; }
+@media (min-width: 900px) { .book-grid { grid-template-columns: 1.1fr .9fr; align-items: start; } }
+.cal-box { background: #1d1d1d; color: var(--white); padding: 14px 12px 18px; box-shadow: 8px 8px 0 var(--red); }
+.cal-title { margin: 0 0 12px; }
+.cal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal li { position: relative; aspect-ratio: 1; display: grid; place-items: center; font: 400 clamp(15px, 4vw, 20px)/1 var(--mono); }
+.cal .wd { aspect-ratio: auto; padding: 4px 0 8px; font-size: 12px; opacity: .55; }
+.cal .day span { position: relative; z-index: 1; opacity: .55; }
+.cal .tape {
+  width: 84%; height: 34%; left: 8%; top: 33%; z-index: 2; border-radius: 40px; transform: rotate(-28deg);
+  clip-path: none; box-shadow: none; opacity: .92;
+}
+.cal .tape.red { background: var(--red); }
+.cal .tape.blue { background: var(--blue); }
+.cal .free button {
+  width: 88%; aspect-ratio: 1; border: 0; background: transparent; border-radius: 50%;
+  font: inherit; color: var(--white); transition: background .15s, color .15s;
+}
+.cal .free button:hover { background: rgba(255,255,255,.14); }
+.cal .free button.picked { background: #f07a5a; color: var(--ink); font-weight: 700; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font: 13px/1.3 var(--mono); }
+.cal-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.cal-legend i { width: 26px; height: 9px; border-radius: 6px; transform: rotate(-20deg); display: inline-block; }
+.steps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+.steps li { display: flex; gap: 12px; align-items: baseline; background: rgba(243,242,238,.7); padding: 12px 14px; font-size: 15px; }
+.step-n { font: 700 14px/1 var(--mono); color: var(--red); }
+.price-note { font: 14px/1.5 var(--mono); margin: 0 0 22px; }
+
+/* ===== you: отзывы ===== */
+.you-grid { display: grid; gap: 30px; }
+@media (min-width: 860px) { .you-grid { grid-template-columns: .8fr 1.2fr; align-items: start; } }
+.healed { position: relative; }
+.healed img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.bubbles { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.bubble { max-width: 88%; background: #232323; color: var(--white); padding: 12px 14px 8px; border-radius: 16px 16px 16px 4px; box-shadow: 4px 4px 0 rgba(0,0,0,.25); }
+.bubble.right { margin-left: auto; background: var(--white); color: var(--ink); border-radius: 16px 16px 4px 16px; }
+.bubble p { margin: 0 0 6px; font-size: 15.5px; }
+.bubble .meta { font: 11px/1 var(--mono); opacity: .55; }
+
+/* ===== stickers ===== */
+.st-grid { display: grid; gap: 30px; }
+@media (min-width: 860px) { .st-grid { grid-template-columns: 1.2fr .8fr; align-items: center; } }
+.packs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.packs li { position: relative; }
+.packs li:nth-child(1) { transform: rotate(-2.5deg); }
+.packs li:nth-child(2) { transform: rotate(2deg) translateY(18px); }
+.packs img { width: 100%; border: 2px solid var(--ink); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.specs { list-style: none; padding: 16px 18px; margin: 0 0 18px; background: var(--ink); color: var(--white); font: 14px/1.9 var(--mono); }
+.price-big { font: 400 64px/1 var(--tag); margin: 0; }
+.price-big + p { font: 13px/1.4 var(--mono); margin: 4px 0 20px; }
+
+/* ===== обучение ===== */
+.school { background: var(--ink); color: var(--white); padding: 34px 22px; position: relative; overflow: hidden; }
+.school h3 { margin: 0 0 12px; font: 400 clamp(44px, 10vw, 84px)/.9 var(--tag); color: var(--white); }
+.school p { margin: 0 0 22px; max-width: 560px; font-size: 17px; }
+.school .btn { background: var(--white); color: var(--ink); border-color: var(--white); }
+.school .big-spark { position: absolute; right: -30px; bottom: -30px; width: 220px; height: 220px; color: var(--red); opacity: .9; }
+
+/* ===== faq ===== */
+.faq details { border-bottom: 2px solid var(--ink); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px;
+  padding: 18px 2px; font: 700 16px/1.35 var(--mono);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary i { font-style: normal; font-size: 22px; line-height: 1; color: var(--red); transition: transform .2s; }
+.faq details[open] summary i { transform: rotate(45deg); }
+.faq details p { margin: 0 0 18px; max-width: 640px; }
+
+/* ===== подвал ===== */
+.foot { background: var(--ink); color: var(--white); padding: 56px 0 calc(28px + env(safe-area-inset-bottom)); text-align: center; overflow: hidden; }
+.foot .tagword { font: 400 clamp(80px, 22vw, 220px)/.8 var(--tag); text-shadow: .04em .04em 0 var(--red); display: block; }
+.foot .btns { justify-content: center; margin: 26px 0; }
+.foot .btn { background: transparent; border-color: var(--white); }
+.foot small { display: block; font: 12px/1.6 var(--mono); opacity: .6; }
+
+/* ===== Просмотр работы ===== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200; background: rgba(8,8,8,.94);
+  display: grid; grid-template-rows: auto 1fr auto; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.lightbox[hidden] { display: none; }
+.lb-top, .lb-bottom { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--white); font: 13px/1.3 var(--mono); }
+.lb-top b { font-weight: 700; flex: 1; }
+.lb-pic { min-height: 0; display: grid; place-items: center; padding: 0 12px; }
+.lb-pic img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.lb-bottom { justify-content: space-between; }
+.lb-btn { width: 48px; height: 48px; border: 2px solid var(--white); background: transparent; color: var(--white); font: 700 18px/1 var(--mono); }
+.lb-btn:hover { background: var(--red); border-color: var(--red); }
+#lb-note { flex: 1; text-align: center; opacity: .8; }
+
+/* ===== Панель заявки снизу ===== */
+.book-sheet {
+  position: fixed; left: 50%; bottom: 0; z-index: 150; width: min(100%, 520px); transform: translateX(-50%);
+  background: var(--white); border: 2px solid var(--ink); border-bottom: 0; box-shadow: 0 -10px 40px rgba(0,0,0,.35);
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); animation: up .25s ease-out;
+}
+.book-sheet[hidden] { display: none; }
+@keyframes up { from { transform: translate(-50%, 100%); } }
+.sheet-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.sheet-top .plate { flex: 1; }
+.sheet-x { width: 40px; height: 40px; border: 2px solid var(--ink); background: transparent; font: 700 18px/1 var(--mono); }
+#sheet-copied { margin: 0 0 8px; font: 13px/1.4 var(--mono); color: var(--red); }
+#sheet-text { width: 100%; min-height: 96px; resize: vertical; border: 1.5px solid var(--ink); background: #fff; padding: 10px; font: 14px/1.45 var(--mono); margin-bottom: 12px; }
+.book-sheet .btns .btn { flex: 1; }
+
+/* Кто просит меньше анимаций — убираем движение */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="sarcoma — наверх">sarc<span>o</span>ma</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#me">me ?</a>
+      <a href="#works">works</a>
+      <a href="#designs">designs</a>
+      <a href="#booking">booking</a>
+      <a href="#you">you</a>
+      <a href="#stickers">stickers</a>
+    </nav>
+    <a class="btn btn-red" href="#booking">записаться</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== Первый экран ===== -->
+<section class="hero">
+  <!-- Фон: «технический чертёж», как на её сторис -->
+  <svg class="blueprint" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#000" stroke-width="1.2">
+    <circle cx="980" cy="160" r="120"/><circle cx="980" cy="160" r="70"/><circle cx="980" cy="160" r="6" fill="#000"/>
+    <path d="M820 160h320M980 10v300M860 40l240 240M1100 40 860 280"/>
+    <path d="M0 520h1200M0 560h1200M60 480v220M300 470v230M640 500v200" stroke-dasharray="6 6"/>
+    <path d="M120 80 Q 300 20 420 140 T 700 120"/><path d="M90 300h240l40-40h180"/>
+    <rect x="700" y="420" width="220" height="140"/><path d="M700 420l220 140M920 420 700 560"/>
+  </svg>
+  <pre class="typed t1" aria-hidden="true">file: sarcoma.tatt
+status: online
+city: astana
+ink: black + red
+// all designs drawn by hand //</pre>
+  <pre class="typed t2" aria-hidden="true">sketchbook_tour.png ... ok
+skin.png .............. ok
+vol.1 — vol.14 ........ ok</pre>
+
+  <div class="wrap hero-grid">
+    <div>
+      <h1>
+        <span class="tagword">SARCOMA</span>
+        <span class="who">• Eva Sarcoma | tattoo Astana •</span>
+      </h1>
+      <div class="hero-tags"><!--@heroTags--><span class="plate">• TATTOO | ASTANA •</span><span class="plate">• обучение •</span><span class="plate">• 18+ •</span><!--/@heroTags--></div>
+      <p class="lead" data-c="hero.lead">графика, аниме-девочки, рыцари, монстры и всё, что живёт в моём скетчбуке. эскизы рисую сама.</p>
+      <div class="btns">
+        <a class="btn btn-red" data-href="contacts.tg" href="https://t.me/sarcomatatt" target="_blank" rel="noopener">записаться — tg</a>
+        <a class="btn btn-ghost" data-href="contacts.dm" href="https://ig.me/m/sarcoma.tatt" target="_blank" rel="noopener">директ</a>
+      </div>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      <div class="card c-sketch">
+        <i class="tape"></i>
+        <img data-img="hero.sketch" src="img/full/skin.webp" alt="" width="1200" height="858">
+        <span class="cap" data-c="hero.sketchLabel">skin.png</span>
+      </div>
+      <div class="card c-photo">
+        <i class="tape"></i>
+        <img data-img="hero.photo" src="img/full/vol14.webp" alt="" width="899" height="1200">
+        <span class="cap" data-c="hero.photoLabel">vol.14 ~ 2o26</span>
+      </div>
+      <!-- Красная стрелка от руки, как на её постах -->
+      <svg class="arrow" viewBox="0 0 140 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 70 C 40 78, 80 60, 118 22"/><path d="M92 20 L120 18 L116 46"/>
+      </svg>
+      <span class="arrow-note" data-c="hero.photoNote">70% — healed</span>
+      <div class="hello"><b>HELLO</b><small>my name is</small><span>eva.exe</span></div>
+      <div class="warn">
+        <svg viewBox="0 0 100 88"><path d="M50 4 L96 84 H4 Z" fill="#d3141c" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/><path d="M50 30v26" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="70" r="5" fill="#fff"/></svg>
+        WARNING<br>18+
+      </div>
+      <div class="sparks">
+        <svg class="spark" style="left:44%;top:0;width:30px;height:30px" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 2.6 10.6 12 12-9.4 1.4-11.4 5.6-12 12-.6-6.4-2.6-10.6-12-12 9.4-1.4 11.4-5.6 12-12z"/></svg>
+        <svg class="spark" style="left:2%;top:62%;width:18px;height:18px" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 2.6 10.6 12 12-9.4 1.4-11.4 5.6-12 12-.6-6.4-2.6-10.6-12-12 9.4-1.4 11.4-5.6 12-12z"/></svg>
+        <svg class="spark" style="right:0;top:42%;width:22px;height:22px" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 2.6 10.6 12 12-9.4 1.4-11.4 5.6-12 12-.6-6.4-2.6-10.6-12-12 9.4-1.4 11.4-5.6 12-12z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Бегущая строка: две одинаковые половины, чтобы прокрутка была бесшовной -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-in">
+    <span>• booking •</span><span class="r">• designs •</span><span>• me ? •</span><span>• healed •</span><span class="r">• you •</span><span>• stickers •</span><span>• обучение •</span><span class="r">• dm / tg •</span>
+    <span>• booking •</span><span class="r">• designs •</span><span>• me ? •</span><span>• healed •</span><span class="r">• you •</span><span>• stickers •</span><span>• обучение •</span><span class="r">• dm / tg •</span>
+  </div>
+</div>
+
+<!-- ===== me ? ===== -->
+<section class="sec" id="me">
+  <div class="wrap me-grid">
+    <div class="reveal">
+      <div class="sec-head"><span class="plate">• кто я •</span><h2>me ?</h2></div>
+      <div class="me-text"><!--@me--><p>привет, я Ева — она же eva.exe. бью тату в Астане.</p><p>люблю чёрно-белую графику и совсем чуть-чуть красного. эльфийки в доспехах, рыцари, волки, аниме-лица, змеи с шипами — это всё сюда.</p><p>эскизы рисую сама: можно взять свободный из флеша или прийти со своей идеей — обсудим.</p><ul class="facts"><li><span>&gt; город:</span> Астана</li><li><span>&gt; стиль:</span> графика / аниме / фэнтези / dark</li><li><span>&gt; эскизы:</span> свои, авторские</li><li><span>&gt; запись:</span> dm / tg</li></ul><!--/@me--></div>
+    </div>
+    <div class="win reveal">
+      <div class="win-bar"><b data-c="me.photoLabel">sketchbook_tour.png</b><i></i><i></i></div>
+      <img data-img="me.photo" src="img/full/sketchbook.webp" alt="Скетчбук и стикеры sarcoma" width="1200" height="899" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== works ===== -->
+<section class="sec" id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="plate">• работы •</span><h2>works</h2>
+      <p class="sec-sub">vol.1 → vol.14 и проекты с названиями. нажми на работу, чтобы посмотреть крупно.</p>
+    </div>
+    <ul class="works"><!--@works--><li class="work"><button type="button" class="work-btn" data-i="0" aria-label="Открыть работу vol.14"><img src="img/thumb/vol14.webp" alt="Тату vol.14" loading="lazy" width="560" height="747"><span class="file">vol.14</span><span class="work-note">70% — healed</span></button></li><li class="work"><button type="button" class="work-btn" data-i="1" aria-label="Открыть работу vol.13"><img src="img/thumb/vol13.webp" alt="Тату vol.13" loading="lazy" width="560" height="747"><span class="file">vol.13</span></button></li><li class="work"><button type="button" class="work-btn" data-i="2" aria-label="Открыть работу vol.12"><img src="img/thumb/vol12.webp" alt="Тату vol.12" loading="lazy" width="560" height="747"><span class="file">vol.12</span></button></li><li class="work"><button type="button" class="work-btn" data-i="3" aria-label="Открыть работу vol.11"><img src="img/thumb/vol11.webp" alt="Тату vol.11" loading="lazy" width="560" height="747"><span class="file">vol.11</span></button></li><li class="work"><button type="button" class="work-btn" data-i="4" aria-label="Открыть работу vol.10"><img src="img/thumb/vol10.webp" alt="Тату vol.10" loading="lazy" width="560" height="747"><span class="file">vol.10</span></button></li><li class="work"><button type="button" class="work-btn" data-i="5" aria-label="Открыть работу vol.9"><img src="img/thumb/vol09.webp" alt="Тату vol.9" loading="lazy" width="560" height="747"><span class="file">vol.9</span></button></li><li class="work"><button type="button" class="work-btn" data-i="6" aria-label="Открыть работу vol.8"><img src="img/thumb/vol08.webp" alt="Тату vol.8" loading="lazy" width="560" height="747"><span class="file">vol.8</span></button></li><li class="work"><button type="button" class="work-btn" data-i="7" aria-label="Открыть работу vol.7"><img src="img/thumb/vol07.webp" alt="Тату vol.7" loading="lazy" width="560" height="747"><span class="file">vol.7</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="8" aria-label="Открыть работу vol.6"><img src="img/thumb/vol06.webp" alt="Тату vol.6" loading="lazy" width="560" height="747"><span class="file">vol.6</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="9" aria-label="Открыть работу vol.3"><img src="img/thumb/vol03.webp" alt="Тату vol.3" loading="lazy" width="560" height="747"><span class="file">vol.3</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="10" aria-label="Открыть работу vol.2"><img src="img/thumb/vol02.webp" alt="Тату vol.2" loading="lazy" width="560" height="747"><span class="file">vol.2</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="11" aria-label="Открыть работу • twins •"><img src="img/thumb/twins.webp" alt="Тату • twins •" loading="lazy" width="560" height="747"><span class="file">• twins •</span><span class="work-note">проект на пол ноги, первый сеанс — онли контура</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="12" aria-label="Открыть работу • H E V R T •"><img src="img/thumb/hevrt.webp" alt="Тату • H E V R T •" loading="lazy" width="560" height="747"><span class="file">• H E V R T •</span><span class="work-note">самый желанный мой эскиз</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="13" aria-label="Открыть работу • ? who's playa ? •"><img src="img/thumb/playa.webp" alt="Тату • ? who's playa ? •" loading="lazy" width="560" height="747"><span class="file">• ? who's playa ? •</span><span class="work-note">моя часть тату-трейда с @playa.www</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="14" aria-label="Открыть работу vol.5"><img src="img/thumb/vol05.webp" alt="Тату vol.5" loading="lazy" width="560" height="747"><span class="file">vol.5</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="15" aria-label="Открыть работу vol.4"><img src="img/thumb/vol04.webp" alt="Тату vol.4" loading="lazy" width="560" height="747"><span class="file">vol.4</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="16" aria-label="Открыть работу vol.1"><img src="img/thumb/vol01.webp" alt="Тату vol.1" loading="lazy" width="560" height="747"><span class="file">vol.1</span></button></li><li class="work more"><button type="button" class="work-btn" data-i="17" aria-label="Открыть работу • ✿ ✿ •"><img src="img/thumb/flowers.webp" alt="Тату • ✿ ✿ •" loading="lazy" width="560" height="747"><span class="file">• ✿ ✿ •</span></button></li><!--/@works--></ul>
+    <div class="more-wrap"><button type="button" class="btn btn-ghost" id="more">load_more.exe ↓</button></div>
+  </div>
+</section>
+
+<!-- ===== designs ===== -->
+<section class="sec" id="designs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="plate">• свободные эскизы •</span><h2>designs</h2>
+      <p class="sec-sub" data-c="designs.note">свободный эскиз бьётся один раз. занятые перечёркиваю.</p>
+    </div>
+    <div class="sheet-paper reveal">
+      <ul class="designs"><!--@designs--><li class="design is-free"><span class="num">1.</span><div class="design-pic"><img src="img/thumb/skin.webp" alt="Эскиз skin.png" loading="lazy" width="560" height="420"></div><p class="design-name">skin.png</p><p class="design-status">• available design •</p><button type="button" class="btn btn-red want" data-design="skin.png">хочу этот</button></li><li class="design is-hold"><span class="num">2.</span><div class="design-pic"><img src="img/thumb/sketchbook2.webp" alt="Эскиз two faces" loading="lazy" width="560" height="420"><span class="hold">бронь</span></div><p class="design-name">two faces</p><p class="design-status">• бронь •</p></li><li class="design is-taken"><span class="num">3.</span><div class="design-pic"><img src="img/thumb/someshit2.webp" alt="Эскиз white noise" loading="lazy" width="560" height="420"><svg class="cross" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 10 Q50 55 90 92"/><path d="M88 8 Q48 50 10 90"/></svg></div><p class="design-name">white noise</p><p class="design-status">• занято •</p></li><!--/@designs--></ul>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--red)"></i>занято — красный крест</span>
+      <span><i style="background:var(--ink)"></i>бронь — пока думают</span>
+      <span>• available design • — можно забрать</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== booking ===== -->
+<section class="sec" id="booking">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="plate">• запись •</span><h2>booking</h2></div>
+    <div class="book-grid">
+      <div class="cal-box reveal">
+        <p class="cal-title"><span class="plate">• запись на <span data-c="booking.month">январь 2027</span> •</span></p>
+        <ul class="cal" aria-label="Календарь записи"><!--@calendar--><li class="wd">пн</li><li class="wd">вт</li><li class="wd">ср</li><li class="wd">чт</li><li class="wd">пт</li><li class="wd">сб</li><li class="wd">вс</li><li class="empty"></li><li class="empty"></li><li class="empty"></li><li class="empty"></li><li class="day off"><span>1</span><i class="tape blue"></i></li><li class="day off"><span>2</span><i class="tape blue"></i></li><li class="day off"><span>3</span><i class="tape blue"></i></li><li class="day off"><span>4</span><i class="tape blue"></i></li><li class="day busy"><span>5</span><i class="tape red"></i></li><li class="day busy"><span>6</span><i class="tape red"></i></li><li class="day off"><span>7</span><i class="tape blue"></i></li><li class="day free"><button type="button" data-day="8" aria-label="8 — свободно, записаться">8</button></li><li class="day free"><button type="button" data-day="9" aria-label="9 — свободно, записаться">9</button></li><li class="day free"><button type="button" data-day="10" aria-label="10 — свободно, записаться">10</button></li><li class="day off"><span>11</span><i class="tape blue"></i></li><li class="day busy"><span>12</span><i class="tape red"></i></li><li class="day busy"><span>13</span><i class="tape red"></i></li><li class="day busy"><span>14</span><i class="tape red"></i></li><li class="day free"><button type="button" data-day="15" aria-label="15 — свободно, записаться">15</button></li><li class="day free"><button type="button" data-day="16" aria-label="16 — свободно, записаться">16</button></li><li class="day free"><button type="button" data-day="17" aria-label="17 — свободно, записаться">17</button></li><li class="day off"><span>18</span><i class="tape blue"></i></li><li class="day free"><button type="button" data-day="19" aria-label="19 — свободно, записаться">19</button></li><li class="day busy"><span>20</span><i class="tape red"></i></li><li class="day busy"><span>21</span><i class="tape red"></i></li><li class="day free"><button type="button" data-day="22" aria-label="22 — свободно, записаться">22</button></li><li class="day free"><button type="button" data-day="23" aria-label="23 — свободно, записаться">23</button></li><li class="day free"><button type="button" data-day="24" aria-label="24 — свободно, записаться">24</button></li><li class="day off"><span>25</span><i class="tape blue"></i></li><li class="day free"><button type="button" data-day="26" aria-label="26 — свободно, записаться">26</button></li><li class="day busy"><span>27</span><i class="tape red"></i></li><li class="day free"><button type="button" data-day="28" aria-label="28 — свободно, записаться">28</button></li><li class="day free"><button type="button" data-day="29" aria-label="29 — свободно, записаться">29</button></li><li class="day free"><button type="button" data-day="30" aria-label="30 — свободно, записаться">30</button></li><li class="day off"><span>31</span><i class="tape blue"></i></li><!--/@calendar--></ul>
+        <div class="cal-legend">
+          <span><i style="background:var(--red)"></i>занято</span>
+          <span><i style="background:var(--blue)"></i>нерабочие дни</span>
+          <span>цифра — свободно, жми</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <ol class="steps"><!--@steps--><li><span class="step-n">01</span>выбери свободный эскиз или придумай идею</li><li><span class="step-n">02</span>нажми на свободный день в календаре — текст заявки скопируется</li><li><span class="step-n">03</span>вставь его в tg или директ и добавь фото места</li><!--/@steps--></ol>
+        <p class="price-note" data-c="booking.price">цена — по эскизу, размеру и месту. назову после консультации в dm / tg.</p>
+        <div class="btns">
+          <a class="btn btn-red" data-href="contacts.tg" href="https://t.me/sarcomatatt" target="_blank" rel="noopener">написать в tg</a>
+          <a class="btn btn-ghost" data-href="contacts.dm" href="https://ig.me/m/sarcoma.tatt" target="_blank" rel="noopener">директ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== you: зажившие и отзывы ===== -->
+<section class="sec" id="you">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="plate red" data-c="reviews.title">отзывы, которые мы заслужили!</span><h2>you</h2></div>
+    <div class="you-grid">
+      <div class="win healed reveal">
+        <div class="win-bar"><b data-c="reviews.healed.label">vol.14 · 70% — healed</b><i></i><i></i></div>
+        <img data-img="reviews.healed.img" src="img/full/vol14b.webp" alt="Зажившая работа vol.14" width="900" height="1200" loading="lazy">
+      </div>
+      <ul class="bubbles reveal"><!--@reviews--><li class="bubble"><p>пишу значит eva.exe, говорю: чувиха, как же тату хочется — и на след. день она уже у меня на руке. быстро, чётко, вообще класс, шик, блеск</p><span class="meta">клиент · директ</span></li><li class="bubble right"><p>реально выглядит круто, и я счастливый как ребёнок. лучше, чем ожидание, в сто раз. не ошибся с мастером</p><span class="meta">клиент · директ</span></li><li class="bubble"><p>спасибо за прекрасные тату, очень аккуратно</p><span class="meta">клиент · директ</span></li><li class="bubble right"><p>ЭТО КАПЕЦ КЛАССНОООО, ПРОСТО НИЩТЯК ВООБЩЕ</p><span class="meta">клиент · директ</span></li><!--/@reviews--></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== stickers ===== -->
+<section class="sec" id="stickers">
+  <div class="wrap st-grid">
+    <ul class="packs reveal"><!--@stickers--><li><img src="img/thumb/stickers1.webp" alt="Стикеры sarcoma, пак #1" loading="lazy" width="560" height="697"><span class="file">пак #1</span></li><li><img src="img/thumb/stickers2.webp" alt="Стикеры sarcoma, пак #2" loading="lazy" width="560" height="697"><span class="file">пак #2</span></li><!--/@stickers--></ul>
+    <div class="reveal">
+      <div class="sec-head"><span class="plate">• в наличии •</span><h2>stickers</h2></div>
+      <ul class="specs"><!--@specs--><li>- формат A4</li><li>- винил, матовые</li><li>- на плотной бумаге</li><li>- не боятся воды и царапин</li><!--/@specs--></ul>
+      <p class="price-big" data-c="stickers.price">3 000 ₸</p>
+      <p data-c="stickers.per">за пак, 8–9 стикеров</p>
+      <a class="btn btn-red" data-href="contacts.tg" href="https://t.me/sarcomatatt" target="_blank" rel="noopener">забронировать пак</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== обучение ===== -->
+<section class="sec" id="school">
+  <div class="wrap">
+    <div class="school reveal">
+      <span class="plate red">• обучение •</span>
+      <h3>school</h3>
+      <p data-c="school.text">учу бить тату. набираю учеников сезонами — прошлые наборы были в мае/июне и октябре/ноябре.</p>
+      <a class="btn" data-href="contacts.tg" href="https://t.me/sarcomatatt" target="_blank" rel="noopener"><span data-c="school.cta">узнать про следующий набор</span> →</a>
+      <svg class="spark big-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 2.6 10.6 12 12-9.4 1.4-11.4 5.6-12 12-.6-6.4-2.6-10.6-12-12 9.4-1.4 11.4-5.6 12-12z"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== faq ===== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="plate">• вопросы •</span><h2>faq</h2></div>
+    <div class="faq reveal"><!--@faq--><details><summary>сколько стоит тату?<i aria-hidden="true">+</i></summary><p>зависит от эскиза, размера и места. скинь идею и фото места в dm/tg — назову цену после консультации.</p></details><details><summary>можно со своей идеей?<i aria-hidden="true">+</i></summary><p>да. расскажи, что хочешь, приложи референсы — обсудим и нарисую эскиз.</p></details><details><summary>что значит красный крест на эскизе?<i aria-hidden="true">+</i></summary><p>эскиз уже забрали. свободные подписаны • available design •, на «бронь» — пока думают.</p></details><details><summary>как подготовиться к сеансу?<i aria-hidden="true">+</i></summary><p>выспаться, нормально поесть, накануне без алкоголя. остальное расскажу перед сеансом.</p></details><details><summary>как ухаживать за тату?<i aria-hidden="true">+</i></summary><p>подробно расскажу и напишу после сеанса. зажившие работы — в актуальном • healed •.</p></details><!--/@faq--></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span class="tagword" aria-hidden="true">SARCOMA</span>
+  <div class="wrap">
+    <div class="btns">
+      <a class="btn" data-href="contacts.tg" href="https://t.me/sarcomatatt" target="_blank" rel="noopener">tg <span data-c="contacts.tgName">@sarcomatatt</span></a>
+      <a class="btn" data-href="contacts.ig" href="https://www.instagram.com/sarcoma.tatt/" target="_blank" rel="noopener">instagram</a>
+      <a class="btn" data-href="contacts.threads" href="https://www.threads.com/@sarcoma.tatt" target="_blank" rel="noopener">threads</a>
+    </div>
+    <small>sarcoma.tatt ~ 2o26 · Астана</small>
+    <small>демо-сайт: собран как пример по открытому профилю @sarcoma.tatt</small>
+  </div>
+</footer>
+
+<!-- Просмотр работы во весь экран -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы" hidden>
+  <div class="lb-top"><b id="lb-name"></b><span id="lb-count"></span><button type="button" class="lb-btn" id="lb-close" aria-label="Закрыть">×</button></div>
+  <div class="lb-pic"><img id="lb-img" alt=""></div>
+  <div class="lb-bottom">
+    <button type="button" class="lb-btn" id="lb-prev" aria-label="Предыдущая">←</button>
+    <span id="lb-note"></span>
+    <button type="button" class="lb-btn" id="lb-next" aria-label="Следующая">→</button>
+  </div>
+</div>
+
+<!-- Панель с текстом заявки -->
+<div class="book-sheet" id="sheet" role="dialog" aria-label="Заявка" hidden>
+  <div class="sheet-top"><span class="plate" id="sheet-title"></span><button type="button" class="sheet-x" id="sheet-close" aria-label="Закрыть">×</button></div>
+  <p id="sheet-copied"></p>
+  <textarea id="sheet-text" aria-label="Текст заявки"></textarea>
+  <div class="btns">
+    <a class="btn btn-red" data-href="contacts.tg" href="https://t.me/sarcomatatt" target="_blank" rel="noopener">открыть tg</a>
+    <a class="btn btn-ghost" data-href="contacts.dm" href="https://ig.me/m/sarcoma.tatt" target="_blank" rel="noopener">директ</a>
+    <button type="button" class="btn btn-ghost" id="sheet-copy">копировать</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
