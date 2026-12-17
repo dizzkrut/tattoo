@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>daditatts — тату в Астане, работы и запись</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Работы по стилям и запись на консультацию онлайн.">
+<meta name="description" content="Работы, цены и запись на тату онлайн.">
 <meta property="og:title" content="daditatts — тату в Астане, работы и запись">
 <meta property="og:image" content="https://dizzkrut.github.io/tattoo/daditatts/img/spider-sigil.jpg">
-<meta property="og:description" content="Работы по стилям и запись на консультацию онлайн.">
+<meta property="og:description" content="Работы, цены и запись на тату онлайн.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -224,7 +224,7 @@ section[id]{scroll-margin-top:64px}
 <div id="site">
 <header><div class="wrap nav">
   <div class="logo" id="logoName">Тату-студия</div>
-  <nav class="links"><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#prepay">Предоплата</a><a href="#care">Уход</a><a href="#about">О мастере</a><a href="#book">Консультация</a><a href="#faq">Вопросы</a></nav>
+  <nav class="links"><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#prepay">Предоплата</a><a href="#care">Уход</a><a href="#about">О мастере</a><a href="#book">Запись</a><a href="#faq">Вопросы</a></nav>
   <a class="btn soft" href="#book">Записаться</a>
 </div></header>
 
@@ -233,7 +233,7 @@ section[id]{scroll-margin-top:64px}
     <div class="kicker" id="kicker">Диана · тату в Астане</div>
     <h1>Острые линии <em>и красный цвет</em></h1>
     <p class="lead">Кибер-сигилизм, графика, красные работы и мини-тату по приятным ценам. Посмотрите работы, выберите похожую — и запишитесь в Директ.</p>
-    <div class="cta"><a class="btn pri" href="#book">Записаться на консультацию</a><a class="btn ghost" href="#works">Смотреть работы</a></div>
+    <div class="cta"><a class="btn pri" href="#book">Записаться на сеанс</a><a class="btn ghost" href="#works">Смотреть работы</a></div>
     <div class="trust">
       <div><b>от 8 000 ₸</b>стоимость тату</div>
       <div><b>5 000 ₸</b>предоплата при записи</div>
@@ -292,8 +292,8 @@ section[id]{scroll-margin-top:64px}
 </div></section>
 
 <section id="book"><div class="wrap">
-  <h2>Запись на консультацию</h2>
-  <p class="sub">Выберите удобное время — мастер посмотрит вашу идею, предложит эскиз и назовёт стоимость лично.</p>
+  <h2>Запись на сеанс</h2>
+  <p class="sub">Выберите удобный день и время, опишите идею — заявка уйдёт мастеру в Директ.</p>
   <div class="book">
     <div class="panel">
       <div class="lbl">День</div><div class="days" id="days"></div>
@@ -369,13 +369,13 @@ section[id]{scroll-margin-top:64px}
   </div>
   <div class="panel hours">
     <div class="lbl">Часы работы</div>
-    <div class="row"><span>Пн–Сб</span><b>11:00–22:00</b></div>
-    <div class="row"><span>Вс</span><b>по записи</b></div>
-    <p class="note" style="margin:14px 0">Работаем только по записи — так у мастера есть время на каждого. Свободное время видно на сайте.</p>
+    <div class="row"><span>Сеансы</span><b>по записи</b></div>
+    <div class="row"><span>Запись</span><b>в Директ</b></div>
+    <p class="note" style="margin:14px 0">Работаю только по записи — напишите в Директ, подберём удобное время.</p>
     <a class="btn pri" href="#book">Выбрать время</a>
   </div>
 </div></section>
-<footer>Демо-сайт · сделан под вашу студию · фото сгенерированы для примера</footer>
+<footer>Демо-сайт · сделан под мастера · работы — из Instagram @daditatts</footer>
 <a class="fab" id="fab" href="#">Директ</a>
 </div>
 
@@ -512,7 +512,7 @@ function renderWorks(){
   document.getElementById('worksGrid').innerHTML = WORKS.map(function(w, i){
     if (styleFilter !== 'Все' && w.style !== styleFilter) return '';
     return '<button class="work" onclick="openLb(' + i + ')"><div class="ph"><img src="' + w.img + '" alt="' + esc(w.title) + '" loading="lazy"><span class="tag">' + w.style + '</span></div>' +
-      '<div class="body"><h3>' + esc(w.title) + '</h3><div class="meta">' + w.place + ' · ' + w.size + ' · ' + w.hours + ' ч</div></div></button>';
+      '<div class="body"><h3>' + esc(w.title) + '</h3><div class="meta">' + w.place + ' · ' + w.size + '</div></div></button>';
   }).join('');
 }
 function openLb(i){
@@ -520,7 +520,6 @@ function openLb(i){
   document.getElementById('lbImg').src = w.img;
   document.getElementById('lbInfo').innerHTML = '<span class="note">' + w.style + '</span><h3 style="font-size:22px">' + esc(w.title) + '</h3>' +
     '<div class="row"><span>Место</span><b>' + w.place + '</b></div><div class="row"><span>Размер</span><b>' + w.size + '</b></div>' +
-    '<div class="row"><span>Время работы</span><b>' + w.hours + ' ч</b></div>' +
     '<button class="btn pri" style="margin-top:8px" onclick="likeWork(' + i + ')">Хочу похожую</button>';
   document.getElementById('lb').classList.add('on');
 }
@@ -568,7 +567,7 @@ function renderBook(){
     return '<button class="slot' + (sel.slot === s ? ' on' : '') + '" onclick="sel.slot=' + s + ';renderBook()">' + hh(s) + '</button>';
   }).join('');
   var free = SLOTS.filter(function(s){ return !busy[s]; }).length;
-  document.getElementById('slotNote').textContent = free ? 'Консультация около 30 минут, в студии или по видеосвязи.' : 'На этот день всё занято — выберите другой.';
+  document.getElementById('slotNote').textContent = free ? 'Время начала сеанса — мастер подтвердит его в Директе.' : 'На этот день всё занято — выберите другой.';
   document.getElementById('payBox').innerHTML = sel.slot === null ? 'Выберите день и время' :
     '<b>' + dname(date) + ', ' + dlong(date) + ' в ' + hh(sel.slot) + '</b><br>Предоплата 5 000 ₸ — после подтверждения времени в Директе.';
   document.getElementById('sendBtn').disabled = sel.slot === null;
@@ -584,7 +583,7 @@ function sendBooking(){
   document.getElementById('okText').textContent = dname(date) + ', ' + dlong(date) + ' в ' + hh(sel.slot) + '. Идея: ' + (idea || 'обсудим');
   document.getElementById('form').style.display = 'none';
   document.getElementById('ok').classList.add('on');
-  var text = 'Здравствуйте! Хочу записаться на консультацию: ' + dlong(date) + ' в ' + hh(sel.slot) + '.\nИдея: ' + (idea || 'обсудим') + '\nИмя: ' + name + ', ' + phone;
+  var text = 'Здравствуйте! Хочу записаться на тату: ' + dlong(date) + ' в ' + hh(sel.slot) + '.\nИдея: ' + (idea || 'обсудим') + '\nИмя: ' + name + ', ' + phone;
   if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
   window.open(waLink(text), '_blank');
   sel.slot = null; renderBook();
@@ -647,8 +646,8 @@ function setMode(adm){
   if (CONFIG.instagram) c += '<div>Instagram: @' + CONFIG.instagram + '</div>';
   if (CONFIG.address) c += '<div>' + CONFIG.address + '</div>';
   document.getElementById('contactList').innerHTML = c;
-  document.getElementById('waBtn').href = waLink('Здравствуйте! Хочу записаться на консультацию по тату');
-  document.getElementById('fab').href = waLink('Здравствуйте! Хочу записаться на консультацию по тату');
+  document.getElementById('waBtn').href = waLink('Здравствуйте! Хочу записаться на тату');
+  document.getElementById('fab').href = waLink('Здравствуйте! Хочу записаться на тату');
   var gis = CONFIG.gis || 'https://2gis.kz/astana/search/' + encodeURIComponent(CONFIG.name);
   document.getElementById('revBtn').href = gis + (CONFIG.gis ? '/tab/reviews' : '');
   document.getElementById('gisBtn').href = 'https://instagram.com/daditatts';
