@@ -153,15 +153,21 @@ if (typeof document !== 'undefined') {
     initBooking();
   }
 
-  // «показать ещё»: кнопка раскрывает спрятанные карточки своего раздела
+  // «показать ещё» ↔ «скрыть»: кнопка раскрывает спрятанные карточки раздела
+  // и сворачивает их обратно (тогда страница возвращается к началу раздела)
   function initMore() {
-    [['#more', '.work.more'], ['#more-designs', '.design.more']].forEach(function (p) {
+    [['#more', '.work', '#works'], ['#more-designs', '.design', '#designs']].forEach(function (p) {
       var btn = $(p[0]);
       if (!btn) return;
-      if (!$$(p[1]).length) { btn.hidden = true; return; }
+      var extra = $$(p[1] + '.more'); // карточки, спрятанные при загрузке
+      if (!extra.length) { btn.hidden = true; return; }
+      var showText = btn.textContent, open = false;
       btn.addEventListener('click', function () {
-        $$(p[1]).forEach(function (li) { li.classList.remove('more'); });
-        btn.hidden = true;
+        open = !open;
+        extra.forEach(function (li) { li.classList.toggle('more', !open); });
+        btn.textContent = open ? 'скрыть ↑' : showText;
+        btn.setAttribute('aria-expanded', open);
+        if (!open) $(p[2]).scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   }
@@ -271,8 +277,29 @@ if (typeof document !== 'undefined') {
         }
       });
     });
+    // Стикеры: заявка на пак
+    $$('.want-pack').forEach(function (b) {
+      b.addEventListener('click', function () {
+        openSheet('• стикеры •',
+          'привет! хочу стикерпак (' + C.stickers.price + ').\nкакой: #1 / #2\nсколько паков: ');
+      });
+    });
+
+    function closeSheet() {
+      sheet.hidden = true;
+      $$('.day.free button').forEach(function (x) { x.classList.remove('picked'); });
+    }
     $('#sheet-copy').addEventListener('click', function () { copy(sheetText.value); });
-    $('#sheet-close').addEventListener('click', function () { sheet.hidden = true; });
+    $('#sheet-close').addEventListener('click', closeSheet);
+    // Закрыть по Esc (если не открыт просмотр работы) и по тапу мимо панели
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !sheet.hidden && $('#lightbox').hidden) closeSheet();
+    });
+    document.addEventListener('click', function (e) {
+      if (sheet.hidden || sheet.contains(e.target)) return;
+      if (e.target.closest('.day.free button, .want, .want-pack')) return; // эти кнопки сами открывают панель
+      closeSheet();
+    });
   }
 
 }
