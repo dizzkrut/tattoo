@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Татьяна · tattyana ink — тату-мастер в Астане</title>
+<meta name="description" content="Тату любой сложности в Астане: графика, персонажи, цветы, орнамент и красная тушь. Свободные эскизы, бесплатная консультация, запись в директ.">
+<meta name="theme-color" content="#eeebe7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Основа ============
+   Настроение — её сторис: светлый шёлк, тонкая графика, бордовый курсив,
+   золотые сургучные печати (обложки «Актуального») и капля красной туши. */
+:root {
+  --silk: #eeebe7;
+  --silk-2: #e2ded9;
+  --paper: #f8f6f3;
+  --ink: #1f1b1a;
+  --muted: #6e6662;
+  --line: rgba(31, 27, 26, .14);
+  --wine: #7a1622;       /* как «Available for booking» в её сторис */
+  --red: #c4202c;        /* красная тушь из работ */
+  --gold: #b48a47;
+  --gold-hi: #f1d9a0;
+  --gold-lo: #6d4c1c;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r: 22px;
+  --wrap: 1180px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--silk);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  overflow-x: hidden;
+}
+body.no-scroll { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
+p { margin: 0 0 1em; }
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+/* Шёлковые складки на фоне — рисуем SVG, а не картинкой */
+.silk {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 85% 10%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(50% 35% at 5% 55%, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(70% 50% at 70% 95%, rgba(200,194,188,.5), transparent 70%),
+    var(--silk);
+}
+.silk svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ============ Общие элементы ============ */
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+}
+.star { width: 12px; height: 12px; fill: var(--red); flex: none; }
+.h2 {
+  font: italic 500 clamp(46px, 8vw, 92px)/.95 var(--serif);
+  letter-spacing: -.01em;
+}
+.h2 em { color: var(--wine); }
+.sub { color: var(--muted); max-width: 520px; }
+.sec { padding: clamp(70px, 11vw, 130px) 0; position: relative; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(30px, 5vw, 54px); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--wine);
+  background: var(--wine); color: #fff; text-decoration: none;
+  font: 600 15px/1 var(--sans); letter-spacing: .01em;
+  transition: transform .2s, background .2s, box-shadow .2s;
+  box-shadow: 0 10px 24px -12px rgba(122, 22, 34, .7);
+}
+.btn:hover { background: #5f0f19; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); box-shadow: none; }
+.btn-ghost:hover { background: rgba(255,255,255,.6); }
+.btn-small { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Плавное появление */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============ Сургучная печать (обложки её «Актуального») ============ */
+.seal {
+  position: relative; display: grid; place-items: center;
+  width: 78px; aspect-ratio: 1;
+  border-radius: 47% 53% 50% 50% / 52% 47% 53% 48%;
+  background:
+    radial-gradient(circle at 32% 28%, var(--gold-hi), transparent 42%),
+    radial-gradient(circle at 70% 78%, var(--gold-lo), transparent 55%),
+    radial-gradient(circle, #d4ab62 0%, var(--gold) 55%, #8f6a2c 100%);
+  box-shadow: inset 0 -4px 8px rgba(80, 50, 10, .45), inset 0 3px 6px rgba(255, 240, 200, .55), 0 6px 14px -6px rgba(60, 40, 10, .55);
+}
+.seal::before { /* вдавленное кольцо */
+  content: ''; position: absolute; inset: 11%;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 3px rgba(80, 50, 10, .5), 0 1px 0 rgba(255, 240, 200, .5);
+}
+.seal svg {
+  position: relative; width: 56%; height: 56%;
+  fill: none; stroke: #5b3d12; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 1px 0 rgba(255, 236, 190, .8));
+}
+
+/* ============ Шапка ============ */
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  transition: background .3s, box-shadow .3s;
+}
+.top.is-scrolled { background: rgba(238, 235, 231, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo .seal { width: 42px; }
+.logo .seal::before { inset: 9%; }
+.logo-mark { position: relative; font: italic 600 22px/1 var(--serif); color: #4e3410; text-shadow: 0 1px 0 rgba(255, 236, 190, .8); }
+.logo-name { font: italic 500 26px/1 var(--serif); }
+.menu { display: flex; gap: 28px; }
+.menu a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
+.menu a:hover { color: var(--wine); }
+.top .btn { min-height: 42px; padding: 0 20px; font-size: 14px; }
+.burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.5); position: relative; }
+.burger span, .burger span::before { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--ink); content: ''; transition: transform .3s; }
+.burger span { top: 18px; }
+.burger span::before { left: 0; right: 0; top: 6px; }
+.menu-open .burger span { transform: translateY(3px) rotate(45deg); }
+.menu-open .burger span::before { transform: translateY(-6px) rotate(-90deg); }
+
+/* ============ Первый экран ============ */
+.hero { padding: 120px 0 40px; min-height: 100svh; display: grid; align-items: center; }
+.hero-in { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+.hero h1 { margin: 22px 0 26px; }
+.h1-a { display: block; font: italic 500 clamp(92px, 15vw, 190px)/.8 var(--serif); letter-spacing: -.03em; }
+.h1-b { position: relative; display: inline-block; font: italic 500 clamp(38px, 5.6vw, 70px)/1 var(--serif); color: var(--wine); margin-top: 8px; padding-left: .5em; }
+.h1-b svg { position: absolute; left: .4em; right: -6%; bottom: -14px; width: 100%; height: 18px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; opacity: .75; }
+.lead { font-size: 18px; max-width: 470px; color: #3d3735; }
+.chips { list-style: none; padding: 0; margin: 26px 0 34px; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.55); font-size: 14px; font-weight: 500; }
+.chips .star { width: 10px; height: 10px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Коллаж справа: эскиз жабы + фото работы + печать с текстом по кругу */
+.collage { position: relative; aspect-ratio: 4 / 5; max-width: 500px; margin-left: auto; width: 100%; }
+.arch {
+  position: absolute; inset: 0 8% 6% 0;
+  border-radius: 999px 999px 26px 26px;
+  background: linear-gradient(160deg, #fbfaf8, #e9e5e0);
+  box-shadow: 0 30px 60px -30px rgba(60, 40, 30, .35), inset 0 0 0 1px rgba(255,255,255,.8);
+  overflow: hidden;
+}
+.arch img { position: absolute; left: 50%; top: 52%; width: 92%; transform: translate(-50%, -50%) rotate(-2deg); mix-blend-mode: multiply; }
+.note {
+  position: absolute; left: -2%; top: 6%;
+  font: italic 500 26px/1 var(--serif); color: var(--wine);
+  transform: rotate(-8deg);
+}
+.note svg { display: block; width: 70px; height: 38px; margin: 4px 0 0 60px; fill: none; stroke: var(--wine); stroke-width: 1.4; stroke-linecap: round; }
+.polaroid {
+  position: absolute; right: 0; bottom: 0; width: 42%;
+  padding: 8px 8px 30px; background: #fff; border-radius: 4px;
+  box-shadow: 0 20px 40px -18px rgba(40, 25, 20, .5);
+  transform: rotate(5deg);
+}
+.polaroid img { border-radius: 2px; }
+.polaroid span { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; font: italic 500 17px/1 var(--serif); }
+.ring { position: absolute; left: -4%; bottom: 10%; width: 128px; aspect-ratio: 1; }
+.ring .seal { position: absolute; inset: 23%; width: auto; }
+.ring > svg { position: absolute; inset: 0; animation: spin 26s linear infinite; }
+.ring text { font: 600 9px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: var(--ink); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ring > svg { animation: none; } }
+
+/* ============ Печати-навигация (как «Актуальное») ============ */
+.seals { padding: 10px 0 0; }
+.seals ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: clamp(12px, 5vw, 60px); flex-wrap: wrap; }
+.seal-link { display: grid; justify-items: center; gap: 10px; text-decoration: none; }
+.seal-link .seal { transition: transform .35s; }
+.seal-link:hover .seal { transform: rotate(-8deg) scale(1.05); }
+.seal-label { font-size: 13px; font-weight: 600; }
+
+/* ============ Работы ============ */
+.filters { list-style: none; margin: 0 0 28px; padding: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  white-space: nowrap; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.5);
+  font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s;
+}
+.filter sup { font-size: 10px; color: var(--muted); margin-left: 2px; }
+.filter:hover { border-color: var(--wine); }
+.filter.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.filter.is-on sup { color: rgba(255,255,255,.6); }
+.works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.work.is-more { display: none; }
+.work[hidden] { display: none; }
+.work-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--silk-2); }
+.work-btn img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s ease; }
+.work-btn:hover img { transform: scale(1.04); }
+.work-cap {
+  position: absolute; inset: auto 0 0; padding: 40px 16px 14px; text-align: left;
+  background: linear-gradient(transparent, rgba(20, 14, 12, .72)); color: #fff;
+  display: grid; gap: 2px;
+}
+.work-name { font: italic 500 22px/1.1 var(--serif); }
+.work-note { font-size: 12px; opacity: .8; }
+.works-foot { display: flex; justify-content: center; margin-top: 34px; }
+.works-foot .btn[hidden] { display: none; }
+
+/* ============ Эскиз → кожа ============ */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9); border-radius: var(--r); padding: 16px; }
+.pair-stage { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; cursor: pointer; background: #fff; }
+.pair-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s ease, transform .8s ease; }
+.pair-skin { opacity: 0; transform: scale(1.05); }
+.show-skin .pair-skin { opacity: 1; transform: none; }
+.show-skin .pair-sketch { opacity: 0; }
+.pair-tag { position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.88); font-size: 12px; font-weight: 600; transition: opacity .4s; }
+.pair-tag-skin { opacity: 0; background: var(--wine); color: #fff; }
+.show-skin .pair-tag-skin { opacity: 1; }
+.show-skin .pair-tag-sketch { opacity: 0; }
+.pair h3 { font: italic 500 34px/1 var(--serif); margin-bottom: 10px; }
+.pair p { font-size: 15px; color: var(--muted); }
+.switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--silk-2); }
+.switch button { border: 0; background: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.switch .is-on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+
+/* ============ Wannado ============ */
+.demo-note { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); padding: 8px 14px; border: 1px dashed rgba(122, 22, 34, .35); border-radius: 999px; }
+.demo-note b { color: var(--wine); letter-spacing: .1em; font-size: 11px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.card { background: var(--paper); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 14px 30px -22px rgba(40, 25, 20, .5); transition: transform .3s; }
+.card:hover { transform: translateY(-4px); }
+.card-pic { padding: 0; border: 0; background: #fff; display: block; }
+.card-pic img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; }
+.card-body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-status { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2f7a4a; }
+.is-set .card-status { color: var(--gold-lo); }
+.is-booked .card-status { color: var(--muted); }
+.card h3 { font: italic 500 22px/1.1 var(--serif); flex: 1; }
+.card .btn { align-self: flex-start; }
+.card-off { font-size: 13px; color: var(--muted); font-style: italic; }
+.is-booked .card-pic img { filter: grayscale(.4); opacity: .75; }
+
+/* ============ Примерка ============ */
+.tryon { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+.tryon-pic { position: relative; }
+.tryon-pic img { border-radius: 999px 999px var(--r) var(--r); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 30%; box-shadow: 0 30px 60px -30px rgba(60, 40, 30, .45); }
+.tryon-pic .seal { position: absolute; right: -14px; top: 18%; width: 88px; transform: rotate(10deg); }
+.quote { font: italic 500 clamp(24px, 3vw, 32px)/1.25 var(--serif); color: var(--wine); margin: 24px 0; padding-left: 22px; border-left: 2px solid var(--red); }
+.price-tag { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: var(--paper); font-weight: 600; }
+
+/* ============ Обо мне ============ */
+.me { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+.me-pics { position: relative; max-width: 330px; margin-inline: auto; }
+.me-photo { border-radius: 999px 999px 24px 24px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(60, 40, 30, .45); }
+.me-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; }
+.me-cat { position: absolute; right: -8%; bottom: -6%; width: 44%; text-align: center; }
+.me-cat img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 50%; border: 6px solid var(--silk); box-shadow: 0 12px 30px -14px rgba(40,25,20,.5); }
+.me-cat span { display: block; margin-top: 12px; font: italic 500 18px/1.1 var(--serif); color: var(--wine); transform: rotate(-4deg); }
+.me-text p { font-size: 17px; color: #3d3735; }
+.facts { margin: 30px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.facts div { background: var(--paper); padding: 14px 16px; }
+.facts dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; font-size: 15px; }
+
+/* ============ Как проходит + цены ============ */
+.how { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.steps li { background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9); border-radius: var(--r); padding: 22px; }
+.step-n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--wine); font: italic 600 20px/1 var(--serif); color: var(--wine); margin-bottom: 16px; }
+.steps h3 { font: italic 500 26px/1.1 var(--serif); margin-bottom: 6px; }
+.steps p { margin: 0; color: var(--muted); font-size: 15px; }
+.prices { background: var(--ink); color: #f3efe9; border-radius: var(--r); padding: 28px; position: relative; overflow: hidden; }
+.prices h3 { font: italic 500 36px/1 var(--serif); margin-bottom: 20px; }
+.prices ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.prices li { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+.prices li span { font-size: 15px; }
+.prices li i { border-bottom: 1px dotted rgba(255,255,255,.25); margin-bottom: 6px; }
+.prices li b { grid-column: 1 / -1; font: italic 500 22px/1.2 var(--serif); color: var(--gold-hi); }
+.prices small { display: block; margin-top: 20px; color: rgba(243,239,233,.55); font-size: 13px; }
+.prices .seal { position: absolute; right: -18px; top: -18px; width: 96px; opacity: .9; }
+
+/* ============ Отзывы ============ */
+.reviews { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.reviews li { position: relative; background: var(--paper); border-radius: 22px 22px 22px 6px; padding: 24px 22px 20px; box-shadow: 0 14px 30px -24px rgba(40,25,20,.5); }
+.reviews li:nth-child(even) { border-radius: 22px 22px 6px 22px; transform: translateY(24px); }
+.reviews blockquote { margin: 0 0 14px; font: italic 500 25px/1.15 var(--serif); }
+.reviews span { font-size: 12px; color: var(--muted); }
+
+/* ============ Вопросы ============ */
+.faq-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; }
+details { border-bottom: 1px solid var(--line); }
+summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; cursor: pointer; font: italic 500 26px/1.15 var(--serif); }
+summary::-webkit-details-marker { display: none; }
+summary i { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); }
+summary i::before, summary i::after { content: ''; position: absolute; left: 10px; right: 10px; top: 16px; height: 1.5px; background: var(--wine); transition: transform .3s; }
+summary i::after { transform: rotate(90deg); }
+details[open] summary i::after { transform: none; }
+details p { color: var(--muted); padding-bottom: 20px; max-width: 600px; }
+
+/* ============ Запись ============ */
+.book { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: start; }
+.form { background: var(--paper); border-radius: 28px; padding: clamp(22px, 4vw, 40px); box-shadow: 0 30px 60px -40px rgba(40,25,20,.6); }
+.field { margin-bottom: 22px; }
+.field > span, fieldset legend { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; padding: 0; }
+fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
+.input {
+  width: 100%; border: 1px solid var(--line); border-radius: 14px; background: #fff;
+  padding: 14px 16px; font: 400 16px/1.4 var(--sans); color: var(--ink); resize: vertical;
+}
+.input:focus { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(122, 22, 34, .12); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; transition: all .2s; }
+.pick input:checked + span { background: var(--wine); border-color: var(--wine); color: #fff; }
+.pick input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 15px; margin-bottom: 26px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--wine); }
+.form .btn { width: 100%; min-height: 58px; font-size: 16px; }
+.form-alt { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.dm { position: sticky; top: 100px; background: #fff; border-radius: 28px; padding: 18px; box-shadow: 0 30px 60px -40px rgba(40,25,20,.6); }
+.dm-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.dm-head .seal { width: 40px; }
+.dm-head .seal::before { inset: 9%; }
+.dm-head b { display: block; font-size: 15px; }
+.dm-head small { color: var(--muted); font-size: 12px; }
+.dm-body { min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 4px 4px; }
+.bubble { align-self: flex-end; max-width: 92%; background: linear-gradient(135deg, #8a1b2a, var(--wine)); color: #fff; border-radius: 22px 22px 6px 22px; padding: 14px 16px; font-size: 15px; white-space: pre-line; }
+.dm-hint { margin: 12px 4px 0; font-size: 13px; color: var(--muted); text-align: right; }
+
+/* ============ Подвал ============ */
+.foot { padding: 70px 0 40px; border-top: 1px solid var(--line); }
+.foot-in { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 30px; }
+.foot .logo-name { font-size: 40px; }
+.foot h3 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--wine); }
+.foot-note { margin-top: 50px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+/* ============ Просмотр фото ============ */
+.viewer { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(24, 18, 16, .92); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; padding: 60px 70px; }
+.viewer.is-on { opacity: 1; visibility: visible; }
+.viewer figure { margin: 0; display: grid; justify-items: center; gap: 14px; }
+.viewer img { max-height: calc(100svh - 150px); width: auto; border-radius: 12px; }
+.viewer figcaption { color: #fff; font: italic 500 26px/1 var(--serif); display: flex; gap: 16px; align-items: baseline; }
+.viewer-count { font: 500 13px var(--sans); opacity: .6; }
+.viewer button { position: absolute; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; display: grid; place-items: center; }
+.viewer button:hover { background: rgba(255,255,255,.18); }
+.viewer button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.viewer-close { top: 16px; right: 16px; }
+.viewer-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.viewer-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 120; transform: translate(-50%, 30px); opacity: 0; transition: all .35s; background: var(--ink); color: #fff; padding: 14px 20px; border-radius: 14px; font-size: 14px; max-width: calc(100% - 32px); text-align: center; pointer-events: none; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ Адаптив ============ */
+@media (max-width: 1080px) {
+  .works { grid-template-columns: repeat(3, 1fr); }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .pairs { grid-template-columns: 1fr; }
+  .reviews { grid-template-columns: 1fr 1fr; }
+  .reviews li:nth-child(even) { transform: none; }
+}
+@media (max-width: 860px) {
+  .menu { position: fixed; inset: 72px 0 auto; flex-direction: column; gap: 0; padding: 10px 20px 24px; background: rgba(238, 235, 231, .97); backdrop-filter: blur(12px); box-shadow: 0 20px 30px -20px rgba(0,0,0,.2); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: all .3s; }
+  .menu a { padding: 14px 0; font: italic 500 28px/1 var(--serif); color: var(--ink); border-bottom: 1px solid var(--line); }
+  .menu-open .menu { transform: none; opacity: 1; visibility: visible; }
+  .menu-open .top { background: rgba(238, 235, 231, .97); }
+  .burger { display: block; }
+  .top .btn { display: none; }
+  .hero { min-height: auto; padding-top: 100px; }
+  .hero-in, .tryon, .me, .how, .faq-in, .book { grid-template-columns: 1fr; }
+  .collage { margin: 10px auto 0; max-width: 420px; }
+  .dm { position: static; }
+  .me-pics { margin: 0 auto 30px; width: 80%; }
+  .tryon-pic { max-width: 380px; margin: 0 auto; width: 100%; }
+  .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 4px 20px 20px; margin-inline: -20px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { scroll-snap-align: start; }
+  .foot-in { grid-template-columns: 1fr 1fr; }
+  .foot-in > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  body { font-size: 15px; }
+  .works { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .work-btn { border-radius: 14px; }
+  .work-cap { padding: 30px 10px 10px; }
+  .work-name { font-size: 17px; }
+  .work-note { display: none; }
+  .pair { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .reviews { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+  .seal { width: 64px; }
+  .seal-label { font-size: 12px; }
+  .lead { font-size: 16px; }
+  .ring { width: 104px; }
+  .note { font-size: 22px; }
+  .viewer { padding: 60px 12px 90px; }
+  .viewer-prev, .viewer-next { top: auto; bottom: 18px; transform: none; }
+  .viewer-prev { left: calc(50% - 60px); }
+  .viewer-next { right: calc(50% - 60px); }
+  summary { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Шёлковые складки (фон) -->
+<div class="silk" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="fold" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="shade" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#b9b2ab" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#b9b2ab" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#b9b2ab" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round">
+      <path d="M-100 160 C 300 40, 520 420, 900 260 S 1400 60, 1600 220" stroke="url(#fold)" stroke-width="90"/>
+      <path d="M-100 300 C 260 180, 560 560, 960 400 S 1400 220, 1600 380" stroke="url(#shade)" stroke-width="60"/>
+      <path d="M-80 640 C 320 520, 640 860, 1040 700 S 1420 520, 1600 660" stroke="url(#fold)" stroke-width="120"/>
+      <path d="M-80 770 C 300 680, 700 980, 1100 820 S 1450 700, 1600 800" stroke="url(#shade)" stroke-width="70"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Шапка -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top" aria-label="tattyana ink — наверх">
+      <span class="seal" aria-hidden="true"><span class="logo-mark">T</span></span>
+      <span class="logo-name">tattyana ink</span>
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#works">Работы</a>
+      <a href="#wannado">Wannado</a>
+      <a href="#me">Обо мне</a>
+      <a href="#how">Как проходит</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn" href="#book">Записаться</a>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="reveal">
+        <span class="kicker"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.4 9.2L24 12l-10.6 2.8L12 24l-1.4-9.2L0 12l10.6-2.8z"/></svg><span data-c="hero.kicker">тату-мастер · Астана</span></span>
+        <h1>
+          <span class="h1-a" data-c="hero.title1">Тату</span>
+          <span class="h1-b"><span data-c="hero.title2">любой сложности</span><svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 4, 140 16, 200 8 S 280 6, 297 10"/></svg></span>
+        </h1>
+        <p class="lead" data-c="hero.lead">Я Татьяна. Бью тонкую графику, смешных и серьёзных персонажей, цветы, орнамент и красную тушь. Эскиз рисую сама — под вас и под место на теле.</p>
+        <ul class="chips"><!--@chips--><li><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.4 9.2L24 12l-10.6 2.8L12 24l-1.4-9.2L0 12l10.6-2.8z"/></svg>консультация бесплатная</li><li><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.4 9.2L24 12l-10.6 2.8L12 24l-1.4-9.2L0 12l10.6-2.8z"/></svg>студия «Тату Машина»</li><li><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.4 9.2L24 12l-10.6 2.8L12 24l-1.4-9.2L0 12l10.6-2.8z"/></svg>запись в директ</li><!--/@chips--></ul>
+        <div class="hero-cta">
+          <a class="btn" href="#book">Записаться в директ</a>
+          <a class="btn btn-ghost" href="#wannado">Свободные эскизы</a>
+        </div>
+      </div>
+
+      <div class="collage reveal" aria-hidden="true">
+        <div class="arch"><img src="img/st/froglantern.webp" alt="" width="434" height="655"></div>
+        <p class="note"><span data-c="hero.note">свободный эскиз</span><svg viewBox="0 0 70 38"><path d="M2 4 C 20 30, 45 34, 64 24 M56 18 l9 6 -10 5"/></svg></p>
+        <figure class="polaroid"><img src="img/w/s/frogsamurai.webp" alt="" width="440" height="550"><span>а это уже на коже</span></figure>
+        <div class="ring">
+          <svg viewBox="0 0 128 128">
+            <defs><path id="ringPath" d="M64 64 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs>
+            <text><textPath href="#ringPath" textLength="322" lengthAdjust="spacing">консультация бесплатно · запись в директ · </textPath></text>
+          </svg>
+          <span class="seal"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="4"/><path d="M24 20c-3-6-1-11 0-12 1 1 3 6 0 12zM28 23c5-4 10-3 11-2-1 1-5 4-11 2zM26 28c4 5 3 10 2 11-1-1-4-5-2-11zM22 28c-2 6-6 9-7 9 0-1 1-6 7-9zM20 23c-6 0-10-3-10-4 1-1 6-2 10 4z"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Печати-навигация -->
+  <nav class="seals reveal" aria-label="Быстрые переходы">
+    <ul><!--@seals--><li><a class="seal-link" href="#works"><span class="seal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14c-6 0-10 4-10 9s4 9 10 9 10-4 10-9-4-9-10-9z"/><path d="M24 18c-3 0-5 2-5 5s2 4 5 4 4-2 4-4-2-3-4-3-2 1-2 2"/><path d="M24 32v9M24 37c-3-1-5-3-6-5M24 39c3-1 5-3 6-5"/></svg></span><span class="seal-label">Работы</span></a></li><li><a class="seal-link" href="#wannado"><span class="seal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V8"/><path d="M24 14c-4-1-6-4-6-6 3 0 6 2 6 6zM24 14c4-1 6-4 6-6-3 0-6 2-6 6zM24 23c-5-1-8-4-8-7 4 0 8 3 8 7zM24 23c5-1 8-4 8-7-4 0-8 3-8 7zM24 32c-5-1-8-4-8-7 4 0 8 3 8 7zM24 32c5-1 8-4 8-7-4 0-8 3-8 7z"/></svg></span><span class="seal-label">Wannado</span></a></li><li><a class="seal-link" href="#sketch"><span class="seal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 30c-6 0-9-6-8-14 3 2 5 5 8 5s5-3 8-5c1 8-2 14-8 14z"/><path d="M24 21c-2-3-2-7 0-10 2 3 2 7 0 10z"/><path d="M24 30v12M24 38c-4 0-7-3-7-5 3 0 6 2 7 5z"/></svg></span><span class="seal-label">Эскиз → кожа</span></a></li><li><a class="seal-link" href="#me"><span class="seal"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><path d="M24 20c-3-6-1-11 0-12 1 1 3 6 0 12zM28 23c5-4 10-3 11-2-1 1-5 4-11 2zM26 28c4 5 3 10 2 11-1-1-4-5-2-11zM22 28c-2 6-6 9-7 9 0-1 1-6 7-9zM20 23c-6 0-10-3-10-4 1-1 6-2 10 4z"/></svg></span><span class="seal-label">Me&amp;myself&amp;I</span></a></li><!--/@seals--></ul>
+  </nav>
+
+  <!-- 3. Работы -->
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Работы</h2>
+        <p class="sub">Тонкая графика, персонажи, ботаника и красная тушь. Нажмите на фото, чтобы рассмотреть.</p>
+      </div>
+      <ul class="filters reveal" aria-label="Фильтр работ"><!--@filters--><li><button type="button" class="filter is-on" data-f="all" aria-pressed="true">все <sup>27</sup></button></li><li><button type="button" class="filter" data-f="frog" aria-pressed="false">жабы <sup>5</sup></button></li><li><button type="button" class="filter" data-f="char" aria-pressed="false">персонажи и звери <sup>13</sup></button></li><li><button type="button" class="filter" data-f="flower" aria-pressed="false">цветы <sup>8</sup></button></li><li><button type="button" class="filter" data-f="red" aria-pressed="false">красная тушь <sup>7</sup></button></li><li><button type="button" class="filter" data-f="orn" aria-pressed="false">орнамент <sup>3</sup></button></li><li><button type="button" class="filter" data-f="line" aria-pressed="false">графика и надписи <sup>7</sup></button></li><!--/@filters--></ul>
+      <ul class="works"><!--@works--><li class="work" data-tags="frog char"><button type="button" class="work-btn" data-i="0" aria-label="Открыть фото: Жаба-самурай"><img src="img/w/s/frogsamurai.webp" alt="Тату «Жаба-самурай»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Жаба-самурай</span><span class="work-note">делали на мастер-классе</span></span></button></li><li class="work" data-tags="char red"><button type="button" class="work-btn" data-i="1" aria-label="Открыть фото: Чертёнок с посохом"><img src="img/w/s/ramdemon.webp" alt="Тату «Чертёнок с посохом»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Чертёнок с посохом</span><span class="work-note">по моему эскизу</span></span></button></li><li class="work" data-tags="flower red"><button type="button" class="work-btn" data-i="2" aria-label="Открыть фото: Лилия-паук и змея"><img src="img/w/s/lycoris.webp" alt="Тату «Лилия-паук и змея»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Лилия-паук и змея</span></span></button></li><li class="work" data-tags="line red"><button type="button" class="work-btn" data-i="3" aria-label="Открыть фото: Большая волна"><img src="img/w/s/wave.webp" alt="Тату «Большая волна»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Большая волна</span></span></button></li><li class="work" data-tags="orn red"><button type="button" class="work-btn" data-i="4" aria-label="Открыть фото: Браслет из национальных узоров"><img src="img/w/s/bracelet.webp" alt="Тату «Браслет из национальных узоров»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Браслет из национальных узоров</span></span></button></li><li class="work" data-tags="frog char"><button type="button" class="work-btn" data-i="5" aria-label="Открыть фото: Жаба-рыцарь"><img src="img/w/s/onifrog.webp" alt="Тату «Жаба-рыцарь»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Жаба-рыцарь</span></span></button></li><li class="work" data-tags="flower"><button type="button" class="work-btn" data-i="6" aria-label="Открыть фото: Ветка сакуры"><img src="img/w/s/sakura.webp" alt="Тату «Ветка сакуры»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Ветка сакуры</span></span></button></li><li class="work" data-tags="char"><button type="button" class="work-btn" data-i="7" aria-label="Открыть фото: Кицунэ"><img src="img/w/s/fox.webp" alt="Тату «Кицунэ»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Кицунэ</span></span></button></li><li class="work" data-tags="frog char"><button type="button" class="work-btn" data-i="8" aria-label="Открыть фото: Жаба-ниндзя"><img src="img/w/s/frogarm.webp" alt="Тату «Жаба-ниндзя»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Жаба-ниндзя</span></span></button></li><li class="work" data-tags="red flower"><button type="button" class="work-btn" data-i="9" aria-label="Открыть фото: Катана и лилии"><img src="img/w/s/dagger.webp" alt="Тату «Катана и лилии»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Катана и лилии</span></span></button></li><li class="work" data-tags="char"><button type="button" class="work-btn" data-i="10" aria-label="Открыть фото: Сипуха"><img src="img/w/s/owl.webp" alt="Тату «Сипуха»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Сипуха</span></span></button></li><li class="work" data-tags="red flower"><button type="button" class="work-btn" data-i="11" aria-label="Открыть фото: Красный бамбук"><img src="img/w/s/bamboo.webp" alt="Тату «Красный бамбук»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Красный бамбук</span></span></button></li><li class="work is-more" data-tags="char"><button type="button" class="work-btn" data-i="12" aria-label="Открыть фото: Рыбка вокруг запястья"><img src="img/w/s/koi.webp" alt="Тату «Рыбка вокруг запястья»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Рыбка вокруг запястья</span></span></button></li><li class="work is-more" data-tags="char"><button type="button" class="work-btn" data-i="13" aria-label="Открыть фото: Пантера"><img src="img/w/s/hannya.webp" alt="Тату «Пантера»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Пантера</span></span></button></li><li class="work is-more" data-tags="orn"><button type="button" class="work-btn" data-i="14" aria-label="Открыть фото: Орнамент на животе"><img src="img/w/s/belly.webp" alt="Тату «Орнамент на животе»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Орнамент на животе</span></span></button></li><li class="work is-more" data-tags="orn flower"><button type="button" class="work-btn" data-i="15" aria-label="Открыть фото: Лотос с ом"><img src="img/w/s/lotus.webp" alt="Тату «Лотос с ом»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Лотос с ом</span></span></button></li><li class="work is-more" data-tags="frog char"><button type="button" class="work-btn" data-i="16" aria-label="Открыть фото: Жаба с нагинатой"><img src="img/w/s/frogwarrior.webp" alt="Тату «Жаба с нагинатой»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Жаба с нагинатой</span></span></button></li><li class="work is-more" data-tags="flower"><button type="button" class="work-btn" data-i="17" aria-label="Открыть фото: Ромашка"><img src="img/w/s/daisy.webp" alt="Тату «Ромашка»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Ромашка</span></span></button></li><li class="work is-more" data-tags="char"><button type="button" class="work-btn" data-i="18" aria-label="Открыть фото: Ласточка"><img src="img/w/s/swallow.webp" alt="Тату «Ласточка»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Ласточка</span></span></button></li><li class="work is-more" data-tags="line"><button type="button" class="work-btn" data-i="19" aria-label="Открыть фото: Entropy"><img src="img/w/s/entropy.webp" alt="Тату «Entropy»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Entropy</span></span></button></li><li class="work is-more" data-tags="red line"><button type="button" class="work-btn" data-i="20" aria-label="Открыть фото: Звёзды и лента"><img src="img/w/s/redstar.webp" alt="Тату «Звёзды и лента»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Звёзды и лента</span></span></button></li><li class="work is-more" data-tags="line char"><button type="button" class="work-btn" data-i="21" aria-label="Открыть фото: Паук и паутина"><img src="img/w/s/spider.webp" alt="Тату «Паук и паутина»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Паук и паутина</span></span></button></li><li class="work is-more" data-tags="frog char"><button type="button" class="work-btn" data-i="22" aria-label="Открыть фото: Жаба и бабочка"><img src="img/w/s/frogsword.webp" alt="Тату «Жаба и бабочка»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Жаба и бабочка</span></span></button></li><li class="work is-more" data-tags="line"><button type="button" class="work-btn" data-i="23" aria-label="Открыть фото: Солнце и лицо"><img src="img/w/s/sunface.webp" alt="Тату «Солнце и лицо»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Солнце и лицо</span></span></button></li><li class="work is-more" data-tags="char flower"><button type="button" class="work-btn" data-i="24" aria-label="Открыть фото: Птица на ветке"><img src="img/w/s/bird.webp" alt="Тату «Птица на ветке»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Птица на ветке</span></span></button></li><li class="work is-more" data-tags="flower line"><button type="button" class="work-btn" data-i="25" aria-label="Открыть фото: Веточки и звезда"><img src="img/w/s/fineflowers.webp" alt="Тату «Веточки и звезда»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Веточки и звезда</span></span></button></li><li class="work is-more" data-tags="line"><button type="button" class="work-btn" data-i="26" aria-label="Открыть фото: Lucky"><img src="img/w/s/lucky.webp" alt="Тату «Lucky»" loading="lazy" width="440" height="550"><span class="work-cap"><span class="work-name">Lucky</span></span></button></li><!--/@works--></ul>
+      <div class="works-foot"><button type="button" class="btn btn-ghost more-btn">Показать все работы</button></div>
+    </div>
+  </section>
+
+  <!-- 4. Эскиз → кожа -->
+  <section class="sec" id="sketch" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">От эскиза <em>до кожи</em></h2>
+        <p class="sub">Каждый эскиз рисую сама. Нажмите на картинку — и посмотрите, каким он стал после сеанса.</p>
+      </div>
+      <div class="pairs reveal"><!--@pairs--><article class="pair"><div class="pair-stage" data-pair="0"><img class="pair-sketch" src="img/w/ramsketch.webp" alt="Эскиз «Чертёнок»" loading="lazy" width="440" height="550"><img class="pair-skin" src="img/w/ramdemon.webp" alt="Тату «Чертёнок» на коже" loading="lazy" width="440" height="550"><span class="pair-tag pair-tag-sketch">эскиз</span><span class="pair-tag pair-tag-skin">на коже</span></div><div class="pair-text"><h3>Чертёнок</h3><p>Нарисовала персонажа целиком, на коже добавили красную тушь — рога, узор на штанах, фонарик.</p><div class="switch" role="group" aria-label="Что показать"><button type="button" class="is-on" data-show="sketch" aria-pressed="true">эскиз</button><button type="button" data-show="skin" aria-pressed="false">на коже</button></div></div></article><article class="pair"><div class="pair-stage" data-pair="1"><img class="pair-sketch" src="img/w/lilysketch.webp" alt="Эскиз «Лилии»" loading="lazy" width="440" height="550"><img class="pair-skin" src="img/st/lilyskin.webp" alt="Тату «Лилии» на коже" loading="lazy" width="440" height="550"><span class="pair-tag pair-tag-sketch">эскиз</span><span class="pair-tag pair-tag-skin">на коже</span></div><div class="pair-text"><h3>Лилии</h3><p>«Цветочное настроение»: эскиз под предплечье или икру, мягкая растушёвка и тёмный мазок.</p><div class="switch" role="group" aria-label="Что показать"><button type="button" class="is-on" data-show="sketch" aria-pressed="true">эскиз</button><button type="button" data-show="skin" aria-pressed="false">на коже</button></div></div></article><!--/@pairs--></div>
+    </div>
+  </section>
+
+  <!-- 5. Wannado: свободные эскизы -->
+  <section class="sec" id="wannado" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <h2 class="h2">Wannado</h2>
+          <p class="sub" style="margin-top:14px">Свободные эскизы, которые хочется набить. Нравится — жмите «хочу этот», заявка соберётся сама.</p>
+        </div>
+        <p class="demo-note"><b>ДЕМО</b><span data-c="wannado.note">Статусы эскизов на этом сайте — пример (демо). Актуальные — в сторис «Wannado».</span></p>
+      </div>
+      <ul class="cards reveal"><!--@wannado--><li class="card is-free"><button type="button" class="card-pic" data-w="0" aria-label="Открыть эскиз: Жаба с катаной"><img src="img/st/froglantern.webp" alt="Эскиз «Жаба с катаной»" loading="lazy"></button><div class="card-body"><p class="card-status">свободен</p><h3>Жаба с катаной</h3><button type="button" class="btn btn-small want" data-want="Жаба с катаной">хочу этот</button></div></li><li class="card is-free"><button type="button" class="card-pic" data-w="1" aria-label="Открыть эскиз: Жаба в свитере"><img src="img/st/frogsweater.webp" alt="Эскиз «Жаба в свитере»" loading="lazy" style="object-position:50% 0%"></button><div class="card-body"><p class="card-status">свободен</p><h3>Жаба в свитере</h3><button type="button" class="btn btn-small want" data-want="Жаба в свитере">хочу этот</button></div></li><li class="card is-booked"><button type="button" class="card-pic" data-w="2" aria-label="Открыть эскиз: Человек-рыба"><img src="img/st/fishman.webp" alt="Эскиз «Человек-рыба»" loading="lazy"></button><div class="card-body"><p class="card-status">забронирован</p><h3>Человек-рыба</h3><span class="card-off">уже ждёт своего человека</span></div></li><li class="card is-free"><button type="button" class="card-pic" data-w="3" aria-label="Открыть эскиз: Зажигалка «Сонные, как артерии»"><img src="img/st/lighter.webp" alt="Эскиз «Зажигалка «Сонные, как артерии»»" loading="lazy"></button><div class="card-body"><p class="card-status">свободен · до 10 см</p><h3>Зажигалка «Сонные, как артерии»</h3><button type="button" class="btn btn-small want" data-want="Зажигалка «Сонные, как артерии»">хочу этот</button></div></li><li class="card is-free"><button type="button" class="card-pic" data-w="4" aria-label="Открыть эскиз: Кот в косухе"><img src="img/st/cat.webp" alt="Эскиз «Кот в косухе»" loading="lazy"></button><div class="card-body"><p class="card-status">свободен</p><h3>Кот в косухе</h3><button type="button" class="btn btn-small want" data-want="Кот в косухе">хочу этот</button></div></li><li class="card is-set"><button type="button" class="card-pic" data-w="5" aria-label="Открыть эскиз: Драконы"><img src="img/st/dragons.webp" alt="Эскиз «Драконы»" loading="lazy"></button><div class="card-body"><p class="card-status">набор · 20–25 тыс ₸</p><h3>Драконы</h3><button type="button" class="btn btn-small want" data-want="Драконы">хочу этот</button></div></li><li class="card is-set"><button type="button" class="card-pic" data-w="6" aria-label="Открыть эскиз: Зверята в кимоно"><img src="img/st/kimono.webp" alt="Эскиз «Зверята в кимоно»" loading="lazy"></button><div class="card-body"><p class="card-status">набор</p><h3>Зверята в кимоно</h3><button type="button" class="btn btn-small want" data-want="Зверята в кимоно">хочу этот</button></div></li><li class="card is-set"><button type="button" class="card-pic" data-w="7" aria-label="Открыть эскиз: Новые флешки"><img src="img/st/flash.webp" alt="Эскиз «Новые флешки»" loading="lazy"></button><div class="card-body"><p class="card-status">набор · свежий лист</p><h3>Новые флешки</h3><button type="button" class="btn btn-small want" data-want="Новые флешки">хочу этот</button></div></li><li class="card is-free"><button type="button" class="card-pic" data-w="8" aria-label="Открыть эскиз: Олень"><img src="img/st/deer.webp" alt="Эскиз «Олень»" loading="lazy"></button><div class="card-body"><p class="card-status">свободен</p><h3>Олень</h3><button type="button" class="btn btn-small want" data-want="Олень">хочу этот</button></div></li><li class="card is-booked"><button type="button" class="card-pic" data-w="9" aria-label="Открыть эскиз: Лилии"><img src="img/st/lily.webp" alt="Эскиз «Лилии»" loading="lazy"></button><div class="card-body"><p class="card-status">забронирован</p><h3>Лилии</h3><span class="card-off">уже ждёт своего человека</span></div></li><!--/@wannado--></ul>
+    </div>
+  </section>
+
+  <!-- 6. Примерка -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap tryon">
+      <div class="tryon-pic reveal">
+        <img src="img/st/sakuraset.webp" alt="Примерка эскиза сакуры на фото" loading="lazy" width="468" height="535">
+        <span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 42V8"/><path d="M24 14c-4-1-6-4-6-6 3 0 6 2 6 6zM24 14c4-1 6-4 6-6-3 0-6 2-6 6zM24 23c-5-1-8-4-8-7 4 0 8 3 8 7zM24 23c5-1 8-4 8-7-4 0-8 3-8 7zM24 32c-5-1-8-4-8-7 4 0 8 3 8 7zM24 32c5-1 8-4 8-7-4 0-8 3-8 7z"/></svg></span>
+      </div>
+      <div class="reveal">
+        <h2 class="h2" data-c="tryon.title">Сначала примерим</h2>
+        <p class="quote">«<span data-c="tryon.quote">Есть небольшой сет с сакурой — сейчас покажу, как примерно будет смотреться</span>»</p>
+        <p class="sub" data-c="tryon.text">Перед сеансом показываю, как эскиз будет смотреться на теле: накладываю его на фото и подбираем размер и место. Так проще решиться — и не будет сюрпризов.</p>
+        <p class="price-tag"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.4 9.2L24 12l-10.6 2.8L12 24l-1.4-9.2L0 12l10.6-2.8z"/></svg><span data-c="tryon.price">Сакура — от 25 000 ₸</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Обо мне -->
+  <section class="sec" id="me" style="padding-top:0">
+    <div class="wrap me">
+      <div class="me-pics reveal">
+        <div class="me-photo"><img src="img/st/me.webp" alt="Татьяна, тату-мастер" loading="lazy" width="234" height="417"></div>
+        <div class="me-cat"><img src="img/st/cat-real.webp" alt="Кот Татьяны" loading="lazy" width="234" height="343"><span data-c="me.catCaption">главный критик эскизов</span></div>
+      </div>
+      <div class="me-text reveal">
+        <h2 class="h2" style="margin-bottom:26px" data-c="me.title">Me &amp; myself &amp; I</h2>
+        <!--@meText--><p>Работаю в студии «Тату Машина» в Астане — это пространство, которое объединяет мастеров. Бью тату любой сложности: от тонкой надписи до персонажа на всё предплечье.</p><p>Больше всего люблю рисовать своих героев — жаб-самураев, чертят, зверят в кимоно. Говорят, лягушки оооочень мудрые и трендовые, так что записывайтесь.</p><p>Ещё у меня есть красная тушь, ботаника и национальные узоры — браслет из казахского орнамента до сих пор одна из любимых работ.</p><!--/@meText-->
+        <dl class="facts"><!--@facts--><div><dt>стиль</dt><dd>графика, персонажи, ботаника, red ink</dd></div><div><dt>эскизы</dt><dd>рисую сама, есть свободные</dd></div><div><dt>консультация</dt><dd>бесплатно</dd></div><div><dt>студия</dt><dd>«Тату Машина», Астана</dd></div><!--/@facts--></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Как проходит + цены -->
+  <section class="sec" id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Как <em>проходит</em></h2>
+        <p class="sub">Без спешки и сюрпризов: сначала разговор и эскиз, потом сеанс.</p>
+      </div>
+      <div class="how">
+        <ol class="steps reveal"><!--@steps--><li><span class="step-n">1</span><h3>Пишете в директ</h3><p>Идея, место на теле и примерный размер. Если есть референсы — присылайте.</p></li><li><span class="step-n">2</span><h3>Консультация</h3><p>Бесплатно. Обсуждаем детали, стиль и бюджет.</p></li><li><span class="step-n">3</span><h3>Эскиз и примерка</h3><p>Рисую эскиз и показываю на фото, как он ляжет на тело.</p></li><li><span class="step-n">4</span><h3>Сеанс</h3><p>Набиваем, рассказываю про уход — и ждём, пока заживёт.</p></li><!--/@steps--></ol>
+        <aside class="prices reveal">
+          <span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14c-6 0-10 4-10 9s4 9 10 9 10-4 10-9-4-9-10-9z"/><path d="M24 18c-3 0-5 2-5 5s2 4 5 4 4-2 4-4-2-3-4-3-2 1-2 2"/><path d="M24 32v9M24 37c-3-1-5-3-6-5M24 39c3-1 5-3 6-5"/></svg></span>
+          <h3>Ориентир по ценам</h3>
+          <ul><!--@prices--><li><span>Сакура из сета</span><i aria-hidden="true"></i><b>от 25 000 ₸</b></li><li><span>Драконы из Wannado</span><i aria-hidden="true"></i><b>20 000 – 25 000 ₸</b></li><li><span>Флешки на флеш-днях</span><i aria-hidden="true"></i><b>фиксированная цена, анонс в сторис</b></li><li><span>Свой эскиз</span><i aria-hidden="true"></i><b>после консультации — зависит от размера и места</b></li><!--/@prices--></ul>
+          <small>Цены из её сторис. Точная сумма — после бесплатной консультации.</small>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Отзывы -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Говорят <em>о работах</em></h2>
+        <p class="sub">Комментарии под постами в Instagram.</p>
+      </div>
+      <ul class="reviews reveal"><!--@reviews--><li><blockquote>«От ваших рук, Татьяна, даже страдать приятно»</blockquote><span>комментарий под жабой-самураем</span></li><li><blockquote>«Best as usual»</blockquote><span>комментарий под чертёнком</span></li><li><blockquote>«Круто получилось!»</blockquote><span>комментарий под жабой-самураем</span></li><li><blockquote>«Прикольно получилось»</blockquote><span>комментарий под жабой-самураем</span></li><!--/@reviews--></ul>
+    </div>
+  </section>
+
+  <!-- 10. Вопросы -->
+  <section class="sec" id="faq">
+    <div class="wrap faq-in">
+      <h2 class="h2 reveal">Частые <em>вопросы</em></h2>
+      <div class="reveal"><!--@faq--><details><summary>Консультация платная?<i aria-hidden="true"></i></summary><p>Нет, консультация бесплатная. Напишите в директ — обсудим идею, место и размер.</p></details><details><summary>Можно прийти без идеи?<i aria-hidden="true"></i></summary><p>Да. Посмотрите свободные эскизы в разделе Wannado или расскажите, что вам нравится, — нарисую под вас.</p></details><details><summary>Можно взять эскиз из Wannado?<i aria-hidden="true"></i></summary><p>Да, свободные эскизы можно забронировать. Нажмите «хочу этот» — заявка соберётся сама.</p></details><details><summary>Сколько стоит?<i aria-hidden="true"></i></summary><p>Зависит от размера, места и детализации. Ориентиры есть выше, точную цену скажу после консультации.</p></details><details><summary>Где проходит сеанс?<i aria-hidden="true"></i></summary><p>В студии «Тату Машина» в Астане. Адрес и время пришлю при записи.</p></details><!--/@faq--></div>
+    </div>
+  </section>
+
+  <!-- 11. Запись -->
+  <section class="sec" id="book" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Запись <em>в директ</em></h2>
+        <p class="sub">Заполните пару полей — текст заявки соберётся сам. Останется вставить его в директ и отправить.</p>
+      </div>
+      <div class="book">
+        <form class="form reveal" id="book-form" novalidate>
+          <label class="field"><span>Идея</span>
+            <textarea class="input" id="f-idea" name="idea" rows="3" placeholder="Например: жаба-самурай на голень или эскиз из Wannado"></textarea>
+          </label>
+          <fieldset><legend>Место на теле</legend><div class="picks"><!--@places--><label class="pick"><input type="radio" name="place" value="предплечье"><span>предплечье</span></label><label class="pick"><input type="radio" name="place" value="плечо"><span>плечо</span></label><label class="pick"><input type="radio" name="place" value="запястье"><span>запястье</span></label><label class="pick"><input type="radio" name="place" value="голень"><span>голень</span></label><label class="pick"><input type="radio" name="place" value="ключицы"><span>ключицы</span></label><label class="pick"><input type="radio" name="place" value="спина"><span>спина</span></label><label class="pick"><input type="radio" name="place" value="рёбра"><span>рёбра</span></label><label class="pick"><input type="radio" name="place" value="другое"><span>другое</span></label><!--/@places--></div></fieldset>
+          <fieldset><legend>Размер</legend><div class="picks"><!--@sizes--><label class="pick"><input type="radio" name="size" value="до 5 см"><span>до 5 см</span></label><label class="pick"><input type="radio" name="size" value="5–10 см"><span>5–10 см</span></label><label class="pick"><input type="radio" name="size" value="10–15 см"><span>10–15 см</span></label><label class="pick"><input type="radio" name="size" value="больше 15 см"><span>больше 15 см</span></label><!--/@sizes--></div></fieldset>
+          <label class="field"><span>Как вас зовут</span>
+            <input class="input" name="name" type="text" autocomplete="given-name" placeholder="Имя">
+          </label>
+          <label class="check"><input type="checkbox" name="ref"> Есть референсы — пришлю фото в чат</label>
+          <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"/></svg>Скопировать и открыть директ</button>
+          <p class="form-alt">или напишите в <a data-href="contacts.whatsapp" href="https://wa.me/77073655804" target="_blank" rel="noopener">WhatsApp</a></p>
+        </form>
+
+        <div class="dm reveal" aria-live="polite">
+          <div class="dm-head">
+            <span class="seal" aria-hidden="true"><span class="logo-mark">T</span></span>
+            <div><b>tattyana_ink</b><small>так будет выглядеть ваше сообщение</small></div>
+          </div>
+          <div class="dm-body"><p class="bubble" id="preview"></p></div>
+          <p class="dm-hint">консультация бесплатная</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Подвал -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <span class="logo-name">tattyana ink</span>
+        <p class="sub" style="margin-top:12px">Тату любой сложности · Астана</p>
+      </div>
+      <div>
+        <h3>Связаться</h3>
+        <ul>
+          <li><a data-href="contacts.direct" href="https://ig.me/m/tattyana_ink" target="_blank" rel="noopener">Директ Instagram</a></li>
+          <li><a data-href="contacts.whatsapp" href="https://wa.me/77073655804" target="_blank" rel="noopener">WhatsApp <span data-c="contacts.whatsappText">+7 707 365 58 04</span></a></li>
+          <li><a data-href="contacts.insta" href="https://www.instagram.com/tattyana_ink/" target="_blank" rel="noopener">@tattyana_ink</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Студия</h3>
+        <ul>
+          <li><a data-href="contacts.studioInsta" href="https://www.instagram.com/tatu.mashina.collective/" target="_blank" rel="noopener">«<span data-c="contacts.studio">Тату Машина</span>»</a></li>
+          <li><a data-href="contacts.map" href="https://2gis.kz/astana/search/%D0%A2%D0%B0%D1%82%D1%83%20%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%B0" target="_blank" rel="noopener">Найти в 2ГИС</a></li>
+          <li>Астана</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Демо-версия сайта. Работы и тексты — из открытого профиля @tattyana_ink.</span>
+      <span>© tattyana ink</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Просмотр фото -->
+<div class="viewer" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <figure>
+    <img src="data:," alt="">
+    <figcaption><span class="viewer-cap"></span><span class="viewer-count"></span></figcaption>
+  </figure>
+  <button class="viewer-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <button class="viewer-prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+  <button class="viewer-next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+</div>
+
+<div class="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
