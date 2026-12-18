@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Карина Гаскарова — тату-мастер в Астане. Орнамент, Япония, перекрытия</title>
-<meta name="description" content="Тату-мастер Карина Гаскарова, Астана, Кордай 2. Спины, рукава, орнамент, Япония, надписи и перекрытия. Обучение тату с нуля. Запись в директ.">
+<title>Карина Гаскарова — тату-мастер в Астане. Неотрайбл, Япония, перекрытия</title>
+<meta name="description" content="Тату-мастер Карина Гаскарова, Астана, Кордай 2. Спины, рукава, неотрайбл, Япония, надписи и перекрытия. Обучение тату с нуля. Запись в директ.">
 <meta name="theme-color" content="#e6e9ea">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3a30'/%3E%3Cpath d='M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z' fill='%23d9dcdd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +60,7 @@ h1 { position: absolute; left: 0; right: 0; bottom: 0; font-size: min(7.3vw, 13.
 .stage::after { content: ""; position: absolute; inset: auto 0 0; height: min(11vw, 17svh); background: linear-gradient(#d4d8d900, #d4d8d9e0 60%, var(--studio)); }
 .hero-foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; background: var(--studio); padding: 20px var(--pad); }
 .hero-foot p { max-width: 38em; }
+.hero-foot .name { display: none; } /* на телефоне заменяет дугу */
 .hero-foot .btn { flex: none; }
 
 /* Работы */
@@ -82,16 +83,16 @@ h1 { position: absolute; left: 0; right: 0; bottom: 0; font-size: min(7.3vw, 13.
 
 /* Перекрытия */
 .cover-row { display: grid; grid-template-columns: 1fr minmax(0, 600px); gap: clamp(28px, 6vw, 96px); align-items: end; }
-#cover { position: relative; --cut: 50%; aspect-ratio: 4 / 5; overflow: hidden; }
-#cover img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+#cover { position: relative; --cut: 50%; aspect-ratio: 4 / 5; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#cover img { position: absolute; inset: 0; height: 100%; object-fit: cover; pointer-events: none; }
 #cover .top { clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
 #cover::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut); width: 4px; margin-left: -2px; background: var(--red); pointer-events: none; }
-.knob { position: absolute; left: var(--cut); bottom: 8%; width: 58px; height: 58px; margin-left: -29px; background: var(--red); display: grid; place-items: center; pointer-events: none; z-index: 1; }
+.knob { position: absolute; left: var(--cut); bottom: 8%; width: 58px; height: 58px; margin-left: -29px; background: var(--red); display: grid; place-items: center; touch-action: none; z-index: 1; }
 .knob svg { width: 30px; fill: none; stroke: #fff; stroke-width: 2.4; }
-#cover span { position: absolute; top: 14px; background: var(--paper); padding: 4px 12px; font-weight: 500; pointer-events: none; }
+#cover span { position: absolute; top: 14px; background: var(--paper); padding: 4px 12px; font-weight: 500; pointer-events: none; transition: opacity .2s; }
 #cover .l { left: 14px; }
 #cover .r { right: 14px; }
-#cover-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 2; touch-action: pan-y; }
+#cover-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } /* для клавиатуры, палец и мышь ловит сам блок */
 #cover:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 
 /* Цены */
@@ -119,9 +120,12 @@ legend, .field > span { font-weight: 500; margin-bottom: 10px; display: block; p
 .field { display: block; margin-bottom: 20px; }
 .field input, .field textarea { width: 100%; border: 0; border-bottom: 3px solid var(--green); background: var(--paper); padding: 13px 16px; border-radius: 0; }
 .field textarea { min-height: 104px; resize: vertical; display: block; }
-.check { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 26px; cursor: pointer; }
-.check input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--red); flex: none; }
-#status { margin-top: 14px; font-weight: 500; }
+.picked { scroll-margin-top: 20px; display: flex; align-items: center; gap: 16px; background: var(--paper); padding: 10px 16px 10px 10px; margin-bottom: 26px; }
+.picked img { width: 76px; flex: none; }
+.picked p { flex: 1; line-height: 1.35; }
+.picked b { display: block; white-space: nowrap; font-weight: 500; }
+.picked button { padding: 12px 0; text-decoration: underline; text-underline-offset: .2em; }
+.status { margin-top: 14px; font-weight: 500; }
 #request-box { margin-top: 6px; }
 #request-box summary { cursor: pointer; padding: 8px 0; }
 #request { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 14px 16px; }
@@ -137,18 +141,10 @@ legend, .field > span { font-weight: 500; margin-bottom: 10px; display: block; p
 #receipt header { text-align: center; padding-bottom: 14px; border-bottom: 2px dashed #999; margin-bottom: 8px; }
 #receipt li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
 #receipt li span:last-child { text-align: right; white-space: nowrap; }
-#receipt .off { text-decoration: line-through; color: #6f6f6f; }
 #receipt .gift { color: var(--red); }
 #receipt .total { border-top: 2px dashed #999; margin-top: 8px; padding: 14px 0; font-size: 20px; }
 #receipt .total span:last-child { white-space: normal; }
 .small { font-size: 14px; border-top: 2px dashed #999; padding-top: 14px; }
-
-/* Бесплатно */
-.free { margin-top: var(--gap); background: var(--red); color: #fff; }
-.free > div { max-width: 1480px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) var(--pad); display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px 60px; align-items: end; }
-.free h2 { color: #fff; }
-.free .btn { background: #fff; color: var(--red); margin-top: 22px; }
-.free .btn:hover { background: var(--green); color: #fff; }
 
 /* Эскиз */
 .sketch { display: grid; grid-template-columns: minmax(0, 600px) 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
@@ -189,12 +185,14 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
   body { font-size: 17px; }
   .hero { max-height: 820px; min-height: 600px; }
   .hero nav div a:not(:last-child) { display: none; }
-  .figure, .arc { height: min(100%, 128vw); bottom: 9vw; }
+  .arc { display: none; }
+  .figure { height: min(100%, 128vw); bottom: 9vw; }
+  .hero-foot .name { display: block; font-size: 25px; line-height: 1.1; font-weight: 500; letter-spacing: .06em; text-align: center; color: var(--green); }
   .stage::after { height: 30vw; background: linear-gradient(#d4d8d900, var(--studio) 62%); }
   .hero-foot { flex-direction: column; align-items: stretch; padding: 14px var(--pad) 22px; }
   h1 { font-size: 13.6vw; line-height: .88; }
   .works-grid { grid-template-columns: 1fr 1fr; gap: 5px; }
-  .cover-row, .prices, .prices-small, .order-row, .free > div, .sketch, .studio { grid-template-columns: minmax(0, 1fr); }
+  .cover-row, .prices, .prices-small, .order-row, .sketch, .studio { grid-template-columns: minmax(0, 1fr); }
   .printer { position: static; order: -1; }
   .courses li { grid-template-columns: 1fr; }
   .btn, .studio .btn { display: block; width: 100%; }
@@ -215,11 +213,12 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
     <div><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#school">Обучение</a><a href="#order-block">Запись</a></div>
   </nav>
   <div class="stage">
-  <img class="figure" src="img/hero.webp" width="840" height="861" alt="Спина с чёрным орнаментом на лопатках">
+  <img class="figure" src="img/hero.webp" width="840" height="861" alt="Спина с чёрным неотрайблом на лопатках">
   <svg class="arc" viewBox="0 0 840 861" role="img" aria-label="Карина Гаскарова"><defs><path id="arc" d="M560 40 A 330 360 0 0 1 830 400"/><path id="arc-top" d="M120 325 A 330 330 0 0 1 780 325"/></defs><text class="side"><textPath href="#arc">Карина Гаскарова</textPath></text><text class="top"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">Карина Гаскарова</textPath></text></svg>
     <h1>Татуировка в&nbsp;подарок</h1>
   </div>
     <div class="hero-foot">
+      <p class="name">Карина Гаскарова</p>
       <p>Платите только за бритьё ноги и&nbsp;оскорбления. Это шутка, а спины, рукава и&nbsp;перекрытия в&nbsp;Астане настоящие.</p>
       <a class="btn" href="#order-block">Собрать свой чек</a>
     </div>
@@ -227,30 +226,30 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
 
 <main>
 <section class="wrap" id="works">
-  <h2>Работы без шуток</h2>
-  <div class="filters" role="group" aria-label="Стиль работ"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Орнамент" aria-pressed="false">Орнамент</button><button type="button" class="filter" data-filter="Япония" aria-pressed="false">Япония</button><button type="button" class="filter" data-filter="Надписи" aria-pressed="false">Надписи</button><button type="button" class="filter" data-filter="Графика" aria-pressed="false">Графика</button></div>
+  <h2>Работы</h2>
+  <div class="filters" role="group" aria-label="Стиль работ"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Неотрайбл" aria-pressed="false">Неотрайбл</button><button type="button" class="filter" data-filter="Япония" aria-pressed="false">Япония</button><button type="button" class="filter" data-filter="Надписи" aria-pressed="false">Надписи</button><button type="button" class="filter" data-filter="Графика" aria-pressed="false">Графика</button></div>
   <div class="works-grid"><button type="button" class="work big" data-i="0" data-style="Япония"><img src="img/s/samurai.webp" srcset="img/s/samurai.webp 460w, img/samurai.webp 760w" sizes="(max-width: 760px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Самурай и дракон, вся спина"></button>
-<button type="button" class="work" data-i="1" data-style="Орнамент"><img src="img/s/collar.webp" srcset="img/s/collar.webp 460w, img/collar.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на шее и плечах"></button>
+<button type="button" class="work" data-i="1" data-style="Неотрайбл"><img src="img/s/collar.webp" srcset="img/s/collar.webp 460w, img/collar.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на шее и плечах"></button>
 <button type="button" class="work" data-i="2" data-style="Графика"><img src="img/s/web.webp" srcset="img/s/web.webp 460w, img/web.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Паутина, моргенштерн и автомат"></button>
 <button type="button" class="work" data-i="3" data-style="Надписи"><img src="img/s/underdog.webp" srcset="img/s/underdog.webp 460w, img/underdog.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Надпись на лопатках"></button>
 <button type="button" class="work" data-i="4" data-style="Япония"><img src="img/s/tiger.webp" srcset="img/s/tiger.webp 460w, img/tiger.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Тигр в волнах"></button>
-<button type="button" class="work" data-i="5" data-style="Орнамент"><img src="img/s/hand.webp" srcset="img/s/hand.webp 460w, img/hand.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на кисти"></button>
+<button type="button" class="work" data-i="5" data-style="Неотрайбл"><img src="img/s/hand.webp" srcset="img/s/hand.webp 460w, img/hand.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на кисти"></button>
 <button type="button" class="work" data-i="6" data-style="Надписи"><img src="img/s/anima.webp" srcset="img/s/anima.webp 460w, img/anima.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Anima libera"></button>
-<button type="button" class="work big" data-i="7" data-style="Орнамент"><img src="img/s/back300.webp" srcset="img/s/back300.webp 460w, img/back300.webp 760w" sizes="(max-width: 760px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Орнамент на всю спину"></button>
+<button type="button" class="work big" data-i="7" data-style="Неотрайбл"><img src="img/s/back300.webp" srcset="img/s/back300.webp 460w, img/back300.webp 760w" sizes="(max-width: 760px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Неотрайбл на всю спину"></button>
 <button type="button" class="work" data-i="8" data-style="Графика"><img src="img/s/cerberus.webp" srcset="img/s/cerberus.webp 460w, img/cerberus.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Цербер"></button>
-<button type="button" class="work" data-i="9" data-style="Орнамент"><img src="img/s/blades.webp" srcset="img/s/blades.webp 460w, img/blades.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на плече"></button>
+<button type="button" class="work" data-i="9" data-style="Неотрайбл"><img src="img/s/blades.webp" srcset="img/s/blades.webp 460w, img/blades.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на плече"></button>
 <button type="button" class="work" data-i="10" data-style="Япония"><img src="img/s/dragon.webp" srcset="img/s/dragon.webp 460w, img/dragon.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Дракон с красным"></button>
 <button type="button" class="work" data-i="11" data-style="Графика"><img src="img/s/knee.webp" srcset="img/s/knee.webp 460w, img/knee.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Челюсти на колене"></button>
-<button type="button" class="work" data-i="12" data-style="Орнамент"><img src="img/s/cross.webp" srcset="img/s/cross.webp 460w, img/cross.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Рукав с крестом"></button>
+<button type="button" class="work" data-i="12" data-style="Неотрайбл"><img src="img/s/cross.webp" srcset="img/s/cross.webp 460w, img/cross.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Рукав с крестом"></button>
 <button type="button" class="work" data-i="13" data-style="Графика"><img src="img/s/sword.webp" srcset="img/s/sword.webp 460w, img/sword.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Меч вдоль позвоночника"></button>
 <button type="button" class="work" data-i="14" data-style="Япония" hidden><img src="img/s/oni.webp" srcset="img/s/oni.webp 460w, img/oni.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Девушка и маска они"></button>
-<button type="button" class="work" data-i="15" data-style="Орнамент" hidden><img src="img/s/chest.webp" srcset="img/s/chest.webp 460w, img/chest.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на ключицах"></button>
+<button type="button" class="work" data-i="15" data-style="Неотрайбл" hidden><img src="img/s/chest.webp" srcset="img/s/chest.webp 460w, img/chest.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на ключицах"></button>
 <button type="button" class="work" data-i="16" data-style="Надписи" hidden><img src="img/s/sleeve.webp" srcset="img/s/sleeve.webp 460w, img/sleeve.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Надпись на весь рукав"></button>
-<button type="button" class="work" data-i="17" data-style="Орнамент" hidden><img src="img/s/bio.webp" srcset="img/s/bio.webp 460w, img/bio.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент вокруг локтя"></button>
+<button type="button" class="work" data-i="17" data-style="Неотрайбл" hidden><img src="img/s/bio.webp" srcset="img/s/bio.webp 460w, img/bio.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл вокруг локтя"></button>
 <button type="button" class="work" data-i="18" data-style="Графика" hidden><img src="img/s/siren.webp" srcset="img/s/siren.webp 460w, img/siren.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Русалка"></button>
-<button type="button" class="work" data-i="19" data-style="Орнамент" hidden><img src="img/s/neck.webp" srcset="img/s/neck.webp 460w, img/neck.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на шее"></button>
+<button type="button" class="work" data-i="19" data-style="Неотрайбл" hidden><img src="img/s/neck.webp" srcset="img/s/neck.webp 460w, img/neck.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на шее"></button>
 <button type="button" class="work" data-i="20" data-style="Графика" hidden><img src="img/s/angel.webp" srcset="img/s/angel.webp 460w, img/angel.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Фигура в складках ткани"></button>
-<button type="button" class="work" data-i="21" data-style="Орнамент" hidden><img src="img/s/batwing.webp" srcset="img/s/batwing.webp 460w, img/batwing.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на лопатках"></button></div>
+<button type="button" class="work" data-i="21" data-style="Неотрайбл" hidden><img src="img/s/batwing.webp" srcset="img/s/batwing.webp 460w, img/batwing.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на лопатках"></button></div>
   <button type="button" class="btn" id="more">Показать ещё 8</button>
 </section>
 
@@ -260,7 +259,7 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
     <p class="lead">Старый контур, неудачный орнамент, ошибка молодости. Пришлите фото того, что есть, и&nbsp;подумаем, во что это превратить.</p>
   </div>
   <div id="cover">
-    <img src="img/after.webp" width="800" height="1000" loading="lazy" alt="Шея после: плотный чёрный орнамент">
+    <img src="img/after.webp" width="800" height="1000" loading="lazy" alt="Шея после: плотный чёрный неотрайбл">
     <img class="top" src="img/before.webp" width="800" height="1000" loading="lazy" alt="Шея до: старые контуры">
     <span class="l">До</span><span class="r">После</span>
     <div class="knob"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 3L2 10l7 7M21 3l7 7-7 7"/></svg></div>
@@ -272,9 +271,9 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
   <h2>Сколько стоит на самом деле</h2>
   <p class="lead">Это цены уже сделанных работ, по ним можно прикинуть бюджет. Точную сумму за вашу идею назову на консультации.</p>
   <div class="prices"><article>
-      <div class="pair"><figure><img src="img/s/half.webp" srcset="img/s/half.webp 460w, img/half.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на всю спину: На полпути"><figcaption>На полпути</figcaption></figure><figure><img src="img/s/back300.webp" srcset="img/s/back300.webp 460w, img/back300.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на всю спину: Готово"><figcaption>Готово</figcaption></figure></div>
+      <div class="pair"><figure><img src="img/s/half.webp" srcset="img/s/half.webp 460w, img/half.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на всю спину: Процесс"><figcaption>Процесс</figcaption></figure><figure><img src="img/s/back300.webp" srcset="img/s/back300.webp 460w, img/back300.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Неотрайбл на всю спину: Готово"><figcaption>Готово</figcaption></figure></div>
       <p class="sum">300 000 ₸</p>
-      <p>Орнамент на всю спину, 5 сеансов</p>
+      <p>Неотрайбл на всю спину, 5 сеансов</p>
     </article>
 <article>
       <div class="pair"><figure><img src="img/s/sketch-angel.webp" srcset="img/s/sketch-angel.webp 460w, img/sketch-angel.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Фигура на предплечье: Эскиз"><figcaption>Эскиз</figcaption></figure><figure><img src="img/s/angel.webp" srcset="img/s/angel.webp 460w, img/angel.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Фигура на предплечье: На коже"><figcaption>На коже</figcaption></figure></div>
@@ -289,14 +288,14 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
   <p class="lead">Выберите, что хотите. Чек посчитает всё, кроме татуировки, а в&nbsp;директ уйдёт нормальная заявка.</p>
   <div class="order-row">
     <form id="order">
+      <div class="picked" id="picked" hidden><img src="img/s/rabbit.webp" width="460" height="575" alt=""><p><b>Кролик-дракон</b>50 000 ₸ за сеанс, около 5 сеансов</p><button type="button" id="unpick">Убрать</button></div>
       <fieldset><legend>Где бьём</legend><div class="chips"><label class="chip"><input type="radio" name="place" value="Рука"><span>Рука</span></label><label class="chip"><input type="radio" name="place" value="Кисть"><span>Кисть</span></label><label class="chip"><input type="radio" name="place" value="Нога" checked><span>Нога</span></label><label class="chip"><input type="radio" name="place" value="Спина"><span>Спина</span></label><label class="chip"><input type="radio" name="place" value="Грудь"><span>Грудь</span></label><label class="chip"><input type="radio" name="place" value="Шея"><span>Шея</span></label></div></fieldset>
       <fieldset><legend>Размер</legend><div class="chips"><label class="chip"><input type="radio" name="size" value="С ладонь" checked><span>С ладонь</span></label><label class="chip"><input type="radio" name="size" value="Больше ладони"><span>Больше ладони</span></label><label class="chip"><input type="radio" name="size" value="Рукав или вся спина"><span>Рукав или вся спина</span></label><label class="chip"><input type="radio" name="size" value="Пока не знаю"><span>Пока не знаю</span></label></div></fieldset>
-      <fieldset><legend>Стиль</legend><div class="chips"><label class="chip"><input type="radio" name="style" value="Орнамент" checked><span>Орнамент</span></label><label class="chip"><input type="radio" name="style" value="Япония"><span>Япония</span></label><label class="chip"><input type="radio" name="style" value="Надпись"><span>Надпись</span></label><label class="chip"><input type="radio" name="style" value="Графика"><span>Графика</span></label><label class="chip"><input type="radio" name="style" value="Перекрытие"><span>Перекрытие</span></label></div></fieldset>
+      <fieldset id="style-set"><legend>Стиль</legend><div class="chips"><label class="chip"><input type="radio" name="style" value="Неотрайбл" checked><span>Неотрайбл</span></label><label class="chip"><input type="radio" name="style" value="Япония"><span>Япония</span></label><label class="chip"><input type="radio" name="style" value="Надпись"><span>Надпись</span></label><label class="chip"><input type="radio" name="style" value="Графика"><span>Графика</span></label><label class="chip"><input type="radio" name="style" value="Перекрытие"><span>Перекрытие</span></label></div></fieldset>
       <label class="field"><span>Идея</span><textarea name="idea" placeholder="Например, тигр на плече или перекрыть старую надпись"></textarea></label>
-      <label class="check"><input type="checkbox" name="free"><span>Идея настолько странная, что вам захочется набить её бесплатно</span></label>
       <label class="field"><span>Как вас зовут</span><input name="name" autocomplete="given-name"></label>
       <button class="btn">Скопировать заявку и открыть директ</button>
-      <p id="status" role="status"></p>
+      <p class="status" id="status" role="status"></p>
       <details id="request-box"><summary>Посмотреть текст заявки</summary><p id="request"></p></details>
     </form>
     <div class="printer">
@@ -312,21 +311,13 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
   </div>
 </section>
 
-<section class="free"><div>
-  <h2>Иногда бью бесплатно, если мне интересно</h2>
-  <div>
-    <p>Обычная роза не сработает. Расскажите идею, которую больше никто не согласился бить.</p>
-    <a class="btn" href="#order-block" id="free-link">Предложить странную идею</a>
-  </div>
-</div></section>
-
 <section class="wrap sketch">
   <img src="img/rabbit.webp" width="760" height="950" loading="lazy" alt="Эскиз: кролик-дракон на фоне солнца">
   <div>
     <h2>Кролик-дракон ищет спину</h2>
     <p class="sum">50 000 ₸ за сеанс</p>
     <p>Около 5 сеансов. Мой эскиз на всю спину.</p>
-    <a class="btn" href="https://ig.me/m/gaskarova_tattoo" target="_blank" rel="noopener">Забрать эскиз в директе</a>
+    <a class="btn" href="#picked" id="pick">Выбрать этот эскиз</a>
   </div>
 </section>
 
@@ -334,7 +325,8 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
   <h2>Научу бить с&nbsp;нуля</h2>
   <p class="lead">Практика и живые модели под моим присмотром. Тату-машинка в&nbsp;подарок, и&nbsp;это уже не шутка.</p>
   <ul class="courses"><li><span class="sum">425 000 ₸</span><span>14 дней практики</span><span>6 моделей на средние татуировки</span></li><li><span class="sum">335 000 ₸</span><span>11 дней практики</span><span>4 модели</span></li><li><span class="sum">275 000 ₸</span><span>7 дней практики</span><span>2 модели</span></li></ul>
-  <a class="btn" href="https://ig.me/m/gaskarova_tattoo" target="_blank" rel="noopener">Спросить про обучение</a>
+  <button type="button" class="btn" id="ask-school">Спросить про обучение</button>
+  <p class="status" id="school-status" role="status">Сообщение скопируется само, останется вставить его в&nbsp;директ.</p>
 </div></section>
 
 <section class="wrap">
@@ -374,7 +366,7 @@ footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; ma
   </div>
 </dialog>
 
-<script>window.SITE = {"works":[{"img":"samurai","name":"Самурай и дракон, вся спина"},{"img":"collar","name":"Орнамент на шее и плечах"},{"img":"web","name":"Паутина, моргенштерн и автомат"},{"img":"underdog","name":"Надпись на лопатках"},{"img":"tiger","name":"Тигр в волнах"},{"img":"hand","name":"Орнамент на кисти"},{"img":"anima","name":"Anima libera"},{"img":"back300","name":"Орнамент на всю спину"},{"img":"cerberus","name":"Цербер"},{"img":"blades","name":"Орнамент на плече"},{"img":"dragon","name":"Дракон с красным"},{"img":"knee","name":"Челюсти на колене"},{"img":"cross","name":"Рукав с крестом"},{"img":"sword","name":"Меч вдоль позвоночника"},{"img":"oni","name":"Девушка и маска они"},{"img":"chest","name":"Орнамент на ключицах"},{"img":"sleeve","name":"Надпись на весь рукав"},{"img":"bio","name":"Орнамент вокруг локтя"},{"img":"siren","name":"Русалка"},{"img":"neck","name":"Орнамент на шее"},{"img":"angel","name":"Фигура в складках ткани"},{"img":"batwing","name":"Орнамент на лопатках"}],"shown":14,"places":[{"name":"Рука","joke":"Бритьё руки","sum":40000},{"name":"Кисть","joke":"Подержать за руку","sum":25000},{"name":"Нога","joke":"Бритьё ноги","sum":50000},{"name":"Спина","joke":"Бритьё спины","sum":80000},{"name":"Грудь","joke":"Просьба не дышать","sum":30000},{"name":"Шея","joke":"Просьба не глотать","sum":45000}],"direct":"https://ig.me/m/gaskarova_tattoo"};</script>
-<script src="app.js?v=mxtjig70"></script>
+<script>window.SITE = {"works":[{"img":"samurai","name":"Самурай и дракон, вся спина"},{"img":"collar","name":"Неотрайбл на шее и плечах"},{"img":"web","name":"Паутина, моргенштерн и автомат"},{"img":"underdog","name":"Надпись на лопатках"},{"img":"tiger","name":"Тигр в волнах"},{"img":"hand","name":"Неотрайбл на кисти"},{"img":"anima","name":"Anima libera"},{"img":"back300","name":"Неотрайбл на всю спину"},{"img":"cerberus","name":"Цербер"},{"img":"blades","name":"Неотрайбл на плече"},{"img":"dragon","name":"Дракон с красным"},{"img":"knee","name":"Челюсти на колене"},{"img":"cross","name":"Рукав с крестом"},{"img":"sword","name":"Меч вдоль позвоночника"},{"img":"oni","name":"Девушка и маска они"},{"img":"chest","name":"Неотрайбл на ключицах"},{"img":"sleeve","name":"Надпись на весь рукав"},{"img":"bio","name":"Неотрайбл вокруг локтя"},{"img":"siren","name":"Русалка"},{"img":"neck","name":"Неотрайбл на шее"},{"img":"angel","name":"Фигура в складках ткани"},{"img":"batwing","name":"Неотрайбл на лопатках"}],"shown":14,"places":[{"name":"Рука","joke":"Бритьё руки","sum":40000},{"name":"Кисть","joke":"Подержать за руку","sum":25000},{"name":"Нога","joke":"Бритьё ноги","sum":50000},{"name":"Спина","joke":"Бритьё спины","sum":80000},{"name":"Грудь","joke":"Просьба не дышать","sum":30000},{"name":"Шея","joke":"Просьба не глотать","sum":45000}],"direct":"https://ig.me/m/gaskarova_tattoo","schoolText":"Здравствуйте, Карина! Хочу научиться бить тату с нуля. Расскажите, пожалуйста, чем отличаются тарифы и когда можно начать."};</script>
+<script src="app.js?v=mxtkamva"></script>
 </body>
 </html>

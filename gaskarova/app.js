@@ -71,13 +71,43 @@
 
   /* ---------- Ползунок «до/после» ---------- */
   const range = $('#cover-range');
-  const setCover = () => $('#cover').style.setProperty('--cut', range.value + '%');
+  const cover = $('#cover');
+  const setCover = () => {
+    cover.style.setProperty('--cut', range.value + '%');
+    $('.l', cover).style.opacity = range.value < 25 ? 0 : 1; // подпись прячем, когда её фото закрыто
+    $('.r', cover).style.opacity = range.value > 70 ? 0 : 1;
+  };
   range.addEventListener('input', setCover);
   setCover();
+
+  // Ведём линию за пальцем или мышью из любого места фото. Вертикальное движение листает страницу.
+  let startX = null;
+  let dragging = false;
+  const moveTo = (x) => {
+    const box = cover.getBoundingClientRect();
+    range.value = (x - box.left) / box.width * 100; // меньше 0 и больше 100 браузер обрежет сам
+    setCover();
+  };
+  cover.addEventListener('pointerdown', (e) => {
+    startX = e.clientX;
+    dragging = false;
+    cover.setPointerCapture(e.pointerId);
+  });
+  cover.addEventListener('pointermove', (e) => {
+    if (startX === null) return;
+    if (Math.abs(e.clientX - startX) > 4) dragging = true;
+    if (dragging) moveTo(e.clientX);
+  });
+  cover.addEventListener('pointerup', (e) => {
+    if (startX !== null && !dragging) moveTo(e.clientX); // простое касание
+    startX = null;
+  });
+  cover.addEventListener('pointercancel', () => { startX = null; });
 
   /* ---------- Чек ---------- */
   const form = $('#order');
   const lines = $('#receipt-lines');
+  let sketch = ''; // название выбранного эскиза
   const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
   const val = (name) => new FormData(form).get(name) || '';
 
@@ -95,16 +125,14 @@
   function printReceipt() {
     const place = site.places.find((p) => p.name === val('place'));
     const long = val('size') === 'Рукав или вся спина';
-    const free = form.elements.free.checked;
     const insults = long ? 70000 : 35000; // обе суммы из её постов
-    const cls = free ? 'off' : '';
 
     lines.replaceChildren(
-      row(place.joke, money(place.sum), cls),
-      row(long ? 'Оскорбления, несколько часов' : 'Оскорбления', money(insults), cls),
+      row(place.joke, money(place.sum)),
+      row(long ? 'Оскорбления, несколько часов' : 'Оскорбления', money(insults)),
       row('Горилла, манго', 'несёте вы'),
-      row('Тату: ' + val('style').toLowerCase(), 'в подарок', 'gift'),
-      row('Итого', free ? '0, если мне интересно' : money(place.sum + insults), 'total')
+      row('Тату: ' + (sketch || val('style')).toLowerCase(), 'в подарок', 'gift'),
+      row('Итого', money(place.sum + insults), 'total')
     );
 
     // Перезапускаем анимацию печати
@@ -119,12 +147,11 @@
     const name = val('name').trim();
     const idea = val('idea').trim();
     return [
-      'Здравствуйте, Карина! Хочу татуировку.',
+      'Здравствуйте, Карина! Хочу ' + (sketch ? 'ваш эскиз «' + sketch + '».' : 'татуировку.'),
       'Место: ' + val('place').toLowerCase(),
       'Размер: ' + val('size').toLowerCase(),
-      'Стиль: ' + val('style').toLowerCase(),
+      !sketch && 'Стиль: ' + val('style').toLowerCase(),
       idea && 'Идея: ' + idea,
-      form.elements.free.checked && 'Идея необычная, вдруг вам будет интересно набить её бесплатно.',
       name && 'Меня зовут ' + name + '.'
     ].filter(Boolean).join('\n');
   }
@@ -133,7 +160,7 @@
 
   form.addEventListener('input', showRequest);
   form.addEventListener('change', (e) => {
-    if (e.target.type === 'radio' || e.target.type === 'checkbox') printReceipt();
+    if (e.target.type === 'radio') printReceipt();
   });
 
   // Сначала старый способ: он срабатывает сразу и работает во встроенных браузерах.
@@ -151,11 +178,16 @@
     return navigator.clipboard.writeText(text).then(() => true, () => false);
   }
 
+  // Копирует текст и открывает директ. done получает true, если скопировать вышло.
+  function sendToDirect(text, done) {
+    const copied = copy(text);
+    window.open(site.direct, '_blank', 'noopener'); // сразу, иначе телефон заблокирует окно
+    copied.then(done);
+  }
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const copied = copy(requestText());
-    window.open(site.direct, '_blank', 'noopener'); // сразу, иначе телефон заблокирует окно
-    copied.then((ok) => {
+    sendToDirect(requestText(), (ok) => {
       $('#status').textContent = ok
         ? 'Заявка скопирована. Вставьте её в директ и отправьте.'
         : 'Скопировать не вышло. Выделите текст заявки ниже и вставьте его в директ.';
@@ -163,12 +195,27 @@
     });
   });
 
-  // «Предложить странную идею»: ставим галочку, а ссылка сама прокрутит к форме
-  $('#free-link').addEventListener('click', () => {
-    form.elements.free.checked = true;
+  /* ---------- Выбор эскиза: ссылка прокрутит к форме, а мы её заполним ---------- */
+  function setSketch(name) {
+    sketch = name;
+    $('#picked').hidden = !name;
+    $('#style-set').hidden = !!name; // у готового эскиза стиль уже есть
+    if (name) {
+      $('[name=place][value="Спина"]', form).checked = true;
+      $('[name=size][value="Рукав или вся спина"]', form).checked = true;
+    }
     printReceipt();
     showRequest();
-  });
+  }
+  $('#pick').addEventListener('click', () => setSketch('Кролик-дракон'));
+  $('#unpick').addEventListener('click', () => setSketch(''));
+
+  /* ---------- Обучение: готовое сообщение ---------- */
+  $('#ask-school').addEventListener('click', () => sendToDirect(site.schoolText, (ok) => {
+    $('#school-status').textContent = ok
+      ? 'Сообщение скопировано. Вставьте его в директ и отправьте.'
+      : 'Скопировать не вышло. Напишите в директ: «' + site.schoolText + '»';
+  }));
 
   printReceipt();
   showRequest();
