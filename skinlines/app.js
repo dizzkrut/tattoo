@@ -157,6 +157,11 @@ if (typeof window !== 'undefined') {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var data = window.SITE; // works и контакты, их вписывает build.js
 
+    // На телефоне мессенджеры открываются приложением, и новая вкладка осталась бы пустой.
+    // Поэтому там открываем ссылки в этой же вкладке: сайт остаётся на месте.
+    var isPhone = window.matchMedia('(pointer: coarse)').matches;
+    if (isPhone) $$('a[target=_blank]').forEach(function (a) { a.removeAttribute('target'); });
+
     // ---------- 1. Одна тонкая линия через всю страницу ----------
     // Линия петляет от блока к блоку и «прорисовывается» по мере прокрутки,
     // как игла по коже. Красная точка на конце — сама игла.
@@ -444,7 +449,11 @@ if (typeof window !== 'undefined') {
 
     form.addEventListener('input', updateMsg);
     form.addEventListener('change', updateMsg);
-    form.addEventListener('submit', function (e) { e.preventDefault(); window.open(waBtn.href, '_blank', 'noopener'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (isPhone) location.href = waBtn.href;
+      else window.open(waBtn.href, '_blank', 'noopener');
+    });
     updateMsg();
 
     // ---------- 7. Нижняя кнопка на телефоне ----------

@@ -157,6 +157,11 @@ if (typeof document !== 'undefined') {
   var $ = function (s, root) { return (root || document).querySelector(s); };
   var $$ = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
 
+  // На телефоне мессенджеры открываются приложением, и новая вкладка осталась бы пустой.
+  // Поэтому там открываем ссылки в этой же вкладке: сайт остаётся на месте.
+  var isPhone = window.matchMedia('(pointer: coarse)').matches;
+  if (isPhone) $$('a[target=_blank]').forEach(function (a) { a.removeAttribute('target'); });
+
   // Данные нужны для просмотра фото и текста заявки
   fetch('content.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
@@ -316,9 +321,11 @@ if (typeof document !== 'undefined') {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var text = collect();
+      fallbackCopy(text); // срабатывает сразу, до ухода в приложение
       copyText(text).then(function () { toast(C.form.toast); });
       // Директ открываем сразу, в том же клике — иначе браузер заблокирует окно
-      window.open(C.contacts.direct, '_blank', 'noopener');
+      if (isPhone) location.href = C.contacts.direct;
+      else window.open(C.contacts.direct, '_blank', 'noopener');
     });
   }
 
