@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Карина Гаскарова — тату-мастер в Астане. Орнамент, Япония, перекрытия</title>
+<meta name="description" content="Тату-мастер Карина Гаскарова, Астана, Кордай 2. Спины, рукава, орнамент, Япония, надписи и перекрытия. Обучение тату с нуля. Запись в директ.">
+<meta name="theme-color" content="#e6e9ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3a30'/%3E%3Cpath d='M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z' fill='%23d9dcdd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Onest:wght@400;500;900&family=PT+Mono&display=swap">
+<style>
+:root {
+  --studio: #d9dcdd;   /* серый фон её обложек */
+  --paper: #f6f7f6;
+  --green: #1f3a30;    /* цвет слова «РУКАВ» */
+  --red: #d90f17;      /* её красные цифры */
+  --olive: #a7ab8c;    /* фон её памяток */
+  --ink: #141816;
+  --pad: clamp(18px, 4.5vw, 72px);
+  --gap: clamp(72px, 9vw, 136px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--studio); color: var(--ink); font: 400 18px/1.5 Onest, Arial, sans-serif; overflow-x: hidden; }
+img { display: block; width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+ul { list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.wrap { padding: var(--gap) var(--pad) 0; max-width: 1480px; margin: 0 auto; }
+h1, h2, .sum { font-weight: 900; letter-spacing: -.045em; color: var(--green); }
+h2 { font-size: clamp(38px, 6.4vw, 96px); line-height: .96; text-wrap: balance; overflow-wrap: break-word; }
+.lead { max-width: 34em; margin-top: 18px; }
+.sum { color: var(--red); white-space: nowrap; line-height: 1; }
+.btn { display: inline-block; background: var(--green); color: var(--paper); padding: 17px 28px; font-weight: 500; text-decoration: none; text-align: center; }
+.btn:hover { background: var(--red); }
+
+/* Первый экран: постер, как обложка «Рукав» */
+.hero { position: relative; height: 100svh; min-height: 640px; max-height: 1000px; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(#e8ebec, #d0d4d5 80%, var(--studio)); }
+.hero nav { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 20px; padding: 20px var(--pad); font-weight: 500; }
+.hero nav a { text-decoration: none; }
+.hero nav a:hover { text-decoration: underline; }
+.hero nav div { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+.waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.waves path { fill: none; stroke: #3b4442; stroke-width: .7; opacity: .55; }
+.stage { position: relative; flex: 1; min-height: 0; }
+.figure { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 104%; width: auto; max-width: none; }
+.arc { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 104%; aspect-ratio: 840 / 861; overflow: visible; pointer-events: none; }
+.arc text { font: 500 40px Onest, sans-serif; letter-spacing: .1em; fill: var(--green); }
+.arc .top { display: none; font-size: 50px; } /* на телефоне имя встаёт дугой над головой */
+/* Слово стоит ниже татуировки, чтобы её не закрывать */
+h1 { position: absolute; left: 0; right: 0; bottom: 0; font-size: min(7.3vw, 13.5svh); line-height: .9; text-transform: uppercase; text-align: center; padding-bottom: .1em; z-index: 1; }
+/* Низ фигуры растворяется в фоне, чтобы слово читалось */
+.stage::after { content: ""; position: absolute; inset: auto 0 0; height: min(11vw, 17svh); background: linear-gradient(#d4d8d900, #d4d8d9e0 60%, var(--studio)); }
+.hero-foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px 40px; background: var(--studio); padding: 20px var(--pad); }
+.hero-foot p { max-width: 38em; }
+.hero-foot .btn { flex: none; }
+
+/* Работы */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 30px 0 22px; }
+.filter { padding: 6px 0; font-size: 20px; font-weight: 500; border-bottom: 3px solid transparent; }
+.filter[aria-pressed=true] { color: var(--red); border-color: currentColor; }
+.works-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; grid-auto-flow: dense; }
+.work { overflow: hidden; background: #222; }
+.work img { aspect-ratio: 4 / 5; object-fit: cover; height: 100%; }
+.works-grid:not(.filtered) .big { grid-column: span 2; grid-row: span 2; }
+#more { margin-top: 24px; }
+
+#viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: rgba(12, 18, 15, .96); color: #fff; }
+#viewer[open] { display: grid; grid-template: minmax(0, 1fr) 92px / 100%; justify-items: center; align-items: center; }
+#viewer img { width: auto; max-width: 100%; max-height: calc(100dvh - 92px); object-fit: contain; }
+.viewer-bar { width: 100%; padding: 0 var(--pad); display: flex; align-items: center; gap: 10px; }
+.viewer-bar p { flex: 1; line-height: 1.25; }
+.viewer-bar button { width: 50px; height: 50px; flex: none; border: 1px solid #ffffff66; display: grid; place-items: center; }
+.viewer-bar svg { width: 20px; fill: none; stroke: #fff; stroke-width: 2.4; }
+
+/* Перекрытия */
+.cover-row { display: grid; grid-template-columns: 1fr minmax(0, 600px); gap: clamp(28px, 6vw, 96px); align-items: end; }
+#cover { position: relative; --cut: 50%; aspect-ratio: 4 / 5; overflow: hidden; }
+#cover img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+#cover .top { clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+#cover::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut); width: 4px; margin-left: -2px; background: var(--red); pointer-events: none; }
+.knob { position: absolute; left: var(--cut); bottom: 8%; width: 58px; height: 58px; margin-left: -29px; background: var(--red); display: grid; place-items: center; pointer-events: none; z-index: 1; }
+.knob svg { width: 30px; fill: none; stroke: #fff; stroke-width: 2.4; }
+#cover span { position: absolute; top: 14px; background: var(--paper); padding: 4px 12px; font-weight: 500; pointer-events: none; }
+#cover .l { left: 14px; }
+#cover .r { right: 14px; }
+#cover-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 2; touch-action: pan-y; }
+#cover:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* Цены */
+.prices { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 3.5vw, 56px); margin-top: 44px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.pair figure { position: relative; }
+.pair img { aspect-ratio: 4 / 5; object-fit: cover; }
+.pair figcaption { position: absolute; left: 0; bottom: 0; background: var(--studio); padding: 5px 14px 0 0; font-weight: 500; }
+.prices .sum { font-size: clamp(40px, 5.2vw, 80px); margin: 20px 0 8px; }
+.prices-small { display: grid; grid-template-columns: 1fr 1fr; gap: 18px clamp(36px, 3.5vw, 56px); margin-top: 40px; }
+.prices-small li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; border-top: 3px solid var(--green); padding-top: 16px; }
+.prices-small .sum { font-size: clamp(28px, 3vw, 44px); }
+
+/* Чек */
+.order-row { display: grid; grid-template-columns: 1fr minmax(0, 430px); gap: clamp(32px, 6vw, 100px); margin-top: 40px; align-items: start; }
+fieldset { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+legend, .field > span { font-weight: 500; margin-bottom: 10px; display: block; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
+.chip span { display: block; padding: 11px 18px; background: var(--paper); }
+.chip:hover span { background: #fff; }
+.chip input:checked + span { background: var(--green); color: var(--paper); }
+.chip input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+.field { display: block; margin-bottom: 20px; }
+.field input, .field textarea { width: 100%; border: 0; border-bottom: 3px solid var(--green); background: var(--paper); padding: 13px 16px; border-radius: 0; }
+.field textarea { min-height: 104px; resize: vertical; display: block; }
+.check { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 26px; cursor: pointer; }
+.check input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--red); flex: none; }
+#status { margin-top: 14px; font-weight: 500; }
+#request-box { margin-top: 6px; }
+#request-box summary { cursor: pointer; padding: 8px 0; }
+#request { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 14px 16px; }
+
+.printer { position: sticky; top: 24px; padding: 0 10px; }
+.slot { position: relative; z-index: 1; height: 16px; background: var(--ink); border-radius: 8px; margin: 0 -10px; }
+.paper-clip { overflow: hidden; margin-top: -8px; }
+#receipt { --z: 9px; background: #fff; padding: 36px 22px 44px; font: 400 16px/1.35 "PT Mono", monospace; color: #1b1b1b;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 100%; }
+#receipt.printing { animation: print 1.1s steps(14) both; }
+@keyframes print { from { transform: translateY(-90%); } to { transform: none; } }
+#receipt header { text-align: center; padding-bottom: 14px; border-bottom: 2px dashed #999; margin-bottom: 8px; }
+#receipt li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+#receipt li span:last-child { text-align: right; white-space: nowrap; }
+#receipt .off { text-decoration: line-through; color: #6f6f6f; }
+#receipt .gift { color: var(--red); }
+#receipt .total { border-top: 2px dashed #999; margin-top: 8px; padding: 14px 0; font-size: 20px; }
+#receipt .total span:last-child { white-space: normal; }
+.small { font-size: 14px; border-top: 2px dashed #999; padding-top: 14px; }
+
+/* Бесплатно */
+.free { margin-top: var(--gap); background: var(--red); color: #fff; }
+.free > div { max-width: 1480px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) var(--pad); display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px 60px; align-items: end; }
+.free h2 { color: #fff; }
+.free .btn { background: #fff; color: var(--red); margin-top: 22px; }
+.free .btn:hover { background: var(--green); color: #fff; }
+
+/* Эскиз */
+.sketch { display: grid; grid-template-columns: minmax(0, 600px) 1fr; gap: clamp(28px, 6vw, 96px); align-items: end; }
+.sketch .sum { font-size: clamp(34px, 4vw, 62px); margin: 26px 0 8px; }
+.sketch .btn { margin-top: 24px; }
+
+/* Обучение */
+.school { margin-top: var(--gap); background: var(--green); color: var(--paper); }
+.school .wrap { padding-bottom: var(--gap); }
+.school h2 { color: var(--paper); }
+.courses { margin: 44px 0 32px; }
+.courses li { display: grid; grid-template-columns: 1.3fr .8fr 1.2fr; gap: 6px 30px; align-items: baseline; padding: 20px 0; border-top: 1px solid #ffffff55; font-size: 20px; }
+.courses .sum { color: #fff; font-size: clamp(40px, 5.6vw, 86px); }
+.school .btn { background: var(--paper); color: var(--green); }
+.school .btn:hover { background: var(--red); color: #fff; }
+
+/* Памятка: её оливковые сторис */
+.memo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 40px; }
+.memo-card { background: var(--olive); padding: 34px 24px 44px; font: 400 20px/1.35 "EB Garamond", Georgia, serif; }
+.memo-card h3 { font-weight: 500; font-size: 30px; line-height: 1.1; text-align: center; padding-bottom: 18px; border-bottom: 2px solid var(--ink); margin-bottom: 18px; }
+.memo-card li + li { margin-top: 12px; }
+
+/* Студия */
+.studio { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(28px, 5vw, 80px); align-items: end; }
+.studio-photos { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; align-items: end; }
+.studio-photos img { aspect-ratio: 4 / 5; object-fit: cover; }
+.studio address { font-style: normal; font-size: 22px; margin-top: 22px; }
+.studio .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+footer { padding: clamp(56px, 7vw, 100px) var(--pad) 36px; max-width: 1480px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; font-size: 16px; }
+
+@media (max-width: 1000px) {
+  .figure, .arc { height: min(92%, 96vw); }
+  .arc .side { display: none; }
+  .arc .top { display: block; }
+}
+@media (max-width: 1180px) { .memo { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .hero { max-height: 820px; min-height: 600px; }
+  .hero nav div a:not(:last-child) { display: none; }
+  .figure, .arc { height: min(100%, 128vw); bottom: 9vw; }
+  .stage::after { height: 30vw; background: linear-gradient(#d4d8d900, var(--studio) 62%); }
+  .hero-foot { flex-direction: column; align-items: stretch; padding: 14px var(--pad) 22px; }
+  h1 { font-size: 13.6vw; line-height: .88; }
+  .works-grid { grid-template-columns: 1fr 1fr; gap: 5px; }
+  .cover-row, .prices, .prices-small, .order-row, .free > div, .sketch, .studio { grid-template-columns: minmax(0, 1fr); }
+  .printer { position: static; order: -1; }
+  .courses li { grid-template-columns: 1fr; }
+  .btn, .studio .btn { display: block; width: 100%; }
+}
+@media (max-width: 560px) { .memo { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #receipt.printing { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 640C260 700 300 120 640 190S980 560 1480 -40M-40 647C269 692 307 132 644 196S988 546 1480 -26M-40 654C279 684 314 145 647 203S996 533 1480 -12M-40 661C288 675 321 157 651 209S1005 519 1480 2M-40 668C298 667 328 169 654 216S1013 506 1480 16M-40 675C307 659 335 182 658 222S1021 492 1480 31M-40 682C316 651 342 194 661 229S1029 479 1480 45M-40 689C326 642 349 206 665 235S1038 465 1480 59M-40 696C335 634 356 219 668 242S1046 452 1480 73M-40 704C345 626 364 231 672 248S1054 438 1480 87M-40 711C354 618 371 244 675 255S1062 425 1480 101M-40 718C364 609 378 256 679 261S1071 411 1480 115M-40 725C373 601 385 268 682 268S1079 398 1480 129M-40 732C382 593 392 281 686 274S1087 384 1480 144M-40 739C392 585 399 293 689 281S1095 371 1480 158M-40 746C401 576 406 305 693 287S1104 357 1480 172M-40 753C411 568 413 318 696 294S1112 344 1480 186M-40 760C420 560 420 330 700 300S1120 330 1480 200" vector-effect="non-scaling-stroke"/></svg>
+  <nav>
+    <a href="https://www.instagram.com/gaskarova_tattoo/" target="_blank" rel="noopener">@gaskarova_tattoo</a>
+    <div><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#school">Обучение</a><a href="#order-block">Запись</a></div>
+  </nav>
+  <div class="stage">
+  <img class="figure" src="img/hero.webp" width="840" height="861" alt="Спина с чёрным орнаментом на лопатках">
+  <svg class="arc" viewBox="0 0 840 861" role="img" aria-label="Карина Гаскарова"><defs><path id="arc" d="M560 40 A 330 360 0 0 1 830 400"/><path id="arc-top" d="M120 325 A 330 330 0 0 1 780 325"/></defs><text class="side"><textPath href="#arc">Карина Гаскарова</textPath></text><text class="top"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">Карина Гаскарова</textPath></text></svg>
+    <h1>Татуировка в&nbsp;подарок</h1>
+  </div>
+    <div class="hero-foot">
+      <p>Платите только за бритьё ноги и&nbsp;оскорбления. Это шутка, а спины, рукава и&nbsp;перекрытия в&nbsp;Астане настоящие.</p>
+      <a class="btn" href="#order-block">Собрать свой чек</a>
+    </div>
+</header>
+
+<main>
+<section class="wrap" id="works">
+  <h2>Работы без шуток</h2>
+  <div class="filters" role="group" aria-label="Стиль работ"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Орнамент" aria-pressed="false">Орнамент</button><button type="button" class="filter" data-filter="Япония" aria-pressed="false">Япония</button><button type="button" class="filter" data-filter="Надписи" aria-pressed="false">Надписи</button><button type="button" class="filter" data-filter="Графика" aria-pressed="false">Графика</button></div>
+  <div class="works-grid"><button type="button" class="work big" data-i="0" data-style="Япония"><img src="img/s/samurai.webp" srcset="img/s/samurai.webp 460w, img/samurai.webp 760w" sizes="(max-width: 760px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Самурай и дракон, вся спина"></button>
+<button type="button" class="work" data-i="1" data-style="Орнамент"><img src="img/s/collar.webp" srcset="img/s/collar.webp 460w, img/collar.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на шее и плечах"></button>
+<button type="button" class="work" data-i="2" data-style="Графика"><img src="img/s/web.webp" srcset="img/s/web.webp 460w, img/web.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Паутина, моргенштерн и автомат"></button>
+<button type="button" class="work" data-i="3" data-style="Надписи"><img src="img/s/underdog.webp" srcset="img/s/underdog.webp 460w, img/underdog.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Надпись на лопатках"></button>
+<button type="button" class="work" data-i="4" data-style="Япония"><img src="img/s/tiger.webp" srcset="img/s/tiger.webp 460w, img/tiger.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Тигр в волнах"></button>
+<button type="button" class="work" data-i="5" data-style="Орнамент"><img src="img/s/hand.webp" srcset="img/s/hand.webp 460w, img/hand.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на кисти"></button>
+<button type="button" class="work" data-i="6" data-style="Надписи"><img src="img/s/anima.webp" srcset="img/s/anima.webp 460w, img/anima.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Anima libera"></button>
+<button type="button" class="work big" data-i="7" data-style="Орнамент"><img src="img/s/back300.webp" srcset="img/s/back300.webp 460w, img/back300.webp 760w" sizes="(max-width: 760px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Орнамент на всю спину"></button>
+<button type="button" class="work" data-i="8" data-style="Графика"><img src="img/s/cerberus.webp" srcset="img/s/cerberus.webp 460w, img/cerberus.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Цербер"></button>
+<button type="button" class="work" data-i="9" data-style="Орнамент"><img src="img/s/blades.webp" srcset="img/s/blades.webp 460w, img/blades.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на плече"></button>
+<button type="button" class="work" data-i="10" data-style="Япония"><img src="img/s/dragon.webp" srcset="img/s/dragon.webp 460w, img/dragon.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Дракон с красным"></button>
+<button type="button" class="work" data-i="11" data-style="Графика"><img src="img/s/knee.webp" srcset="img/s/knee.webp 460w, img/knee.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Челюсти на колене"></button>
+<button type="button" class="work" data-i="12" data-style="Орнамент"><img src="img/s/cross.webp" srcset="img/s/cross.webp 460w, img/cross.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Рукав с крестом"></button>
+<button type="button" class="work" data-i="13" data-style="Графика"><img src="img/s/sword.webp" srcset="img/s/sword.webp 460w, img/sword.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Меч вдоль позвоночника"></button>
+<button type="button" class="work" data-i="14" data-style="Япония" hidden><img src="img/s/oni.webp" srcset="img/s/oni.webp 460w, img/oni.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Девушка и маска они"></button>
+<button type="button" class="work" data-i="15" data-style="Орнамент" hidden><img src="img/s/chest.webp" srcset="img/s/chest.webp 460w, img/chest.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на ключицах"></button>
+<button type="button" class="work" data-i="16" data-style="Надписи" hidden><img src="img/s/sleeve.webp" srcset="img/s/sleeve.webp 460w, img/sleeve.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Надпись на весь рукав"></button>
+<button type="button" class="work" data-i="17" data-style="Орнамент" hidden><img src="img/s/bio.webp" srcset="img/s/bio.webp 460w, img/bio.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент вокруг локтя"></button>
+<button type="button" class="work" data-i="18" data-style="Графика" hidden><img src="img/s/siren.webp" srcset="img/s/siren.webp 460w, img/siren.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Русалка"></button>
+<button type="button" class="work" data-i="19" data-style="Орнамент" hidden><img src="img/s/neck.webp" srcset="img/s/neck.webp 460w, img/neck.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на шее"></button>
+<button type="button" class="work" data-i="20" data-style="Графика" hidden><img src="img/s/angel.webp" srcset="img/s/angel.webp 460w, img/angel.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Фигура в складках ткани"></button>
+<button type="button" class="work" data-i="21" data-style="Орнамент" hidden><img src="img/s/batwing.webp" srcset="img/s/batwing.webp 460w, img/batwing.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на лопатках"></button></div>
+  <button type="button" class="btn" id="more">Показать ещё 8</button>
+</section>
+
+<section class="wrap cover-row">
+  <div>
+    <h2>Перекрою старую татуировку</h2>
+    <p class="lead">Старый контур, неудачный орнамент, ошибка молодости. Пришлите фото того, что есть, и&nbsp;подумаем, во что это превратить.</p>
+  </div>
+  <div id="cover">
+    <img src="img/after.webp" width="800" height="1000" loading="lazy" alt="Шея после: плотный чёрный орнамент">
+    <img class="top" src="img/before.webp" width="800" height="1000" loading="lazy" alt="Шея до: старые контуры">
+    <span class="l">До</span><span class="r">После</span>
+    <div class="knob"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 3L2 10l7 7M21 3l7 7-7 7"/></svg></div>
+    <input type="range" id="cover-range" min="0" max="100" value="50" aria-label="Сравнить до и после">
+  </div>
+</section>
+
+<section class="wrap" id="prices">
+  <h2>Сколько стоит на самом деле</h2>
+  <p class="lead">Это цены уже сделанных работ, по ним можно прикинуть бюджет. Точную сумму за вашу идею назову на консультации.</p>
+  <div class="prices"><article>
+      <div class="pair"><figure><img src="img/s/half.webp" srcset="img/s/half.webp 460w, img/half.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на всю спину: На полпути"><figcaption>На полпути</figcaption></figure><figure><img src="img/s/back300.webp" srcset="img/s/back300.webp 460w, img/back300.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Орнамент на всю спину: Готово"><figcaption>Готово</figcaption></figure></div>
+      <p class="sum">300 000 ₸</p>
+      <p>Орнамент на всю спину, 5 сеансов</p>
+    </article>
+<article>
+      <div class="pair"><figure><img src="img/s/sketch-angel.webp" srcset="img/s/sketch-angel.webp 460w, img/sketch-angel.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Фигура на предплечье: Эскиз"><figcaption>Эскиз</figcaption></figure><figure><img src="img/s/angel.webp" srcset="img/s/angel.webp 460w, img/angel.webp 760w" sizes="(max-width: 760px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Фигура на предплечье: На коже"><figcaption>На коже</figcaption></figure></div>
+      <p class="sum">60 000 ₸</p>
+      <p>Фигура на предплечье, 4–5 часов</p>
+    </article></div>
+  <ul class="prices-small"><li><span class="sum">90 000 ₸</span><span>Надпись на весь рукав, 10 часов</span></li><li><span class="sum">35 000 ₸</span><span>Парная татуировка, 3 часа</span></li></ul>
+</section>
+
+<section class="wrap" id="order-block">
+  <h2>Чек за татуировку</h2>
+  <p class="lead">Выберите, что хотите. Чек посчитает всё, кроме татуировки, а в&nbsp;директ уйдёт нормальная заявка.</p>
+  <div class="order-row">
+    <form id="order">
+      <fieldset><legend>Где бьём</legend><div class="chips"><label class="chip"><input type="radio" name="place" value="Рука"><span>Рука</span></label><label class="chip"><input type="radio" name="place" value="Кисть"><span>Кисть</span></label><label class="chip"><input type="radio" name="place" value="Нога" checked><span>Нога</span></label><label class="chip"><input type="radio" name="place" value="Спина"><span>Спина</span></label><label class="chip"><input type="radio" name="place" value="Грудь"><span>Грудь</span></label><label class="chip"><input type="radio" name="place" value="Шея"><span>Шея</span></label></div></fieldset>
+      <fieldset><legend>Размер</legend><div class="chips"><label class="chip"><input type="radio" name="size" value="С ладонь" checked><span>С ладонь</span></label><label class="chip"><input type="radio" name="size" value="Больше ладони"><span>Больше ладони</span></label><label class="chip"><input type="radio" name="size" value="Рукав или вся спина"><span>Рукав или вся спина</span></label><label class="chip"><input type="radio" name="size" value="Пока не знаю"><span>Пока не знаю</span></label></div></fieldset>
+      <fieldset><legend>Стиль</legend><div class="chips"><label class="chip"><input type="radio" name="style" value="Орнамент" checked><span>Орнамент</span></label><label class="chip"><input type="radio" name="style" value="Япония"><span>Япония</span></label><label class="chip"><input type="radio" name="style" value="Надпись"><span>Надпись</span></label><label class="chip"><input type="radio" name="style" value="Графика"><span>Графика</span></label><label class="chip"><input type="radio" name="style" value="Перекрытие"><span>Перекрытие</span></label></div></fieldset>
+      <label class="field"><span>Идея</span><textarea name="idea" placeholder="Например, тигр на плече или перекрыть старую надпись"></textarea></label>
+      <label class="check"><input type="checkbox" name="free"><span>Идея настолько странная, что вам захочется набить её бесплатно</span></label>
+      <label class="field"><span>Как вас зовут</span><input name="name" autocomplete="given-name"></label>
+      <button class="btn">Скопировать заявку и открыть директ</button>
+      <p id="status" role="status"></p>
+      <details id="request-box"><summary>Посмотреть текст заявки</summary><p id="request"></p></details>
+    </form>
+    <div class="printer">
+      <div class="slot"></div>
+      <div class="paper-clip">
+        <div id="receipt">
+          <header>Карина Гаскарова<br>Астана, Кордай 2</header>
+          <ul id="receipt-lines"></ul>
+          <p class="small">Чек шуточный. Настоящая цена зависит от размера и&nbsp;сложности, её скажу на консультации. Спасибо, что терпите.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="free"><div>
+  <h2>Иногда бью бесплатно, если мне интересно</h2>
+  <div>
+    <p>Обычная роза не сработает. Расскажите идею, которую больше никто не согласился бить.</p>
+    <a class="btn" href="#order-block" id="free-link">Предложить странную идею</a>
+  </div>
+</div></section>
+
+<section class="wrap sketch">
+  <img src="img/rabbit.webp" width="760" height="950" loading="lazy" alt="Эскиз: кролик-дракон на фоне солнца">
+  <div>
+    <h2>Кролик-дракон ищет спину</h2>
+    <p class="sum">50 000 ₸ за сеанс</p>
+    <p>Около 5 сеансов. Мой эскиз на всю спину.</p>
+    <a class="btn" href="https://ig.me/m/gaskarova_tattoo" target="_blank" rel="noopener">Забрать эскиз в директе</a>
+  </div>
+</section>
+
+<section class="school" id="school"><div class="wrap">
+  <h2>Научу бить с&nbsp;нуля</h2>
+  <p class="lead">Практика и живые модели под моим присмотром. Тату-машинка в&nbsp;подарок, и&nbsp;это уже не шутка.</p>
+  <ul class="courses"><li><span class="sum">425 000 ₸</span><span>14 дней практики</span><span>6 моделей на средние татуировки</span></li><li><span class="sum">335 000 ₸</span><span>11 дней практики</span><span>4 модели</span></li><li><span class="sum">275 000 ₸</span><span>7 дней практики</span><span>2 модели</span></li></ul>
+  <a class="btn" href="https://ig.me/m/gaskarova_tattoo" target="_blank" rel="noopener">Спросить про обучение</a>
+</div></section>
+
+<section class="wrap">
+  <h2>Памятка</h2>
+  <div class="memo"><article class="memo-card"><h3>Что нужно на сеанс</h3><ul><li>Выспаться и плотно поесть.</li><li>Алкоголь исключить за три дня.</li><li>Перед сеансом не пить кофе, энергетики, обезболивающее и то, что разжижает кровь.</li><li>Если вы вежливый человек, можете прихватить мне гориллу. Предпочитаю манго.</li></ul></article>
+<article class="memo-card"><h3>Как заживлять</h3><ul><li>После сеанса я наклею заживляющую плёнку. Её носят 5 дней, ухаживать за ней не нужно.</li><li>Потом плёнку снять и промыть татуировку.</li><li>Мазать бепантеном или декспантенолом до полного заживления.</li></ul></article>
+<article class="memo-card"><h3>Пока заживает</h3><ul><li>Месяц без бани, сауны и бассейна.</li><li>5 дней без спорта.</li><li>Не чесать и не отрывать корочку, всё должно зажить само.</li></ul></article>
+<article class="memo-card"><h3>Когда нельзя</h3><ul><li>Беременность и кормление грудью.</li><li>Простуда, температура, скачки давления.</li><li>Воспаления и аллергия на коже.</li><li>Плохая свёртываемость крови, диабет, эпилепсия, сниженный иммунитет, онкология. Сначала к врачу, потом ко мне.</li></ul></article></div>
+</section>
+
+<section class="wrap studio">
+  <div>
+    <h2>Приходите на&nbsp;Кордай</h2>
+    <address>Астана, улица Кордай, 2<br>Тату-студия <a href="https://www.instagram.com/nomad.1466/" target="_blank" rel="noopener">NOMAD</a></address>
+    <p class="lead">У меня две тату-студии в&nbsp;Астане. В&nbsp;NOMAD можно платить через Kaspi Red и&nbsp;в&nbsp;кредит.</p>
+    <div class="btns"><a class="btn" href="https://ig.me/m/gaskarova_tattoo" target="_blank" rel="noopener">Написать в директ</a><a class="btn" href="https://2gis.kz/astana/search/%D0%9A%D0%BE%D1%80%D0%B4%D0%B0%D0%B9%202" target="_blank" rel="noopener">Найти на карте</a></div>
+  </div>
+  <div class="studio-photos">
+    <img src="img/process.webp" width="760" height="950" loading="lazy" alt="Карина бьёт самурая на спине клиента">
+    <img src="img/mural.webp" width="760" height="950" loading="lazy" alt="Карина рисует орнамент на стене студии">
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="https://www.instagram.com/gaskarova_tattoo/" target="_blank" rel="noopener">@gaskarova_tattoo</a>
+  <p>Демо-сайт. Фото и цены взяты из Instagram.</p>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-name">
+  <img src="data:," alt="">
+  <div class="viewer-bar">
+    <p id="viewer-name"></p>
+    <button type="button" id="prev" aria-label="Предыдущая"><svg viewBox="0 0 20 20"><path d="M13 3l-7 7 7 7"/></svg></button>
+    <button type="button" id="next" aria-label="Следующая"><svg viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></button>
+    <button type="button" id="close" aria-label="Закрыть"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+  </div>
+</dialog>
+
+<script>window.SITE = {"works":[{"img":"samurai","name":"Самурай и дракон, вся спина"},{"img":"collar","name":"Орнамент на шее и плечах"},{"img":"web","name":"Паутина, моргенштерн и автомат"},{"img":"underdog","name":"Надпись на лопатках"},{"img":"tiger","name":"Тигр в волнах"},{"img":"hand","name":"Орнамент на кисти"},{"img":"anima","name":"Anima libera"},{"img":"back300","name":"Орнамент на всю спину"},{"img":"cerberus","name":"Цербер"},{"img":"blades","name":"Орнамент на плече"},{"img":"dragon","name":"Дракон с красным"},{"img":"knee","name":"Челюсти на колене"},{"img":"cross","name":"Рукав с крестом"},{"img":"sword","name":"Меч вдоль позвоночника"},{"img":"oni","name":"Девушка и маска они"},{"img":"chest","name":"Орнамент на ключицах"},{"img":"sleeve","name":"Надпись на весь рукав"},{"img":"bio","name":"Орнамент вокруг локтя"},{"img":"siren","name":"Русалка"},{"img":"neck","name":"Орнамент на шее"},{"img":"angel","name":"Фигура в складках ткани"},{"img":"batwing","name":"Орнамент на лопатках"}],"shown":14,"places":[{"name":"Рука","joke":"Бритьё руки","sum":40000},{"name":"Кисть","joke":"Подержать за руку","sum":25000},{"name":"Нога","joke":"Бритьё ноги","sum":50000},{"name":"Спина","joke":"Бритьё спины","sum":80000},{"name":"Грудь","joke":"Просьба не дышать","sum":30000},{"name":"Шея","joke":"Просьба не глотать","sum":45000}],"direct":"https://ig.me/m/gaskarova_tattoo"};</script>
+<script src="app.js?v=mxtjig70"></script>
+</body>
+</html>
