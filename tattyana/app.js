@@ -15,19 +15,7 @@ function esc(s) {
   });
 }
 
-// ---------- Иконки (только SVG: эмодзи на iPhone выглядят иначе) ----------
-
-// Цветы для сургучных печатей — как на обложках её «Актуального»
-var SEAL_ICONS = {
-  flower: '<circle cx="24" cy="24" r="4"/><path d="M24 20c-3-6-1-11 0-12 1 1 3 6 0 12zM28 23c5-4 10-3 11-2-1 1-5 4-11 2zM26 28c4 5 3 10 2 11-1-1-4-5-2-11zM22 28c-2 6-6 9-7 9 0-1 1-6 7-9zM20 23c-6 0-10-3-10-4 1-1 6-2 10 4z"/>',
-  rose: '<path d="M24 14c-6 0-10 4-10 9s4 9 10 9 10-4 10-9-4-9-10-9z"/><path d="M24 18c-3 0-5 2-5 5s2 4 5 4 4-2 4-4-2-3-4-3-2 1-2 2"/><path d="M24 32v9M24 37c-3-1-5-3-6-5M24 39c3-1 5-3 6-5"/>',
-  branch: '<path d="M24 42V8"/><path d="M24 14c-4-1-6-4-6-6 3 0 6 2 6 6zM24 14c4-1 6-4 6-6-3 0-6 2-6 6zM24 23c-5-1-8-4-8-7 4 0 8 3 8 7zM24 23c5-1 8-4 8-7-4 0-8 3-8 7zM24 32c-5-1-8-4-8-7 4 0 8 3 8 7zM24 32c5-1 8-4 8-7-4 0-8 3-8 7z"/>',
-  bloom: '<path d="M24 30c-6 0-9-6-8-14 3 2 5 5 8 5s5-3 8-5c1 8-2 14-8 14z"/><path d="M24 21c-2-3-2-7 0-10 2 3 2 7 0 10z"/><path d="M24 30v12M24 38c-4 0-7-3-7-5 3 0 6 2 7 5z"/>'
-};
-
-function sealIcon(name) {
-  return '<svg viewBox="0 0 48 48" aria-hidden="true">' + (SEAL_ICONS[name] || SEAL_ICONS.flower) + '</svg>';
-}
+// ---------- Иконки ----------
 
 // Четырёхлучевая звёздочка — она есть в её работах (рыбка, ветки, лента)
 var STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.4 9.2L24 12l-10.6 2.8L12 24l-1.4-9.2L0 12l10.6-2.8z"/></svg>';
@@ -41,7 +29,7 @@ function renderChips() {
 function renderSeals() {
   return C.seals.map(function (s) {
     return '<li><a class="seal-link" href="' + esc(s.href) + '">' +
-      '<span class="seal">' + sealIcon(s.icon) + '</span>' +
+      '<span class="seal seal--' + esc(s.cover) + '"></span>' +
       '<span class="seal-label">' + esc(s.label) + '</span></a></li>';
   }).join('');
 }

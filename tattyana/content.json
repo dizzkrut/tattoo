@@ -22,10 +22,10 @@
   },
 
   "seals": [
-    { "label": "Работы", "href": "#works", "icon": "rose" },
-    { "label": "Wannado", "href": "#wannado", "icon": "branch" },
-    { "label": "Эскиз → кожа", "href": "#sketch", "icon": "bloom" },
-    { "label": "Me&myself&I", "href": "#me", "icon": "flower" }
+    { "label": "Работы", "href": "#works", "cover": "healed" },
+    { "label": "Wannado", "href": "#wannado", "cover": "wannado" },
+    { "label": "Эскиз → кожа", "href": "#sketch", "cover": "photo" },
+    { "label": "Me&myself&I", "href": "#me", "cover": "me" }
   ],
 
   "filters": [
