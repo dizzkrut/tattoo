@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230c0a0a'/%3E%3Cpath d='M12 3c.5 5 3.9 8.4 9 9-5.1.6-8.5 4-9 9-.5-5-3.9-8.4-9-9 5.1-.6 8.5-4 9-9z' fill='%23c22a3a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Great+Vibes&family=Jost:wght@300;400;500&family=Marck+Script&family=Bad+Script&family=Playfair+Display:ital@1&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Great+Vibes&family=Comforter&family=Jost:wght@300;400;500&family=Marck+Script&family=Bad+Script&family=Playfair+Display:ital@1&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 /* ===== Основа: цвета её обложек — чёрный, вино, сливки ===== */
 :root{
@@ -321,7 +321,11 @@ dialog#lightbox::backdrop{background:rgba(8,6,6,.94);backdrop-filter:blur(6px)}
 #msg{white-space:pre-wrap;margin:0;padding:18px 18px 22px;border-radius:16px 16px 4px 16px;background:#1e3a2b;color:#e9f3ec;font:400 15px/1.55 var(--sans);position:relative}
 #msg::after{content:"сейчас ✓✓";position:absolute;right:12px;bottom:6px;font-size:10px;color:#9fc7ad}
 .preview .btn{width:100%;margin-top:18px}
-.preview .alt{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.alt-row{display:grid;gap:10px;margin-top:12px}
+.preview .alt-row .btn{width:100%;margin:0}
+.copy-btn{background:none;border:0;padding:8px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.copy-btn:hover{color:var(--cream)}
+.copied{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(37,211,102,.12);color:#bfe8cc;font-size:14px;text-align:center}
 .prepay{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:14px;color:var(--cream2)}
 .prepay svg{width:20px;height:20px;flex:none;stroke:var(--rose);fill:none;stroke-width:1.4;margin-top:2px}
 @media (max-width:960px){.book{grid-template-columns:1fr}.preview{position:relative;top:0}}
@@ -450,7 +454,7 @@ footer{padding:90px 0 120px;border-top:1px solid var(--line);position:relative;z
       <p class="lead" data-c="tryon.lead">Надписи — то, что я делаю чаще всего. Напиши слово, имя или дату и выбери почерк. Это просто примерка: настоящий эскиз я нарисую под тебя.</p>
       <label class="try-field"><span>Слово, имя или дата</span>
         <input type="text" id="try-text" maxlength="40" placeholder="Айналайын" autocomplete="off"></label>
-      <div class="try-field"><span>Почерк</span><ul class="fonts"><!--@fonts--><li><button type="button" class="chip font-chip is-on" data-font="Great Vibes" aria-pressed="true"><span style="font-family:'Great Vibes'">Аа</span> Каллиграфия</button></li><li><button type="button" class="chip font-chip" data-font="Marck Script" aria-pressed="false"><span style="font-family:'Marck Script'">Аа</span> Почерк</button></li><li><button type="button" class="chip font-chip" data-font="Bad Script" aria-pressed="false"><span style="font-family:'Bad Script'">Аа</span> Лёгкий</button></li><li><button type="button" class="chip font-chip" data-font="Playfair Display" aria-pressed="false"><span style="font-family:'Playfair Display'">Аа</span> Классика</button></li><li><button type="button" class="chip font-chip" data-font="Jost" aria-pressed="false"><span style="font-family:'Jost'">Аа</span> Минимал</button></li><!--/@fonts--></ul></div>
+      <div class="try-field"><span>Почерк</span><ul class="fonts"><!--@fonts--><li><button type="button" class="chip font-chip is-on" data-font="Comforter" aria-pressed="true"><span style="font-family:'Comforter'">Аа</span> Каллиграфия</button></li><li><button type="button" class="chip font-chip" data-font="Marck Script" aria-pressed="false"><span style="font-family:'Marck Script'">Аа</span> Почерк</button></li><li><button type="button" class="chip font-chip" data-font="Bad Script" aria-pressed="false"><span style="font-family:'Bad Script'">Аа</span> Лёгкий</button></li><li><button type="button" class="chip font-chip" data-font="Playfair Display" aria-pressed="false"><span style="font-family:'Playfair Display'">Аа</span> Классика</button></li><li><button type="button" class="chip font-chip" data-font="Jost" aria-pressed="false"><span style="font-family:'Jost'">Аа</span> Минимал</button></li><!--/@fonts--></ul></div>
       <label class="try-field"><span>Размер</span><input type="range" class="range" id="try-size" min="40" max="96" value="68"></label>
       <button type="button" class="btn btn-red" id="try-to-form"><span data-c="tryon.cta">Хочу такую — в заявку</span></button>
     </div>
@@ -591,7 +595,11 @@ footer{padding:90px 0 120px;border-top:1px solid var(--line);position:relative;z
         <a class="btn btn-red" id="send-wa" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
           <span data-c="book.send">Отправить в WhatsApp</span></a>
-        <a class="alt" data-href="contacts.direct" href="https://ig.me/m/tattoo.skinlines.art" target="_blank" rel="noopener"><span data-c="book.send2">или написать в Direct</span></a>
+        <div class="alt-row">
+          <a class="btn btn-line" id="send-direct" data-href="contacts.direct" href="https://ig.me/m/tattoo.skinlines.art" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c2.7 0 3 0 4 .1 1 0 1.6.2 2 .4.5.2.9.4 1.3.8.4.4.6.8.8 1.3.2.4.3 1 .4 2 0 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.6-.4 2-.2.5-.4.9-.8 1.3-.4.4-.8.6-1.3.8-.4.2-1 .3-2 .4-1 0-1.3.1-4 .1s-3 0-4-.1c-1 0-1.6-.2-2-.4a3.5 3.5 0 0 1-1.3-.8c-.4-.4-.6-.8-.8-1.3-.2-.4-.3-1-.4-2 0-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.6.4-2 .2-.5.4-.9.8-1.3.4-.4.8-.6 1.3-.8.4-.2 1-.3 2-.4 1 0 1.3-.1 4-.1zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg><span data-c="book.send2">Скопировать и открыть Direct</span></a>
+          <button type="button" class="copy-btn" id="copy-msg"><span data-c="book.copy">Скопировать текст</span></button>
+        </div>
+        <p class="copied" id="copied" role="status" hidden><span data-c="book.copied">Текст скопирован — вставь его в сообщение</span></p>
       </aside>
     </div>
   </div>
@@ -622,7 +630,7 @@ footer{padding:90px 0 120px;border-top:1px solid var(--line);position:relative;z
 
 <div class="mbar" id="mbar"><a class="btn btn-red" href="#book">Обсудить тату</a></div>
 
-<script id="site-data">window.SITE={"works":[{"img":"fairy","name":"Фея с луной","place":"ключица"},{"img":"ainalaiyn","name":"Айналайын","place":"рёбра"},{"img":"kolibri","name":"Колибри и дата","place":"плечо"},{"img":"sakura-red","name":"Сакура и иероглифы","place":"запястье"},{"img":"happiness","name":"Happiness can be found…","place":"плечо"},{"img":"butterfly","name":"Бабочка со звёздами","place":"бок"},{"img":"spine","name":"Надпись вдоль позвоночника","place":"спина"},{"img":"lotus-red","name":"Красная бабочка","place":"ключица"},{"img":"neck-flower","name":"Бабочка и веточка","place":"шея"},{"img":"amorfati","name":"Amor Fati","place":"запястье"},{"img":"samurai","name":"Девушка-самурай","place":"предплечье"},{"img":"hieroglyphs","name":"Иероглифы столбиком","place":"предплечье"},{"img":"lotus","name":"Цветок лотоса","place":"плечо"},{"img":"beloved","name":"Beloved","place":"поясница"},{"img":"red-ear","name":"Знак за ухом","place":"за ухом"},{"img":"bird","name":"Птица в точку","place":"шея сзади"},{"img":"enjoy","name":"Enjoy every moment","place":"ключица"},{"img":"hands","name":"Молящиеся руки","place":"лопатка"},{"img":"amina","name":"Amina с бесконечностью","place":"предплечье"},{"img":"branch","name":"Веточка","place":"предплечье"},{"img":"ego","name":"Ego solus me rego","place":"предплечье"},{"img":"scorpion","name":"Скорпион","place":"локоть"},{"img":"rose","name":"Роза одной линией","place":"предплечье"},{"img":"youcan","name":"You can","place":"предплечье"}],"worksShown":12,"waNumber":"77002136117","fonts":[["Great Vibes","Каллиграфия"],["Marck Script","Почерк"],["Bad Script","Лёгкий"],["Playfair Display","Классика"],["Jost","Минимал"]]};</script>
+<script id="site-data">window.SITE={"works":[{"img":"fairy","name":"Фея с луной","place":"ключица"},{"img":"ainalaiyn","name":"Айналайын","place":"рёбра"},{"img":"kolibri","name":"Колибри и дата","place":"плечо"},{"img":"sakura-red","name":"Сакура и иероглифы","place":"запястье"},{"img":"happiness","name":"Happiness can be found…","place":"плечо"},{"img":"butterfly","name":"Бабочка со звёздами","place":"бок"},{"img":"spine","name":"Надпись вдоль позвоночника","place":"спина"},{"img":"lotus-red","name":"Красная бабочка","place":"ключица"},{"img":"neck-flower","name":"Бабочка и веточка","place":"шея"},{"img":"amorfati","name":"Amor Fati","place":"запястье"},{"img":"samurai","name":"Девушка-самурай","place":"предплечье"},{"img":"hieroglyphs","name":"Иероглифы столбиком","place":"предплечье"},{"img":"lotus","name":"Цветок лотоса","place":"плечо"},{"img":"beloved","name":"Beloved","place":"поясница"},{"img":"red-ear","name":"Знак за ухом","place":"за ухом"},{"img":"bird","name":"Птица в точку","place":"шея сзади"},{"img":"enjoy","name":"Enjoy every moment","place":"ключица"},{"img":"hands","name":"Молящиеся руки","place":"лопатка"},{"img":"amina","name":"Amina с бесконечностью","place":"предплечье"},{"img":"branch","name":"Веточка","place":"предплечье"},{"img":"ego","name":"Ego solus me rego","place":"предплечье"},{"img":"scorpion","name":"Скорпион","place":"локоть"},{"img":"rose","name":"Роза одной линией","place":"предплечье"},{"img":"youcan","name":"You can","place":"предплечье"}],"worksShown":12,"waNumber":"77002136117","fonts":[["Comforter","Каллиграфия"],["Marck Script","Почерк"],["Bad Script","Лёгкий"],["Playfair Display","Классика"],["Jost","Минимал"]]};</script>
 <script>
 // Шапка становится плотной после первого экрана
 (function () {
@@ -631,6 +639,6 @@ footer{padding:90px 0 120px;border-top:1px solid var(--line);position:relative;z
   window.addEventListener('scroll', on, { passive: true }); on();
 })();
 </script>
-<script src="app.js"></script>
+<script src="app.js?v=mxta2se2"></script>
 </body>
 </html>

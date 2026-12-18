@@ -337,7 +337,9 @@ if (typeof window !== 'undefined') {
       // длинный текст — мельче, чтобы влез на руку
       var base = +trySize.value;
       var k = Math.min(1, 11 / Math.max(6, t.length));
-      tryOut.style.fontSize = (base * (0.55 + 0.45 * k)).toFixed(1) + 'px';
+      // Comforter рисует буквы мельче других — подтягиваем до того же визуального размера
+      var fix = { 'Comforter': 1.4 }[tryFont] || 1;
+      tryOut.style.fontSize = (base * fix * (0.55 + 0.45 * k)).toFixed(1) + 'px';
     }
     $$('.font-chip').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -407,6 +409,39 @@ if (typeof window !== 'undefined') {
       msgBox.textContent = m;
       waBtn.href = 'https://wa.me/' + data.waNumber + '?text=' + encodeURIComponent(m);
     }
+    // Копирование заявки: в Direct нельзя передать текст ссылкой, как в WhatsApp,
+    // поэтому копируем его в буфер — человеку остаётся только вставить.
+    var copiedNote = $('#copied');
+    var copiedTimer;
+    function copyMsg() {
+      var text = buildMsg();
+      var ok = false;
+      // 1) старый способ — срабатывает сразу, в том же нажатии (важно для iPhone)
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.setSelectionRange(0, text.length);
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      // 2) новый способ — на случай, если старый браузер не поддержал
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () {});
+        ok = true;
+      }
+      if (ok) {
+        copiedNote.hidden = false;
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(function () { copiedNote.hidden = true; }, 6000);
+      }
+      return ok;
+    }
+    $('#copy-msg').addEventListener('click', copyMsg);
+    // Кнопка Direct: копируем текст и даём ссылке открыть Instagram как обычно
+    $('#send-direct').addEventListener('click', copyMsg);
+
     form.addEventListener('input', updateMsg);
     form.addEventListener('change', updateMsg);
     form.addEventListener('submit', function (e) { e.preventDefault(); window.open(waBtn.href, '_blank', 'noopener'); });
