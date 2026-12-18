@@ -5,6 +5,11 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  // На телефоне Instagram и 2ГИС открываются приложением, и новая вкладка осталась бы пустой.
+  // Поэтому там открываем ссылки в этой же вкладке: сайт остаётся на месте.
+  const isPhone = matchMedia('(pointer: coarse)').matches;
+  if (isPhone) $$('a[target=_blank]').forEach((a) => a.removeAttribute('target'));
+
   /* ---------- Работы: фильтр и «показать ещё» ---------- */
   const works = $$('.work');
   const grid = $('.works-grid');
@@ -181,7 +186,9 @@
   // Копирует текст и открывает директ. done получает true, если скопировать вышло.
   function sendToDirect(text, done) {
     const copied = copy(text);
-    window.open(site.direct, '_blank', 'noopener'); // сразу, иначе телефон заблокирует окно
+    // Открываем сразу, без ожидания: иначе браузер не посчитает это нажатием
+    if (isPhone) location.href = site.direct;
+    else window.open(site.direct, '_blank', 'noopener');
     copied.then(done);
   }
 
