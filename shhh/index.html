@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>shhhtattoo — drama queen бьёт тату, Астана</title>
+<meta name="description" content="Тату в Астане: плотный чёрный, тонкая линия и работы с цветом. По вашим эскизам и по эскизам мастера, обучение. Запись в директ.">
+<meta name="theme-color" content="#140306">
+<meta property="og:title" content="shhhtattoo — drama queen бьёт тату, Астана">
+<meta property="og:description" content="Тату в Астане: плотный чёрный, тонкая линия и работы с цветом. По вашим эскизам и по эскизам мастера, обучение. Запись в директ.">
+<meta property="og:image" content="https://dizzkrut.github.io/tattoo/shhh/img/shhh.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Ccircle r='32' fill='%238e0f24'/%3E%3Cpath d='M0 0C6-8 14 2 6 10-4 20-20 8-16-6-11-24 14-26 22-8' fill='none' stroke='%23ffc9d0' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Sofia+Sans:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #140306;        /* темнота зала */
+  --cherry: #8e0f24;     /* занавес, основной цвет */
+  --cherry-deep: #4a0714;
+  --pink: #ffc9d0;       /* её розовый из хайлайта «Запись» */
+  --lamp: #f7bd80;       /* свет лампы с её фото */
+  --pad: clamp(20px, 4.4vw, 72px);
+  --show: 'Playfair', Georgia, serif;
+  --loud: 'Sofia Sans Extra Condensed', Impact, sans-serif;
+  --text: 'Sofia Sans', system-ui, sans-serif;
+  --arch: 50% 50% 0 0 / 40% 40% 0 0; /* арка сцены: форма всех портретных фото */
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--pink); font: 400 18px/1.5 var(--text); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; }
+[hidden] { display: none !important; }
+h2 { font: 400 clamp(46px, 8.2vw, 136px)/.92 var(--show); letter-spacing: -.02em; text-wrap: balance; }
+
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 99px; font-weight: 700; text-decoration: none; text-align: center; transition: background-color .25s, color .25s; }
+.pill-pink { background: var(--pink); color: var(--cherry-deep); }
+.pill-line { border: 1px solid currentColor; }
+.pill-cherry { background: var(--cherry); color: #fff; }
+
+/* ---------- Шапка ---------- */
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px var(--pad); color: #fff; transition: background-color .3s; }
+.bar.solid { background: rgba(20, 3, 6, .92); }
+.logo { font: italic 400 32px/1 var(--show); text-decoration: none; }
+.bar nav { display: flex; align-items: center; gap: 30px; }
+.bar nav a { text-decoration: none; }
+.bar nav .pill { min-height: 44px; padding: 0 22px; }
+
+/* ---------- Первый экран: шум и тишина ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; color: #fff; isolation: isolate; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 49% 22%; transition: transform 2.4s cubic-bezier(.2, .7, .1, 1), filter 1.2s; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, var(--ink) 0, rgba(20, 3, 6, .55) 18%, transparent 42%); }
+.hush .hero-photo img { transform: scale(1.06); }
+.hero:not(.hush) .hero-photo img { filter: saturate(.7) brightness(.72); }
+
+.noise { position: absolute; inset: 0; pointer-events: none; font: 900 10px/.9 var(--loud); text-transform: uppercase; }
+.noise span { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); font-size: calc(var(--s) * 1vw); rotate: var(--r); white-space: nowrap; transition: opacity .5s, filter .7s, translate .9s cubic-bezier(.5, 0, .9, .5); transition-delay: calc(var(--i) * 45ms); }
+.noise span:nth-child(3n + 1) { color: var(--pink); }
+.noise span:nth-child(3n + 2) { color: #ff4f6d; }
+.noise b { display: block; font-weight: inherit; animation: pop .35s calc(var(--i) * .32s) both cubic-bezier(.2, 1.8, .4, 1), shake .22s calc(var(--i) * .32s + .4s) infinite alternate; }
+@keyframes pop { from { opacity: 0; scale: .2; } }
+@keyframes shake { from { transform: translate(-1px, 1px) rotate(-.5deg); } to { transform: translate(2px, -1px) rotate(.6deg); } }
+.hush .noise span { opacity: 0; filter: blur(10px); translate: 0 60px; }
+.hush .noise b { animation: none; }
+
+.drama { position: absolute; inset: 0; margin: 0; pointer-events: none; font: italic 400 clamp(70px, 12.4vw, 250px)/.8 var(--show); letter-spacing: -.045em; transition: opacity 1.1s .35s, filter 1.1s .35s; }
+.drama > span { position: absolute; }
+.drama-a { left: var(--pad); bottom: 25%; }
+.drama-b { right: var(--pad); bottom: 25%; }
+.drama-c { right: var(--pad); bottom: 12%; font-style: normal; font-size: .36em; letter-spacing: -.02em; line-height: 1; }
+.hero:not(.hush) .drama { opacity: 0; filter: blur(14px); }
+
+.hero-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 34px; display: flex; justify-content: center; }
+.shush { min-width: 210px; min-height: 66px; border-radius: 99px; background: var(--cherry); color: #fff; font: italic 400 34px/1 var(--show); padding: 0 34px 5px; transition: background-color .3s; }
+.hero:not(.hush) .shush { animation: call 1.5s infinite; }
+@keyframes call { 0% { box-shadow: 0 0 0 0 rgba(255, 79, 109, .65); } 80%, 100% { box-shadow: 0 0 0 26px rgba(255, 79, 109, 0); } }
+.hush .shush { background: rgba(20, 3, 6, .5); font: 500 17px/1 var(--text); min-height: 48px; min-width: 0; padding: 0 24px; }
+
+/* ---------- Занавес ---------- */
+.curtain { --open: 0; height: 250vh; position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--ink); color: #fff; isolation: isolate; }
+.drape { position: absolute; z-index: 3; top: 0; bottom: 0; width: 50.5%; transform: scaleX(calc(1 - var(--open) * .87)); background:
+  linear-gradient(180deg, rgba(20, 3, 6, .6), transparent 26%, transparent 70%, rgba(20, 3, 6, .75)),
+  repeating-linear-gradient(90deg, transparent 0 11%, rgba(20, 3, 6, .4) 15%, transparent 19% 27%),
+  repeating-linear-gradient(90deg, #4a0714 0, #8e0f24 2.6%, #c21f3d 4.4%, #9a1229 6%, #5c0918 8.4%, #4a0714 9.2%); }
+.drape-l { left: 0; transform-origin: 0 0; }
+.drape-r { right: 0; transform-origin: 100% 0; }
+.valance { position: absolute; z-index: 4; inset: 0 0 auto; height: clamp(54px, 9vh, 90px); background: repeating-linear-gradient(90deg, #4a0714 0, #a3142c 26px, #c21f3d 40px, #7a0d20 62px, #4a0714 80px);
+  -webkit-mask: radial-gradient(ellipse 82px 100% at 50% 0, #000 98%, transparent) 50% 0 / 160px 100%, linear-gradient(#000, #000) 0 0 / 100% 55% no-repeat;
+  mask: radial-gradient(ellipse 82px 100% at 50% 0, #000 98%, transparent) 50% 0 / 160px 100%, linear-gradient(#000, #000) 0 0 / 100% 55% no-repeat; }
+.quiet { position: absolute; z-index: 5; inset: 0; display: grid; place-content: center; text-align: center; padding: 0 var(--pad); opacity: calc(1 - var(--open) * 4); pointer-events: none; font: italic 400 clamp(60px, 11vw, 190px)/.95 var(--show); letter-spacing: -.03em; }
+.beam { position: absolute; inset: 0; z-index: 0; background:
+  radial-gradient(ellipse 30vmax 8vmax at 50% 97%, rgba(247, 189, 128, .55), transparent 72%),
+  radial-gradient(ellipse 40vmax 50vmax at var(--lx, 50%) var(--ly, 48%), rgba(247, 189, 128, .62), rgba(160, 24, 44, .4) 50%, transparent 78%); }
+.lead { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(24px, 4vw, 70px); align-items: center; padding: 100px max(11vw, var(--pad)) 40px; }
+.lead button { height: min(74vh, 46vw); aspect-ratio: 4 / 5; }
+.lead img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--arch); }
+.lead h2 { font-size: clamp(44px, 5.2vw, 92px); text-align: right; }
+.lead p { font: 400 clamp(22px, 2vw, 34px)/1.25 var(--show); max-width: 12em; text-wrap: balance; }
+
+/* ---------- Действующие лица ---------- */
+.cast { background: var(--cherry); color: #fff; padding: clamp(80px, 11vw, 170px) var(--pad); }
+.cast-head { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px 60px; align-items: end; margin-bottom: 44px; }
+.cast-head p { max-width: 27em; color: var(--pink); margin-bottom: 20px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+.filter { min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid rgba(255, 201, 208, .45); transition: background-color .2s, color .2s; }
+.filter[aria-pressed=true] { background: var(--pink); color: var(--cherry-deep); border-color: var(--pink); }
+.cast-body { display: grid; grid-template-columns: minmax(0, 1fr) min(38vw, 66vh); gap: clamp(30px, 6vw, 110px); align-items: start; }
+.role-btn { display: flex; align-items: baseline; width: 100%; padding: 7px 0; text-align: left; }
+.role-img { display: none; }
+.role-name { font: 400 clamp(30px, 3.5vw, 56px)/1.1 var(--show); letter-spacing: -.015em; transition: color .2s, translate .35s; }
+.role-dots { flex: 1; margin: 0 14px; border-bottom: 2px dotted rgba(255, 201, 208, .45); }
+.role-place { color: var(--pink); }
+.role.on .role-name { font-style: italic; color: var(--lamp); translate: 14px 0; }
+.role.on .role-dots { margin-left: 28px; }
+.playing { position: sticky; top: 84px; }
+.playing-btn { display: block; position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cherry-deep); border-radius: var(--arch); }
+.playing img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s; }
+.playing img.show { opacity: 1; }
+.playing p { margin-top: 14px; text-align: center; font: italic 400 23px/1.25 var(--show); min-height: 2.5em; }
+
+/* ---------- Спираль ---------- */
+.twist { position: relative; overflow: hidden; background: var(--pink); color: var(--cherry); height: 74vw; min-height: 760px; max-height: 1240px; }
+.twist > svg { position: absolute; left: 50%; top: 50%; width: max(120vw, 1400px); aspect-ratio: 1; translate: -50% -50%; rotate: var(--turn, 0deg); }
+.twist path { fill: none; stroke: #ff9fb0; stroke-width: 15; stroke-linecap: round; }
+.twist-text { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(600px, 86vw); text-align: center; }
+.twist-text p { text-wrap: balance; margin: 22px auto 0; max-width: 23em; font-size: 20px; color: var(--cherry-deep); }
+.disc { position: absolute; width: var(--d); border-radius: 50%; overflow: hidden; aspect-ratio: 1; }
+.disc img { width: 100%; height: 100%; object-fit: cover; transition: rotate 1.2s cubic-bezier(.2, .7, .1, 1), scale .8s; }
+.disc-1 { --d: clamp(150px, 21vw, 330px); left: 5%; top: 7%; }
+.disc-2 { --d: clamp(160px, 24vw, 380px); right: 5%; top: 6%; }
+.disc-3 { --d: clamp(150px, 23vw, 360px); left: 8%; bottom: 7%; }
+.disc-4 { --d: clamp(120px, 15vw, 240px); right: 28%; bottom: 4%; }
+.disc-5 { --d: clamp(110px, 14vw, 220px); right: 6%; bottom: 15%; }
+
+/* ---------- О мастере ---------- */
+.about { position: relative; background: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) 58%; align-items: stretch; }
+.about-photo { position: relative; min-height: min(100vh, 900px); order: 2; }
+.about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; }
+.about-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink), transparent 34%); }
+.about-text { position: relative; z-index: 1; align-self: center; padding: 110px 0 110px var(--pad); color: #fff; }
+.about-text h2 { font-size: clamp(46px, 5.6vw, 100px); }
+.about-text h2 span { display: block; }
+.about-text p { margin-top: 24px; max-width: 25em; color: var(--pink); font-size: 20px; }
+.about-me { display: flex; gap: 20px; align-items: center; margin-top: 38px; }
+.about-me img { width: 108px; height: 135px; object-fit: cover; border-radius: var(--arch); }
+.about-me p { margin: 0; font-size: 17px; max-width: 16em; }
+
+/* ---------- Запись ---------- */
+.booking { position: relative; overflow: clip; background: #ffe3e6; color: var(--cherry-deep); padding: clamp(80px, 11vw, 170px) var(--pad); isolation: isolate; }
+.heart { position: absolute; z-index: -1; left: 50%; top: 24%; width: min(1150px, 150vw); translate: -50% 0; filter: blur(60px); opacity: .5; }
+.booking h2 { color: var(--cherry); }
+.acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px clamp(20px, 3vw, 46px); margin: 52px 0 90px; }
+.act { font: italic 400 22px/1 var(--show); color: var(--cherry); }
+.acts h3 { font: 400 29px/1.08 var(--show); margin: 10px 0 8px; }
+.order { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 100px); align-items: start; scroll-margin-top: 100px; }
+fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
+legend, .label { display: block; padding: 0; margin-bottom: 10px; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span { display: flex; align-items: center; min-height: 46px; padding: 0 19px; border-radius: 99px; border: 1px solid rgba(74, 7, 20, .4); background: rgba(255, 255, 255, .45); transition: background-color .2s, color .2s; }
+.chip input:checked + span { background: var(--cherry); border-color: var(--cherry); color: #fff; }
+.chip input:focus-visible + span { outline: 2px solid var(--cherry-deep); outline-offset: 3px; }
+.field { display: block; margin-bottom: 22px; }
+.field input, .field textarea { width: 100%; padding: 13px 16px; background: rgba(255, 255, 255, .78); border: 1px solid rgba(74, 7, 20, .4); border-radius: 12px; }
+.field textarea { min-height: 96px; resize: vertical; display: block; }
+.field ::placeholder { color: rgba(74, 7, 20, .62); opacity: 1; }
+.field input[aria-invalid=true] { border: 2px solid #c4002f; }
+.booking :focus-visible { outline-color: var(--cherry-deep); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.backstage { position: sticky; top: 96px; }
+.note { position: relative; background: #fffaf6; color: var(--ink); padding: 40px 34px 46px; rotate: 1.4deg; clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%); transition: transform .7s cubic-bezier(.6, 0, .2, 1), opacity .7s; }
+.note::before { content: ''; position: absolute; right: 0; top: 0; width: 40px; height: 40px; background: linear-gradient(45deg, #efd0cc 50%, transparent 50%); }
+.note.sent { transform: perspective(900px) rotateX(72deg) translateY(-50px) scale(.8); opacity: .3; }
+#msg { white-space: pre-line; overflow-wrap: anywhere; font: italic 400 22px/1.42 var(--show); min-height: 9em; }
+.send { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+#status { min-height: 1.5em; margin-top: 12px; font-weight: 500; }
+#status.err { color: #a00026; }
+.prepay { margin-top: 18px; font-size: 16px; max-width: 34em; }
+
+/* ---------- Финал ---------- */
+.finale { position: relative; overflow: hidden; background: var(--cherry); color: #fff; padding: clamp(90px, 12vw, 180px) var(--pad) 0; text-align: center; }
+.finale h2 { font-style: italic; font-size: clamp(58px, 12vw, 210px); }
+.finale > p { margin: 24px auto 30px; font-size: 21px; max-width: 24em; color: var(--pink); }
+.finale-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.ground { position: relative; height: 210px; margin: 30px calc(var(--pad) * -1) 0; border-bottom: 2px solid var(--pink); }
+.dino { position: absolute; left: 0; bottom: -3px; width: 190px; height: 150px; animation: walk 34s linear infinite; }
+.dino svg { width: 100%; height: 100%; overflow: visible; }
+.dino .leg { animation: leg .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.dino .leg.b { animation-direction: alternate-reverse; }
+@keyframes walk { from { translate: -220px 0; } to { translate: 102vw 0; } }
+@keyframes leg { from { rotate: -11deg; } to { rotate: 11deg; } }
+.dino-say { position: absolute; left: 104%; bottom: 108px; padding: 8px 16px 10px; border-radius: 20px 20px 20px 2px; background: #fff; color: var(--cherry); white-space: nowrap; font: italic 400 20px/1.2 var(--show); opacity: 0; transition: opacity .3s; }
+.dino.stop, .dino.stop .leg { animation-play-state: paused; }
+.dino.stop .dino-say { opacity: 1; }
+.dino.flip .dino-say { left: auto; right: 62%; bottom: 150px; border-radius: 20px 20px 2px 20px; }
+.tail { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px 0 24px; font-size: 16px; }
+
+/* ---------- Просмотр работы ---------- */
+dialog { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: var(--ink); color: #fff; overflow: hidden; }
+dialog::backdrop { background: var(--ink); }
+.view { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4vw; padding: 24px var(--pad); }
+.view-pic { position: relative; height: min(calc(100vh - 48px), 68vw); aspect-ratio: 4 / 5; }
+.view-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s; }
+.view-pic img.show { opacity: 1; }
+.view-text { align-self: end; padding-bottom: 5vh; }
+.view-text h3 { font: italic 400 clamp(38px, 4.3vw, 80px)/.95 var(--show); letter-spacing: -.02em; }
+.view-text p { color: var(--pink); margin: 14px 0 26px; }
+.view-nav { align-self: end; padding-bottom: 5vh; display: flex; gap: 10px; justify-content: flex-end; }
+.round { width: 56px; height: 56px; border: 1px solid rgba(255, 201, 208, .5); border-radius: 50%; font-size: 24px; line-height: 1; }
+.view-close { position: absolute; z-index: 2; right: var(--pad); top: 22px; background: var(--ink); }
+/* Немой показ: ни одного слова, только работы */
+.mute .view { display: block; padding: 0; }
+.mute .view-text, .mute .view-nav { display: none; }
+.mute .view-pic { width: 100%; height: 100%; aspect-ratio: auto; cursor: pointer; }
+.mute .view-pic img { transition: opacity 1.1s; }
+.mute .view-pic img.show { animation: breathe 5s linear both; }
+@keyframes breathe { to { scale: 1.07; } }
+
+@media (hover: hover) {
+  .pill-pink:hover { background: #fff; }
+  .pill-cherry:hover { background: var(--cherry-deep); }
+  .pill-line:hover, .filter:not([aria-pressed=true]):hover, .round:hover { background: rgba(255, 201, 208, .18); }
+  .shush:hover { background: #b3152f; }
+  .bar nav a:not(.pill):hover { text-decoration: underline; }
+  .chip:hover input:not(:checked) + span { background: #fff; }
+  .disc:hover img { rotate: 50deg; scale: 1.12; }
+}
+
+/* ---------- Телефон и планшет ---------- */
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .bar nav a:not(.pill) { display: none; }
+  .noise span { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); font-size: calc(var(--ms) * 1vw); }
+  .drama { font-size: 25.5vw; }
+  .drama-a { bottom: 37%; left: 14px; }
+  .drama-b { bottom: 25.5%; right: 20px; }
+  .drama-c { bottom: 18%; right: 20px; font-size: .38em; }
+  .hero::after { background: linear-gradient(0deg, var(--ink) 0, rgba(20, 3, 6, .72) 34%, transparent 62%); }
+  .hero-foot { bottom: 26px; }
+
+  .curtain { height: 210vh; }
+  .lead { grid-template-columns: 1fr; gap: 14px; align-content: center; justify-items: center; text-align: center; padding: 70px 44px 20px; }
+  .lead button { order: 1; height: auto; width: min(66vw, 42vh); }
+  .lead h2 { order: 2; text-align: center; font-size: 44px; }
+  .lead p { order: 3; font-size: 18px; }
+
+  .cast-head { grid-template-columns: 1fr; }
+  .cast-body { display: block; }
+  .playing { display: none; }
+  #cast-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .role-btn { display: block; padding: 0; }
+  .role-img { display: block; }
+  .role-img img { width: 100%; height: auto; border-radius: var(--arch); }
+  .role-dots { display: none; }
+  .role-name { display: block; font-size: 25px; line-height: 1.05; margin-top: 10px; }
+  .role.on .role-name { font-style: normal; color: inherit; translate: none; }
+  .role-place { font-size: 16px; }
+
+  .twist { height: 900px; }
+  .disc-1 { left: -6%; top: 4%; }
+  .disc-2 { right: -5%; top: 10%; }
+  .disc-3 { left: -4%; bottom: 8%; }
+  .disc-4 { right: 22%; bottom: 3%; }
+  .disc-5 { right: -4%; bottom: 17%; }
+
+  .about { display: block; }
+  .about-photo { min-height: 0; height: 112vw; }
+  .about-photo::after { background: linear-gradient(0deg, var(--ink), transparent 40%); }
+  .about-text { padding: 0 var(--pad) 90px; margin-top: -54px; }
+
+  .booking { padding-top: 110px; }
+  .acts { grid-template-columns: 1fr 1fr; margin: 40px 0 64px; }
+  .acts h3 { font-size: 25px; }
+  .order { grid-template-columns: minmax(0, 1fr); }
+  .backstage { position: static; }
+  .note { padding: 34px 24px 40px; }
+  .send .pill { flex: 1 1 100%; }
+  .finale > p { font-size: 19px; }
+  .dino { width: 150px; height: 118px; }
+  .dino-say { bottom: 86px; }
+  .dino.flip .dino-say { bottom: 120px; }
+
+  .view { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 16px; }
+  .view-pic { order: -1; width: min(100%, 56vh); height: auto; flex: none; }
+  .mute .view-pic { width: 100%; height: 100%; }
+  .view-text { align-self: stretch; padding: 0; }
+  .view-text h3 { font-size: 40px; }
+  .view-text p { margin: 8px 0 14px; }
+  .view-nav { align-self: stretch; padding: 0; justify-content: center; }
+  .view-close { right: 16px; top: 16px; }
+}
+@media (max-width: 480px) {
+  .acts, .two { grid-template-columns: 1fr; }
+  .two { gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .curtain { height: auto; }
+  .stage { position: relative; }
+  .dino { left: 50%; margin-left: -95px; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="shhhtattoo, наверх">shhh…</a>
+  <nav aria-label="Разделы">
+    <a href="#raboty">Работы</a>
+    <a href="#master">О мастере</a>
+    <a class="pill pill-pink" href="#zapis">Запись</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <picture class="hero-photo">
+    <source media="(max-width: 860px)" srcset="img/hero-m.webp">
+    <img src="img/hero.webp" alt="Палец у губ, на пальце тату «Shh…»" fetchpriority="high">
+  </picture>
+  <div class="noise" aria-hidden="true"><span style="--x:5;--y:17;--s:5.2;--r:-5deg;--mx:4;--my:43;--ms:11;--i:0"><b>А это больно?</b></span><span style="--x:64;--y:20;--s:4.6;--r:4deg;--mx:24;--my:50;--ms:10;--i:1"><b>Что скажет мама?</b></span><span style="--x:3;--y:36;--s:3.5;--r:3deg;--mx:5;--my:57;--ms:8.6;--i:2"><b>А вдруг разонравится?</b></span><span style="--x:76;--y:38;--s:3.9;--r:-6deg;--mx:65;--my:16;--ms:6.4;--i:3"><b>А на работе?</b></span><span style="--x:9;--y:51;--s:2.8;--r:-3deg;--mx:48;--my:64;--ms:7;--i:4"><b>Может, поменьше?</b></span><span style="--x:66;--y:53;--s:3.2;--r:2deg;--mx:5;--my:68;--ms:8;--i:5"><b>Может, побольше?</b></span><span style="--x:4;--y:63;--s:4.8;--r:5deg;--mx:36;--my:74;--ms:11;--i:6"><b>А в старости?</b></span><span style="--x:66;--y:67;--s:4.1;--r:-4deg;--mx:30;--my:36;--ms:8;--i:7"><b>Подумаю ещё годик</b></span><span style="--x:14;--y:78;--s:3.2;--r:-2deg;--mx:4;--my:13;--ms:7;--i:8"><b>А куда лучше?</b></span><span style="--x:64;--y:82;--s:3.4;--r:5deg;--mx:5;--my:81;--ms:8;--i:9"><b>А если сразу рукав?</b></span></div>
+  <h1 class="drama"><span class="drama-a">drama</span> <span class="drama-b">queen</span> <span class="drama-c">бьёт тату в Астане</span></h1>
+  <div class="hero-foot"><button type="button" class="shush" id="shush">Тссс…</button></div>
+</section>
+
+<section class="curtain" id="curtain" aria-label="Главная роль">
+  <div class="stage" id="stage">
+    <div class="beam"></div>
+    <div class="lead">
+      <h2>Плачет Пьеро</h2>
+      <button type="button" data-open="0" aria-label="Открыть работу: Пьеро"><img src="img/pierrot.webp" width="760" height="950" loading="lazy" alt="Тату на плече: Пьеро со слезой"></button>
+      <p>А вы выдыхаете: всю драму тату берёт на себя.</p>
+    </div>
+    <div class="drape drape-l"></div><div class="drape drape-r"></div>
+    <div class="valance"></div>
+    <p class="quiet" aria-hidden="true">Тишина<br>в зале</p>
+  </div>
+</section>
+
+<section class="cast" id="raboty">
+  <div class="cast-head">
+    <h2>Действующие лица</h2>
+    <div>
+      <p>В её ленте работы почти всегда выходят без подписей. Здесь можно так же.</p>
+      <button type="button" class="pill pill-line" id="mute-show">Смотреть без слов</button>
+    </div>
+  </div>
+  <div class="filters" role="group" aria-label="Фильтр работ"><button type="button" class="filter" data-filter="" aria-pressed="true">Вся труппа</button><button type="button" class="filter" data-filter="Чёрное и тени" aria-pressed="false">Чёрное и тени</button><button type="button" class="filter" data-filter="Тонкая линия" aria-pressed="false">Тонкая линия</button><button type="button" class="filter" data-filter="С цветом" aria-pressed="false">С цветом</button></div>
+  <div class="cast-body">
+    <ul id="cast-list">
+<li class="role" data-i="0" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/pierrot.webp" width="460" height="575" loading="lazy" alt="Тату: Пьеро, плечо"></span>
+        <span class="role-name">Пьеро</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">плечо</span>
+      </button>
+    </li>
+<li class="role" data-i="1" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/chrys.webp" width="460" height="575" loading="lazy" alt="Тату: Хризантемы, рукав"></span>
+        <span class="role-name">Хризантемы</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">рукав</span>
+      </button>
+    </li>
+<li class="role" data-i="2" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/tiger.webp" width="460" height="575" loading="lazy" alt="Тату: Тигр, плечо"></span>
+        <span class="role-name">Тигр</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">плечо</span>
+      </button>
+    </li>
+<li class="role" data-i="3" data-group="С цветом">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/dragon.webp" width="460" height="575" loading="lazy" alt="Тату: Дракон, плечо"></span>
+        <span class="role-name">Дракон</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">плечо</span>
+      </button>
+    </li>
+<li class="role" data-i="4" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/crow.webp" width="460" height="575" loading="lazy" alt="Тату: Ворон, спина и рука"></span>
+        <span class="role-name">Ворон</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">спина и рука</span>
+      </button>
+    </li>
+<li class="role" data-i="5" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/maria.webp" width="460" height="575" loading="lazy" alt="Тату: Молитва, предплечье"></span>
+        <span class="role-name">Молитва</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">предплечье</span>
+      </button>
+    </li>
+<li class="role" data-i="6" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/lotus-black.webp" width="460" height="575" loading="lazy" alt="Тату: Чёрный лотос, предплечье"></span>
+        <span class="role-name">Чёрный лотос</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">предплечье</span>
+      </button>
+    </li>
+<li class="role" data-i="7" data-group="С цветом">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/flower.webp" width="460" height="575" loading="lazy" alt="Тату: Красный цветок, нога"></span>
+        <span class="role-name">Красный цветок</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">нога</span>
+      </button>
+    </li>
+<li class="role" data-i="8" data-group="С цветом">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/branch.webp" width="460" height="575" loading="lazy" alt="Тату: Ветка, плечо"></span>
+        <span class="role-name">Ветка</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">плечо</span>
+      </button>
+    </li>
+<li class="role" data-i="9" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/sparrow.webp" width="460" height="575" loading="lazy" alt="Тату: Воробей, плечо"></span>
+        <span class="role-name">Воробей</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">плечо</span>
+      </button>
+    </li>
+<li class="role" data-i="10" data-group="Тонкая линия">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/lily.webp" width="460" height="575" loading="lazy" alt="Тату: Лилия, бедро"></span>
+        <span class="role-name">Лилия</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">бедро</span>
+      </button>
+    </li>
+<li class="role" data-i="11" data-group="С цветом">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/lotus.webp" width="460" height="575" loading="lazy" alt="Тату: Голубой лотос, бедро"></span>
+        <span class="role-name">Голубой лотос</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">бедро</span>
+      </button>
+    </li>
+<li class="role" data-i="12" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/hands.webp" width="460" height="575" loading="lazy" alt="Тату: Две руки, локоть"></span>
+        <span class="role-name">Две руки</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">локоть</span>
+      </button>
+    </li>
+<li class="role" data-i="13" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/sakyant.webp" width="460" height="575" loading="lazy" alt="Тату: Спина целиком, спина"></span>
+        <span class="role-name">Спина целиком</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">спина</span>
+      </button>
+    </li>
+<li class="role" data-i="14" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/swirls.webp" width="460" height="575" loading="lazy" alt="Тату: Завитки, предплечье"></span>
+        <span class="role-name">Завитки</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">предплечье</span>
+      </button>
+    </li>
+<li class="role" data-i="15" data-group="Тонкая линия">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/signs.webp" width="460" height="575" loading="lazy" alt="Тату: Три знака, спина"></span>
+        <span class="role-name">Три знака</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">спина</span>
+      </button>
+    </li>
+<li class="role" data-i="16" data-group="С цветом">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/collar.webp" width="460" height="575" loading="lazy" alt="Тату: Веточка, ключица"></span>
+        <span class="role-name">Веточка</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">ключица</span>
+      </button>
+    </li>
+<li class="role" data-i="17" data-group="Тонкая линия">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/sword.webp" width="460" height="575" loading="lazy" alt="Тату: Меч-бабочка, предплечье"></span>
+        <span class="role-name">Меч-бабочка</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">предплечье</span>
+      </button>
+    </li>
+<li class="role" data-i="18" data-group="Чёрное и тени">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/spiral.webp" width="460" height="575" loading="lazy" alt="Тату: Две спирали, щиколотка"></span>
+        <span class="role-name">Две спирали</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">щиколотка</span>
+      </button>
+    </li>
+<li class="role" data-i="19" data-group="Тонкая линия">
+      <button type="button" class="role-btn">
+        <span class="role-img"><img src="img/s/shhh.webp" width="460" height="575" loading="lazy" alt="Тату: Shh…, палец"></span>
+        <span class="role-name">Shh…</span><span class="role-dots" aria-hidden="true"></span><span class="role-place">палец</span>
+      </button>
+    </li>
+    </ul>
+    <div class="playing">
+      <button type="button" class="playing-btn" id="playing" aria-label="Открыть работу крупно"><img alt=""><img alt=""></button>
+      <p id="playing-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="twist" id="twist">
+  <svg viewBox="-440 -440 880 880" aria-hidden="true"><path d="M0.0 0.0L1.2 0.1L2.3 0.6L3.3 1.3L4.2 2.2L4.9 3.3L5.3 4.7L5.5 6.2L5.4 7.8L5.0 9.4L4.3 11.0L3.2 12.6L1.9 14.1L0.2 15.4L-1.8 16.5L-4.0 17.3L-6.5 17.8L-9.1 18.0L-11.8 17.7L-14.7 17.1L-17.5 16.0L-20.2 14.5L-22.8 12.5L-25.3 10.1L-27.5 7.3L-29.3 4.2L-30.8 0.7L-31.8 -3.1L-32.4 -7.2L-32.4 -11.4L-31.9 -15.7L-30.7 -20.1L-29.0 -24.4L-26.7 -28.5L-23.8 -32.5L-20.3 -36.1L-16.3 -39.4L-11.8 -42.2L-6.8 -44.5L-1.5 -46.2L4.1 -47.2L10.0 -47.5L16.0 -47.1L22.0 -45.9L28.0 -43.9L33.8 -41.2L39.4 -37.7L44.5 -33.4L49.2 -28.4L53.4 -22.8L56.8 -16.5L59.6 -9.8L61.5 -2.7L62.6 4.8L62.7 12.5L61.9 20.3L60.1 28.1L57.3 35.7L53.5 43.0L48.8 50.0L43.2 56.4L36.8 62.2L29.5 67.2L21.6 71.4L13.1 74.6L4.2 76.9L-5.2 78.0L-14.7 78.0L-24.3 76.8L-33.8 74.4L-43.0 70.8L-51.9 66.1L-60.3 60.2L-68.0 53.3L-74.9 45.4L-80.9 36.6L-85.8 27.0L-89.6 16.8L-92.2 6.0L-93.4 -5.2L-93.3 -16.5L-91.8 -27.9L-88.8 -39.2L-84.5 -50.1L-78.9 -60.6L-71.9 -70.4L-63.7 -79.5L-54.3 -87.5L-44.0 -94.5L-32.7 -100.2L-20.7 -104.5L-8.1 -107.4L4.8 -108.8L18.0 -108.6L31.2 -106.8L44.3 -103.4L56.9 -98.4L69.0 -91.8L80.3 -83.8L90.7 -74.3L99.9 -63.5L107.9 -51.6L114.4 -38.7L119.4 -25.0L122.7 -10.6L124.3 4.2L124.0 19.2L122.0 34.2L118.1 49.0L112.4 63.4L105.0 77.1L95.8 89.9L85.1 101.7L73.0 112.1L59.6 121.1L45.0 128.5L29.6 134.1L13.4 137.9L-3.2 139.7L-20.1 139.5L-36.9 137.2L-53.5 132.9L-69.6 126.6L-85.0 118.3L-99.3 108.1L-112.4 96.3L-124.1 82.8L-134.2 67.8L-142.5 51.7L-148.8 34.5L-153.0 16.6L-155.1 -1.9L-154.9 -20.6L-152.5 -39.3L-147.8 -57.7L-140.9 -75.5L-131.8 -92.5L-120.7 -108.4L-107.6 -123.0L-92.8 -136.0L-76.4 -147.1L-58.6 -156.3L-39.8 -163.4L-20.1 -168.1L0.2 -170.5L20.8 -170.4L41.3 -167.9L61.5 -162.8L81.1 -155.3L99.8 -145.5L117.3 -133.4L133.3 -119.2L147.6 -103.0L159.9 -85.2L170.0 -65.9L177.9 -45.3L183.2 -23.9L185.9 -1.8L185.9 20.6L183.3 43.0L177.9 65.0L169.9 86.4L159.3 106.8L146.3 125.9L131.0 143.4L113.6 159.0L94.3 172.5L73.4 183.6L51.2 192.2L28.0 198.1L4.1 201.3L-20.1 201.5L-44.4 198.8L-68.2 193.1L-91.4 184.7L-113.5 173.4L-134.2 159.4L-153.2 143.0L-170.2 124.4L-184.9 103.7L-197.0 81.3L-206.5 57.4L-213.1 32.4L-216.6 6.7L-217.0 -19.3L-214.3 -45.4L-208.4 -71.1L-199.5 -96.1L-187.6 -119.9L-172.8 -142.3L-155.3 -162.8L-135.4 -181.1L-113.3 -197.1L-89.4 -210.3L-63.9 -220.6L-37.2 -227.9L-9.7 -231.9L18.2 -232.6L46.1 -229.9L73.7 -223.8L100.5 -214.5L126.0 -201.9L150.0 -186.3L172.1 -167.8L191.9 -146.7L209.1 -123.3L223.4 -97.8L234.7 -70.7L242.6 -42.3L247.1 -13.0L248.1 16.7L245.5 46.5L239.3 75.9L229.5 104.5L216.4 131.9L200.0 157.5L180.5 181.2L158.3 202.4L133.5 220.9L106.6 236.4L77.9 248.6L47.8 257.3L16.7 262.3L-14.9 263.6L-46.6 261.1L-77.8 254.8L-108.3 244.7L-137.4 231.0L-164.8 213.9L-190.0 193.4L-212.7 170.0L-232.6 144.0L-249.2 115.6L-262.4 85.3L-271.9 53.5L-277.5 20.7L-279.2 -12.8L-276.8 -46.3L-270.4 -79.4L-260.0 -111.7L-245.8 -142.6L-227.9 -171.7L-206.6 -198.6L-182.1 -222.8L-154.7 -244.0L-124.9 -261.8L-93.0 -276.0L-59.6 -286.3L-25.0 -292.6L10.3 -294.7L45.7 -292.5L80.7 -286.1L114.8 -275.4L147.5 -260.7L178.4 -242.2L206.9 -219.9L232.6 -194.3L255.2 -165.7L274.3 -134.5L289.5 -101.1L300.7 -66.0L307.6 -29.6L310.1 7.5L308.2 44.7L301.8 81.6L290.9 117.6L275.8 152.1L256.6 184.7L233.5 214.9L206.8 242.2L177.0 266.2L144.4 286.6L109.4 302.9L72.7 315.0L34.6 322.6L-4.3 325.6L-43.4 323.9L-82.2 317.5L-120.0 306.5L-156.4 291.0L-190.8 271.1L-222.7 247.2L-251.6 219.6L-277.0 188.5L-298.7 154.6L-316.1 118.1L-329.1 79.7L-337.5 39.8L-341.0 -0.8L-339.6 -41.8L-333.3 -82.5L-322.2 -122.2L-306.3 -160.4L-285.9 -196.6L-261.2 -230.2L-232.5 -260.7L-200.3 -287.6L-165.0 -310.6L-127.0 -329.2L-87.0 -343.2L-45.5 -352.3L-3.0 -356.4L39.9 -355.4L82.4 -349.2L124.0 -337.9L164.1 -321.7L202.1 -300.7L237.4 -275.3L269.5 -245.7L298.0 -212.3L322.3 -175.7L342.1 -136.3L357.1 -94.7L367.0 -51.4L371.7 -7.1L371.1 37.6L365.1 82.0L353.8 125.5L337.3 167.5L315.8 207.3L289.6 244.4L259.1 278.1L224.6 308.1L186.7 333.8L145.8 354.9L102.6 370.9L57.7 381.7L11.6 387.0L-34.9 386.8L-81.2 381.0L-126.7 369.7L-170.5 352.9L-212.2 331.0L-251.0 304.1L-286.5 272.7L-318.0 237.1L-345.1 197.9L-367.4 155.7L-384.6 110.9L-396.2 64.2L-402.3 16.4L-402.5 -32.0L-397.0 -80.2L-385.6 -127.5L-368.7 -173.2L-346.3 -216.8L-318.8 -257.4L-286.5 -294.6L-249.9 -327.7L-209.4 -356.2L-165.8 -379.8L-119.4 -398.1L-71.1 -410.7L-21.5 -417.4L28.7 -418.2L78.8 -412.9L128.0 -401.6L175.6 -384.5L221.0 -361.7L263.5 -333.6L302.4 -300.5L337.1 -262.9L367.1 -221.2L392.1 -176.2L411.5 -128.3L425.0 -78.4L432.5 -27.0"/></svg>
+  <button type="button" class="disc disc-1" data-open="1" aria-label="Открыть работу: Хризантемы"><img src="img/o-chrys.webp" width="420" height="420" loading="lazy" alt=""></button><button type="button" class="disc disc-2" data-open="6" aria-label="Открыть работу: Чёрный лотос"><img src="img/o-lotus-black.webp" width="420" height="420" loading="lazy" alt=""></button><button type="button" class="disc disc-3" data-open="18" aria-label="Открыть работу: Две спирали"><img src="img/o-spiral.webp" width="420" height="420" loading="lazy" alt=""></button><button type="button" class="disc disc-4" data-open="14" aria-label="Открыть работу: Завитки"><img src="img/o-swirls.webp" width="420" height="420" loading="lazy" alt=""></button><button type="button" class="disc disc-5" data-open="12" aria-label="Открыть работу: Две руки"><img src="img/o-hands.webp" width="420" height="420" loading="lazy" alt=""></button>
+  <div class="twist-text">
+    <h2>Опять спираль</h2>
+    <p>Она стоит в имени профиля и всё время возвращается в работах: на плече, на предплечье, у&nbsp;щиколотки.</p>
+  </div>
+</section>
+
+<section class="about" id="master">
+  <div class="about-photo"><img src="img/process.webp" width="1130" height="953" loading="lazy" alt="Мастер за работой, в свете лампы"></div>
+  <div class="about-text">
+    <h2><span>Вся драма в&nbsp;тату.</span> <span>За&nbsp;работой тихо</span></h2>
+    <p>Вишнёвая студия <a href="https://www.instagram.com/wishnyatattoo/" target="_blank" rel="noopener">@wishnyatattoo</a>, Астана. Тату по вашим эскизам и по своим.</p>
+    <p>Ещё здесь учат: обучение идёт в паре с <a href="https://www.instagram.com/tattoo_laaooo/" target="_blank" rel="noopener">@tattoo_laaooo</a>, от первых линий на искусственной коже.</p>
+    <div class="about-me">
+      <img src="img/s/portrait.webp" width="460" height="575" loading="lazy" alt="Портрет мастера">
+      <p>Та самая drama queen. Участница «Лиги Тату 3.0», 2025.</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="zapis">
+  <svg class="heart" viewBox="0 0 100 92" aria-hidden="true"><path fill="#e2336a" d="M50 90C20 66 2 48 2 27 2 11 14 2 27 2c10 0 18 5 23 14C55 7 63 2 73 2c13 0 25 9 25 25 0 21-18 39-48 63z"/></svg>
+  <h2>Чтобы записаться</h2>
+  <ol class="acts">
+<li><span class="act">Акт I</span><h3>Напишите в директ</h3><p>Записка ниже соберёт сообщение сама.</p></li>
+<li><span class="act">Акт II</span><h3>Выберите готовый эскиз</h3><p>Свободные лежат в актуальном, в профиле.</p></li>
+<li><span class="act">Акт III</span><h3>Или опишите идею</h3><p>Цвет, место, размер. Можно прислать референсы и примеры.</p></li>
+<li><span class="act">Акт IV</span><h3>Выберите дату и внесите предоплату</h3><p>Она закрепляет за вами эскиз и время и входит в сумму сеанса.</p></li>
+  </ol>
+
+  <form class="order" id="order" novalidate>
+    <div>
+      <fieldset><legend>С чем вы</legend><div class="chips"><label class="chip"><input type="radio" name="task" value="Своя идея" checked><span>Своя идея</span></label><label class="chip"><input type="radio" name="task" value="Готовый эскиз"><span>Готовый эскиз</span></label><label class="chip"><input type="radio" name="task" value="Перекрыть старую"><span>Перекрыть старую</span></label><label class="chip"><input type="radio" name="task" value="Обучение"><span>Обучение</span></label></div></fieldset>
+      <div id="tattoo-fields">
+        <fieldset><legend>Место</legend><div class="chips"><label class="chip"><input type="radio" name="place" value="Рука"><span>Рука</span></label><label class="chip"><input type="radio" name="place" value="Кисть или палец"><span>Кисть или палец</span></label><label class="chip"><input type="radio" name="place" value="Плечо"><span>Плечо</span></label><label class="chip"><input type="radio" name="place" value="Спина"><span>Спина</span></label><label class="chip"><input type="radio" name="place" value="Ключица"><span>Ключица</span></label><label class="chip"><input type="radio" name="place" value="Бедро"><span>Бедро</span></label><label class="chip"><input type="radio" name="place" value="Голень"><span>Голень</span></label><label class="chip"><input type="radio" name="place" value="Пока не знаю" checked><span>Пока не знаю</span></label></div></fieldset>
+        <fieldset><legend>Размер</legend><div class="chips"><label class="chip"><input type="radio" name="size" value="Маленькая"><span>Маленькая</span></label><label class="chip"><input type="radio" name="size" value="С ладонь" checked><span>С ладонь</span></label><label class="chip"><input type="radio" name="size" value="Большая"><span>Большая</span></label><label class="chip"><input type="radio" name="size" value="Рукав или спина"><span>Рукав или спина</span></label></div></fieldset>
+        <fieldset><legend>Цвет</legend><div class="chips"><label class="chip"><input type="radio" name="color" value="Чёрная"><span>Чёрная</span></label><label class="chip"><input type="radio" name="color" value="С цветом"><span>С цветом</span></label><label class="chip"><input type="radio" name="color" value="Решим вместе" checked><span>Решим вместе</span></label></div></fieldset>
+      </div>
+      <label class="field"><span class="label" id="idea-label">Идея своими словами</span><textarea name="idea" maxlength="600"></textarea></label>
+      <div class="two">
+        <label class="field"><span class="label">Как вас зовут</span><input name="name" autocomplete="given-name" maxlength="60" aria-describedby="status"></label>
+        <label class="field"><span class="label">Когда удобно</span><input name="when" maxlength="80" placeholder="Например, по выходным"></label>
+      </div>
+    </div>
+    <div class="backstage">
+      <div class="note" id="note"><p id="msg"></p></div>
+      <div class="send">
+        <button class="pill pill-cherry" type="submit">Передать записку в директ</button>
+        <button class="pill pill-line" type="button" id="copy-only">Только скопировать</button>
+      </div>
+      <p id="status" role="status"></p>
+      <p class="prepay">Если сеанс отменить, предоплата не возвращается. Если перенести раньше чем за двое суток, она сохраняется.</p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="finale">
+  <h2>Никому ни&nbsp;слова</h2>
+  <p>Пусть увидят сами, когда закатаете рукав.</p>
+  <div class="finale-links">
+    <a class="pill pill-pink" href="https://ig.me/m/shhhtattoo" target="_blank" rel="noopener">Написать в директ</a>
+    <a class="pill pill-line" href="https://www.instagram.com/shhhtattoo/" target="_blank" rel="noopener">Instagram</a>
+    <a class="pill pill-line" href="https://www.threads.net/@shhhtattoo" target="_blank" rel="noopener">Threads</a>
+  </div>
+  <div class="ground">
+    <button type="button" class="dino" id="dino" aria-label="Динозавр">
+      <svg viewBox="0 0 190 150" fill="none" stroke="#ffc9d0" stroke-linecap="round" aria-hidden="true">
+        <g stroke-width="15" stroke="#e58f9d"><path class="leg b" d="M76 104v37"/><path class="leg" d="M118 104v37"/></g>
+        <path fill="#ffc9d0" stroke="none" d="M2 126c26-4 36-22 50-38 14-15 34-20 54-17 14 2 22-4 27-17 6-17 8-36 22-42 14-5 30 3 31 12 1 8-12 10-22 10-9 1-11 12-14 26-5 26-13 50-36 56-22 6-46 2-60-4-15 6-32 16-52 14z"/>
+        <g stroke-width="16"><path class="leg" d="M66 106v35"/><path class="leg b" d="M108 106v35"/></g>
+        <circle cx="165" cy="19" r="2.6" fill="#4a0714" stroke="none"/>
+      </svg>
+      <span class="dino-say" aria-hidden="true">Тссс, я из шапки профиля</span>
+    </button>
+  </div>
+  <div class="tail"><span>shhhtattoo, Астана</span><span>Фото: @shhhtattoo</span></div>
+</footer>
+
+<dialog id="viewer" aria-label="Просмотр работы">
+  <button type="button" class="round view-close" id="v-close" aria-label="Закрыть">×</button>
+  <div class="view">
+    <div class="view-text">
+      <h3 id="v-name"></h3>
+      <p id="v-note"></p>
+      <button type="button" class="pill pill-pink" id="v-want">Хочу в таком духе</button>
+    </div>
+    <div class="view-pic" id="v-pic"><img alt=""><img alt=""></div>
+    <div class="view-nav">
+      <button type="button" class="round" id="v-prev" aria-label="Предыдущая">←</button>
+      <button type="button" class="round" id="v-next" aria-label="Следующая">→</button>
+    </div>
+  </div>
+</dialog>
+
+<script>window.SITE = {"works":[{"img":"pierrot","name":"Пьеро","place":"плечо","group":"Чёрное и тени","note":"плачет один раз, зато навсегда"},{"img":"chrys","name":"Хризантемы","place":"рукав","group":"Чёрное и тени","note":"держат чёрный от плеча до кисти"},{"img":"tiger","name":"Тигр","place":"плечо","group":"Чёрное и тени","note":"хвост вышел на поклон отдельно"},{"img":"dragon","name":"Дракон","place":"плечо","group":"С цветом","note":"явление в красных цветах"},{"img":"crow","name":"Ворон","place":"спина и рука","group":"Чёрное и тени","note":"принёс новости, какие, молчит"},{"img":"maria","name":"Молитва","place":"предплечье","group":"Чёрное и тени","note":"тихая сцена с собственным светом"},{"img":"lotus-black","name":"Чёрный лотос","place":"предплечье","group":"Чёрное и тени","note":"всё погасло, осталась спираль"},{"img":"flower","name":"Красный цветок","place":"нога","group":"С цветом","note":"будто его набрызгали баллончиком"},{"img":"branch","name":"Ветка","place":"плечо","group":"С цветом","note":"красная линия и реплика на японском"},{"img":"sparrow","name":"Воробей","place":"плечо","group":"Чёрное и тени","note":"не слово: вылетел и остался"},{"img":"lily","name":"Лилия","place":"бедро","group":"Тонкая линия","note":"вся роль на тонкой линии"},{"img":"lotus","name":"Голубой лотос","place":"бедро","group":"С цветом","note":"главный по нежности"},{"img":"hands","name":"Две руки","place":"локоть","group":"Чёрное и тени","note":"ещё секунда, и дотронутся"},{"img":"sakyant","name":"Спина целиком","place":"спина","group":"Чёрное и тени","note":"большая сцена, много знаков"},{"img":"swirls","name":"Завитки","place":"предплечье","group":"Чёрное и тени","note":"чёрный, в котором есть воздух"},{"img":"signs","name":"Три знака","place":"спина","group":"Тонкая линия","note":"три короткие реплики вдоль спины"},{"img":"collar","name":"Веточка","place":"ключица","group":"С цветом","note":"говорит шёпотом"},{"img":"sword","name":"Меч-бабочка","place":"предплечье","group":"Тонкая линия","note":"лёгкая, но с характером"},{"img":"spiral","name":"Две спирали","place":"щиколотка","group":"Чёрное и тени","note":"закручивают сюжет"},{"img":"shhh","name":"Shh…","place":"палец","group":"Тонкая линия","note":"отвечает за тишину в зале"}],"direct":"https://ig.me/m/shhhtattoo"};</script>
+<script src="app.js?v=mxuhtyo4"></script>
+</body>
+</html>
