@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Гайдэ ✦ Тату в Талдыкоргане</title>
+<meta name="description" content="Гайдэ, тату-мастер из Талдыкоргана. Без пафоса и спешки: обсуждаем идею и делаем тату со смыслом. Консультация бесплатная.">
+<meta name="theme-color" content="#08070c">
+<meta property="og:title" content="Гайдэ ✦ Тату в Талдыкоргане">
+<meta property="og:description" content="Гайдэ, тату-мастер из Талдыкоргана. Без пафоса и спешки: обсуждаем идею и делаем тату со смыслом. Консультация бесплатная.">
+<meta property="og:image" content="https://dizzkrut.github.io/tattoo/gaide/img/lilies.webp">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08070c;
+  --panel: #12101a;
+  --text: #f3f0f8;
+  --dim: #aaa4b8;
+  --line: #3a3449;
+  --edge: #6c6580;
+  /* цвет света: меняется звёздами на первом экране */
+  --glow: #ff1fb4;
+  --glow-2: #0aa6bd;
+  --head: 'Tektur', 'Arial Narrow', sans-serif;
+  --pad: clamp(20px, 5vw, 80px);
+}
+:root[data-light=red] { --glow: #ff4257; --glow-2: #7a1030; }
+:root[data-light=violet] { --glow: #9a86ff; --glow-2: #3320c4; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--bg); }
+body { color: var(--text); font: 400 17px/1.55 'Wix Madefor Text', system-ui, sans-serif; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+img, svg { display: block; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+ul, ol { list-style: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--head); font-weight: 500; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.6vw, 64px); }
+.star { width: 24px; height: 24px; fill: currentColor; flex: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; background: var(--text); color: var(--bg); font: 500 17px/1 var(--head); text-decoration: none; transition: background .25s, color .25s; }
+.btn.ghost { background: none; color: var(--text); box-shadow: inset 0 0 0 1px var(--dim); }
+
+/* ---------- Шапка ---------- */
+.site-head { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 28px; height: 68px; padding: 0 var(--pad); transition: background .3s; }
+.site-head.solid { background: #08070ceb; }
+.logo { margin-right: auto; display: flex; align-items: center; gap: 12px; text-decoration: none; font: 500 18px/1 var(--head); }
+.logo img { width: 44px; height: 44px; border-radius: 50%; }
+.site-head nav { display: flex; gap: 28px; }
+.site-head nav a { text-decoration: none; font-size: 16px; padding: 10px 0; }
+.site-head .btn { min-height: 44px; padding: 0 20px; font-size: 16px; }
+
+/* ---------- Первый экран ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; padding: 84px 0 40px var(--pad); overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(52% 70% at 88% 58%, var(--glow), transparent 72%), radial-gradient(46% 60% at 56% 20%, var(--glow-2), transparent 74%); opacity: .34; }
+.hero-text { position: relative; z-index: 2; }
+.hero h1 { font-size: clamp(50px, 8vw, 124px); line-height: .98; margin-right: -1.2em; }
+.hero-text > p { margin: 28px 0 32px; max-width: 30em; font-size: clamp(17px, 1.4vw, 20px); }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 32px; color: var(--dim); font-size: 16px; }
+.hero-photo { position: relative; justify-self: end; height: min(86svh, 900px); aspect-ratio: 4/5; max-width: 100%; }
+/* края фото растворяются в фоне */
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; -webkit-mask: linear-gradient(90deg, transparent, #000 34%), linear-gradient(0deg, transparent, #000 20%, #000 86%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 34%), linear-gradient(0deg, transparent, #000 20%, #000 86%, transparent); mask-composite: intersect; }
+.hero-photo img.on { opacity: 1; }
+.lights { position: absolute; z-index: 3; right: var(--pad); bottom: 28px; display: flex; align-items: center; gap: 4px; }
+.lights span { margin-right: 8px; font-size: 16px; }
+.light { width: 48px; height: 48px; display: grid; place-items: center; }
+.light .star { width: 22px; height: 22px; transition: transform .4s; }
+.light[aria-pressed=true] .star { transform: scale(1.75) rotate(90deg); }
+.light-pink { color: #ff5cc8; }
+.light-red { color: #ff5a6b; }
+.light-violet { color: #a796ff; }
+
+/* ---------- Созвездие работ ---------- */
+.works { position: relative; padding: clamp(80px, 10vw, 150px) var(--pad) 60px; }
+.works-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+.works-top p { margin-top: 16px; max-width: 34em; color: var(--dim); }
+.filters { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.filter { min-height: 44px; font: 500 17px/1 var(--head); color: var(--dim); border-bottom: 2px solid transparent; }
+.filter[aria-pressed=true] { color: var(--text); border-color: var(--glow); }
+.sky { position: relative; margin-top: 56px; }
+.sky-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke-width: 1.5; }
+.sky-line .faint { stroke: var(--line); }
+.sky-line .lit { stroke: var(--text); }
+.grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 72px clamp(28px, 4.5vw, 84px); padding-bottom: 90px; }
+.work { position: relative; transform: translateY(var(--dy, 0)); }
+.work-btn { position: relative; display: block; width: 100%; text-align: left; }
+.work-img { display: block; overflow: hidden; background: var(--panel); aspect-ratio: 4/5; }
+.work-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.work .star { position: absolute; top: -21px; left: -21px; width: 42px; height: 42px; color: #57506b; transition: color .5s, transform .5s, filter .5s; }
+.work.lit .star { color: var(--text); filter: drop-shadow(0 0 10px var(--glow)); transform: rotate(90deg); }
+.work-cap { display: block; margin-left: -10px; padding: 14px 0 6px 10px; background: var(--bg); line-height: 1.3; }
+.work-cap b { display: block; font: 500 18px/1.2 var(--head); }
+.work-cap i { font-style: normal; font-size: 15px; color: var(--dim); }
+.work-cap em { display: block; font-style: normal; font-size: 15px; color: var(--glow); }
+
+/* ---------- Обо мне ---------- */
+.about { overflow: clip; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 110px); align-items: center; padding: clamp(70px, 9vw, 140px) var(--pad); }
+.about-photo { position: relative; max-width: 480px; }
+.about-photo::before { content: ''; position: absolute; inset: -14%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .3; }
+.about-photo img { position: relative; width: 100%; height: auto; }
+.about blockquote { margin: 28px 0 20px; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; max-width: 30em; }
+.about p { color: var(--dim); max-width: 36em; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 0 var(--pad) clamp(70px, 9vw, 130px); }
+.steps .star { color: var(--glow); margin-bottom: 18px; }
+.steps h3 { font-size: 21px; margin-bottom: 8px; }
+.steps p { color: var(--dim); font-size: 16px; }
+
+/* ---------- Подготовка и уход ---------- */
+.care { padding: 0 var(--pad) clamp(80px, 10vw, 150px); }
+.care > p { margin: 16px 0 40px; color: var(--dim); }
+.care-item { border-top: 1px solid var(--line); }
+.care-item:last-child { border-bottom: 1px solid var(--line); }
+.care-item summary { display: flex; align-items: center; gap: 18px; padding: 24px 0; cursor: pointer; list-style: none; font: 500 clamp(21px, 2.3vw, 32px)/1.1 var(--head); }
+.care-item summary::-webkit-details-marker { display: none; }
+.care-item .star { color: var(--dim); transition: transform .4s, color .4s; }
+.care-item[open] .star { color: var(--glow); transform: rotate(90deg) scale(1.3); }
+.care-body { display: grid; grid-template-columns: 1fr 1.3fr 1.3fr; gap: 24px 48px; padding: 4px 0 40px 42px; }
+.care-body h3 { font-size: 18px; margin-bottom: 12px; }
+.care-body li { padding: 7px 0; color: var(--dim); line-height: 1.4; }
+
+/* ---------- Запись ---------- */
+.booking { position: relative; padding: clamp(70px, 9vw, 130px) var(--pad); background: var(--panel); overflow: hidden; }
+.booking::before { content: ''; position: absolute; inset: 0; background: radial-gradient(50% 80% at 100% 100%, var(--glow), transparent 75%); opacity: .2; }
+.booking-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 7vw, 120px); }
+.booking-intro p { margin-top: 18px; max-width: 28em; color: var(--dim); }
+.booking-intro .booking-price { font: 500 clamp(30px, 3.4vw, 48px)/1.1 var(--head); color: var(--text); }
+form { display: grid; gap: 24px; }
+.field > span, legend { display: block; margin-bottom: 8px; font-size: 16px; }
+.field input, .field textarea { display: block; width: 100%; padding: 14px 16px; background: var(--bg); border: 1px solid var(--edge); border-radius: 0; }
+.field textarea { min-height: 104px; resize: vertical; }
+.field input[aria-invalid=true] { border-color: #ff6b7c; }
+legend { padding: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.chip span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--edge); font-size: 16px; }
+.chip input:checked + span { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 3px; }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; background: #08070c99; font-size: 16px; }
+.status { min-height: 1.6em; margin-top: 12px; font-size: 16px; }
+.status.err { color: #ff8b98; }
+.form-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding: 32px var(--pad); color: var(--dim); font-size: 16px; }
+footer a { display: inline-block; padding: 10px 0; }
+
+/* ---------- Просмотр работы ---------- */
+.viewer { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: #08070cf7; color: var(--text); }
+.viewer[open] { display: grid; place-items: center; }
+.viewer-in { display: grid; grid-template-columns: auto minmax(260px, 380px); gap: 48px; align-items: center; padding: 24px; }
+.viewer-in > img { height: min(88svh, 950px); width: auto; aspect-ratio: 4/5; max-width: 100%; object-fit: cover; }
+.viewer h3 { font-size: clamp(26px, 3vw, 42px); }
+.viewer .v-date { margin: 12px 0 20px; color: var(--dim); }
+.viewer .v-note { margin-bottom: 28px; }
+.v-nav { display: flex; gap: 8px; margin-top: 20px; }
+.round { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--edge); }
+.round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+#v-close { position: fixed; top: 16px; right: 16px; background: var(--bg); }
+
+/* подсветка только там, где есть мышь: на телефоне она «залипает» */
+@media (hover: hover) {
+  .btn:hover { background: var(--glow); color: #08070c; }
+  .filter:hover, .site-head nav a:hover { color: var(--glow); }
+  .work-btn:hover img { transform: scale(1.04); }
+  .light:not([aria-pressed=true]):hover .star { transform: scale(1.4); }
+  .round:hover { border-color: var(--text); }
+}
+
+@media (max-width: 1000px) {
+  .site-head nav { display: none; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .care-body { grid-template-columns: 1fr 1fr; }
+  .care-body p { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 36px; min-height: 0; }
+  .hero-photo { order: -1; width: 100%; height: auto; }
+  .hero-photo img { -webkit-mask: linear-gradient(0deg, transparent, #000 38%); mask: linear-gradient(0deg, transparent, #000 38%); }
+  .hero-text { margin-top: -44px; padding: 0 var(--pad); }
+  .hero h1 { font-size: clamp(44px, 14vw, 72px); margin-right: 0; }
+  .hero-text > p { margin: 18px 0 24px; }
+  .hero-facts { margin-top: 22px; gap: 4px 24px; }
+  .lights { position: relative; right: auto; bottom: auto; margin: 18px 0 0 var(--pad); }
+  .grid { grid-template-columns: 1fr 1fr; gap: 44px 30px; padding-bottom: 60px; }
+  .work .star { width: 34px; height: 34px; top: -17px; left: -17px; }
+  .work-cap b { font-size: 16px; }
+  .about, .booking-in { grid-template-columns: 1fr; }
+  .care-body { grid-template-columns: 1fr; padding-left: 0; }
+  .viewer-in { grid-template-columns: 1fr; gap: 18px; padding: 16px; align-content: center; min-height: 100%; }
+  .viewer-in > img { height: auto; max-height: 56svh; margin: 0 auto; }
+  .viewer .v-date { margin: 4px 0 10px; }
+  .viewer .v-note { margin-bottom: 16px; }
+  .v-nav { margin-top: 12px; }
+}
+@media (max-width: 460px) {
+  .steps { gap: 28px 20px; }
+  .steps h3 { font-size: 18px; }
+  .btn { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 100 100"><path d="M50 0C52 38 62 48 100 50C62 52 52 62 50 100C48 62 38 52 0 50C38 48 48 38 50 0Z"/></symbol>
+</svg>
+
+<header class="site-head" id="top">
+  <a class="logo" href="#"><img src="img/logo.webp" width="44" height="44" alt="">Гайдэ</a>
+  <nav aria-label="Разделы">
+    <a href="#works">Работы</a>
+    <a href="#about">Обо мне</a>
+    <a href="#care">Подготовка и уход</a>
+  </nav>
+  <a class="btn" href="#zapis">Записаться</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <h1>Без пафоса и&nbsp;спешки</h1>
+    <p>Я Гайдэ, тату-мастер из Талдыкоргана. Обсуждаем идею и делаем тату со смыслом.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#zapis">Записаться</a>
+      <a class="btn ghost" href="#works">Смотреть работы</a>
+    </div>
+    <div class="hero-facts"><span>Консультация бесплатная</span><span>Тату от 15 000 ₸</span></div>
+  </div>
+  <div class="hero-photo">
+    <img src="img/lilies.webp" data-light="pink" width="760" height="950" alt="Лилии и строка, тату" class="on">
+<img src="img/red-lilies.webp" data-light="red" width="760" height="950" alt="Лилии, тату" aria-hidden="true">
+<img src="img/rain.webp" data-light="violet" width="760" height="950" alt="Три дня дождя, тату" aria-hidden="true">
+  </div>
+  <div class="lights" role="group" aria-label="Цвет света"><span>Свет</span><button type="button" class="light light-pink" data-light="pink" aria-pressed="true" aria-label="Розовый свет" title="Розовый свет"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg></button><button type="button" class="light light-red" data-light="red" aria-pressed="false" aria-label="Красный свет" title="Красный свет"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg></button><button type="button" class="light light-violet" data-light="violet" aria-pressed="false" aria-label="Фиолетовый свет" title="Фиолетовый свет"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg></button></div>
+</section>
+
+<section class="works" id="works">
+  <div class="works-top">
+    <div>
+      <h2>Мой путь по звёздам</h2>
+      <p>Каждая звезда здесь — чья-то тату. Линия идёт по порядку: от второй работы в январе до лилий в декабре.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Какие работы показать"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Рисунок" aria-pressed="false">Рисунок</button><button type="button" class="filter" data-filter="Надписи" aria-pressed="false">Надписи</button><button type="button" class="filter" data-filter="Минимализм" aria-pressed="false">Минимализм</button></div>
+  </div>
+  <div class="sky" id="sky">
+    <svg class="sky-line" aria-hidden="true"><path class="faint"/><path class="lit" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+    <ul class="grid" id="grid">
+<li class="work" data-i="0" data-group="Надписи">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Я всегда рядом">
+        <span class="work-img"><img src="img/s/moon.webp" srcset="img/s/moon.webp 460w, img/moon.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Я всегда рядом, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Я всегда рядом</b><i>Январь 2026</i><em>2-я работа</em></span>
+      </button>
+    </li>
+<li class="work" data-i="1" data-group="Надписи">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Aria">
+        <span class="work-img"><img src="img/s/aria.webp" srcset="img/s/aria.webp 460w, img/aria.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Aria, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Aria</b><i>Январь 2026</i><em>3-я работа</em></span>
+      </button>
+    </li>
+<li class="work" data-i="2" data-group="Рисунок">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Мотылёк">
+        <span class="work-img"><img src="img/s/moth.webp" srcset="img/s/moth.webp 460w, img/moth.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Мотылёк, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Мотылёк</b><i>Январь 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="3" data-group="Рисунок">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Феникс">
+        <span class="work-img"><img src="img/s/phoenix.webp" srcset="img/s/phoenix.webp 460w, img/phoenix.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Феникс, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Феникс</b><i>Январь 2026</i><em>Первая спина</em></span>
+      </button>
+    </li>
+<li class="work" data-i="4" data-group="Рисунок">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Бабочки и лента">
+        <span class="work-img"><img src="img/s/freehand.webp" srcset="img/s/freehand.webp 460w, img/freehand.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Бабочки и лента, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Бабочки и лента</b><i>Февраль 2026</i><em>Первый freehand</em></span>
+      </button>
+    </li>
+<li class="work" data-i="5" data-group="Надписи">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Три дня дождя">
+        <span class="work-img"><img src="img/s/rain.webp" srcset="img/s/rain.webp 460w, img/rain.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Три дня дождя, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Три дня дождя</b><i>Февраль 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="6" data-group="Рисунок">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Лилии">
+        <span class="work-img"><img src="img/s/red-lilies.webp" srcset="img/s/red-lilies.webp 460w, img/red-lilies.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Лилии, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Лилии</b><i>Март 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="7" data-group="Рисунок">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Несбывшаяся мечта">
+        <span class="work-img"><img src="img/s/line.webp" srcset="img/s/line.webp 460w, img/line.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Несбывшаяся мечта, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Несбывшаяся мечта</b><i>Март 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="8" data-group="Минимализм">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Треугольник">
+        <span class="work-img"><img src="img/s/triangle.webp" srcset="img/s/triangle.webp 460w, img/triangle.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Треугольник, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Треугольник</b><i>Апрель 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="9" data-group="Минимализм">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Браслет">
+        <span class="work-img"><img src="img/s/bracelet.webp" srcset="img/s/bracelet.webp 460w, img/bracelet.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Браслет, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Браслет</b><i>Апрель 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="10" data-group="Рисунок">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Цветок на локте">
+        <span class="work-img"><img src="img/s/elbow.webp" srcset="img/s/elbow.webp 460w, img/elbow.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Цветок на локте, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Цветок на локте</b><i>Апрель 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="11" data-group="Минимализм">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Золотое сечение">
+        <span class="work-img"><img src="img/s/golden.webp" srcset="img/s/golden.webp 460w, img/golden.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Золотое сечение, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Золотое сечение</b><i>Июнь 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="12" data-group="Минимализм">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Бесконечность на двоих">
+        <span class="work-img"><img src="img/s/infinity.webp" srcset="img/s/infinity.webp 460w, img/infinity.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Бесконечность на двоих, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Бесконечность на двоих</b><i>Июнь 2026</i><em>Первые парные</em></span>
+      </button>
+    </li>
+<li class="work" data-i="13" data-group="Надписи">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Всё будет хорошо">
+        <span class="work-img"><img src="img/s/vse-budet.webp" srcset="img/s/vse-budet.webp 460w, img/vse-budet.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Всё будет хорошо, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Всё будет хорошо</b><i>Июнь 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="14" data-group="Надписи">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Всё пройдёт">
+        <span class="work-img"><img src="img/s/vse-proidet.webp" srcset="img/s/vse-proidet.webp 460w, img/vse-proidet.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Всё пройдёт, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Всё пройдёт</b><i>Июнь 2026</i></span>
+      </button>
+    </li>
+<li class="work" data-i="15" data-group="Рисунок">
+      <button type="button" class="work-btn" aria-label="Открыть работу: Лилии и строка">
+        <span class="work-img"><img src="img/s/lilies.webp" srcset="img/s/lilies.webp 460w, img/lilies.webp 760w" sizes="(max-width: 760px) 44vw, 22vw" width="460" height="575" loading="lazy" alt="Лилии и строка, тату"></span>
+        <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+        <span class="work-cap"><b>Лилии и строка</b><i>Декабрь 2026</i></span>
+      </button>
+    </li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-photo"><img src="img/gaide.webp" width="760" height="950" loading="lazy" alt="Гайдэ в чёрных очках"></div>
+  <div>
+    <h2>Привет, я Гайдэ</h2>
+    <blockquote>«Хочу воплощать человеческие мечты и желания в жизнь».</blockquote>
+    <p>Так я написала в сентябре 2025, когда только начала учиться. С тех пор были первая спина, первый freehand и первые парные тату. А подход один: спокойно, без пафоса и спешки.</p>
+  </div>
+</section>
+
+<ol class="steps" aria-label="Как проходит работа">
+<li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><h3>Пишешь в директ</h3><p>Рассказываешь идею как есть. Можно без эскиза.</p></li>
+<li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><h3>Обсуждаем идею</h3><p>Консультация бесплатная. Решаем, что, где и какого размера.</p></li>
+<li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><h3>Делаем тату</h3><p>Спокойно, без пафоса и спешки.</p></li>
+<li><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><h3>Заклеиваю плёнкой</h3><p>Плёнка дышащая и гипоаллергенная. Как ухаживать дальше, написано ниже.</p></li>
+</ol>
+
+<section class="care" id="care">
+  <h2>До и после сеанса</h2>
+  <p>Коротко о главном. Если что-то непонятно, спроси в директе.</p>
+  <details class="care-item" name="care" open>
+      <summary><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><span>Перед сеансом</span></summary>
+      <div class="care-body">
+        <p>Чтобы тату легла хорошо, а сеанс прошёл легче.</p>
+        <div><h3>Сделай</h3><ul><li>Выспись и поешь: на голодный желудок может закружиться голова</li><li>Прими душ, но без крема, масла, скраба и автозагара</li><li>Надень удобную одежду, которую не жалко испачкать краской</li></ul></div>
+<div><h3>Не стоит</h3><ul><li>Алкоголь за два дня до сеанса и два дня после</li><li>Энергетики и много кофе</li><li>Загорать: на обгоревшей коже тату ложится хуже, а болит сильнее</li></ul></div>
+      </div>
+    </details>
+<details class="care-item" name="care">
+      <summary><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><span>Когда тату нельзя</span></summary>
+      <div class="care-body">
+        <p>Если что-то из списка про тебя, скажи об этом на консультации, а по здоровью сначала спроси врача.</p>
+        <div><h3>Нельзя совсем</h3><ul><li>Плохая свёртываемость крови</li><li>Гепатит, ВИЧ</li><li>Онкология и острые воспалительные заболевания</li><li>Нарушения иммунитета</li><li>Эпилепсия, психические расстройства</li><li>Диабет 1 типа или тяжёлый 2 типа</li></ul></div>
+<div><h3>Нужно подождать</h3><ul><li>Простуда и температура</li><li>Скачки давления, гипертония</li><li>Воспаление или аллергия на коже</li><li>Беременность, кормление грудью, месячные</li><li>Алкогольное или наркотическое опьянение</li></ul></div>
+      </div>
+    </details>
+<details class="care-item" name="care">
+      <summary><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><span>Заживление</span></summary>
+      <div class="care-body">
+        <p>Чаще советую плёнку: так чище, удобнее и меньше корочек.</p>
+        <div><h3>С плёнкой</h3><ul><li>Носишь 4 дня, на пятый снимаешь</li><li>Жидкость под плёнкой бывает, это нормально. Прокалывать её не надо</li><li>Большая тату может заживать дольше: мой её и мажь тонким слоем крема 2–3 раза в день</li></ul></div>
+<div><h3>Пока заживает, нельзя</h3><ul><li>Чесать и ковырять корочки</li><li>Баня, сауна и горячая ванна</li><li>Бассейн, озеро и море</li><li>Загорать</li><li>Тесная одежда и синтетика</li><li>Отклеивать и двигать плёнку раньше срока</li></ul></div>
+      </div>
+    </details>
+</section>
+
+<section class="booking" id="zapis">
+  <div class="booking-in">
+    <div class="booking-intro">
+      <h2>Расскажи свою идею</h2>
+      <p class="booking-price">Тату от 15 000 ₸</p>
+      <p>Точная цена зависит от размера и рисунка, её скажу на консультации. Консультация бесплатная.</p>
+      <p>Кнопка скопирует сообщение и откроет директ. Останется вставить текст и отправить.</p>
+    </div>
+    <form id="order" novalidate>
+      <label class="field"><span>Как тебя зовут</span><input name="name" autocomplete="given-name" maxlength="60" aria-describedby="status"></label>
+      <fieldset><legend>Где хочешь тату</legend><div class="chips"><label class="chip"><input type="radio" name="place" value="Рука"><span>Рука</span></label><label class="chip"><input type="radio" name="place" value="Нога"><span>Нога</span></label><label class="chip"><input type="radio" name="place" value="Спина"><span>Спина</span></label><label class="chip"><input type="radio" name="place" value="Живот или грудь"><span>Живот или грудь</span></label><label class="chip"><input type="radio" name="place" value="Шея"><span>Шея</span></label><label class="chip"><input type="radio" name="place" value="Пока не знаю" checked><span>Пока не знаю</span></label></div></fieldset>
+      <label class="field"><span>Идея, можно в двух словах</span><textarea name="idea" maxlength="600"></textarea></label>
+      <div class="msg" id="msg"></div>
+      <div>
+        <div class="form-btns">
+          <button class="btn" type="submit">Скопировать и открыть директ</button>
+          <button class="btn ghost" type="button" id="copy-only">Только скопировать</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Гайдэ, тату в Талдыкоргане</span>
+  <a href="https://www.instagram.com/tattoo.gaide/" target="_blank" rel="noopener">Instagram @tattoo.gaide</a>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="v-name">
+  <div class="viewer-in">
+    <img id="v-img" width="760" height="950" alt="">
+    <div>
+      <h3 id="v-name"></h3>
+      <p class="v-date" id="v-date"></p>
+      <p class="v-note" id="v-note"></p>
+      <button class="btn" type="button" id="v-want">Хочу в таком стиле</button>
+      <div class="v-nav">
+        <button class="round" type="button" id="v-prev" aria-label="Предыдущая работа"><svg viewBox="0 0 20 20"><path d="M12 3L5 10l7 7"/></svg></button>
+        <button class="round" type="button" id="v-next" aria-label="Следующая работа"><svg viewBox="0 0 20 20"><path d="M8 3l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <button class="round" type="button" id="v-close" aria-label="Закрыть"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+</dialog>
+
+<script>window.SITE = {"works":[{"img":"moon","name":"Я всегда рядом","group":"Надписи","date":"Январь 2026","mark":"2-я работа","note":"Частичка самых дорогих людей, которая станет оберегом. Слова на русском и казахском."},{"img":"aria","name":"Aria","group":"Надписи","date":"Январь 2026","mark":"3-я работа","note":"Я над этой работой 6 часов пыхтела, и не зря."},{"img":"moth","name":"Мотылёк","group":"Рисунок","date":"Январь 2026","note":"Символ тяги к свету и внутреннего импульса, который невозможно полностью подавить."},{"img":"phoenix","name":"Феникс","group":"Рисунок","date":"Январь 2026","mark":"Первая спина","note":"Феникс, луна, лотос и звёзды вдоль позвоночника."},{"img":"freehand","name":"Бабочки и лента","group":"Рисунок","date":"Февраль 2026","mark":"Первый freehand","note":"Freehand, «свободная рука»: рисую эскиз маркером прямо на коже, без бумажного трафарета."},{"img":"rain","name":"Три дня дождя","group":"Надписи","date":"Февраль 2026","note":"Любимые строчки и логотип группы."},{"img":"red-lilies","name":"Лилии","group":"Рисунок","date":"Март 2026","note":"Подарок себе на 8 марта: напоминание о своей силе, красоте и любви к себе."},{"img":"line","name":"Несбывшаяся мечта","group":"Рисунок","date":"Март 2026","note":"Не всем мечтам суждено сбыться, но тату может сохранить их частичку на коже."},{"img":"triangle","name":"Треугольник","group":"Минимализм","date":"Апрель 2026","note":"Символизирует финансовую удачу, накопление и сохранение богатства."},{"img":"bracelet","name":"Браслет","group":"Минимализм","date":"Апрель 2026","note":"Две тонкие линии вокруг руки и лёгкая тень."},{"img":"elbow","name":"Цветок на локте","group":"Рисунок","date":"Апрель 2026","note":"Old school."},{"img":"golden","name":"Золотое сечение","group":"Минимализм","date":"Июнь 2026","note":"Нишево. Спираль из ровных тонких линий на шее."},{"img":"infinity","name":"Бесконечность на двоих","group":"Минимализм","date":"Июнь 2026","mark":"Первые парные","note":"Два одинаковых знака на двух запястьях."},{"img":"vse-budet","name":"Всё будет хорошо","group":"Надписи","date":"Июнь 2026","note":"Вот это нежнятина: тонкая надпись и две красные бабочки."},{"img":"vse-proidet","name":"Всё пройдёт","group":"Надписи","date":"Июнь 2026","note":"Маленькая надпись шрифтом печатной машинки."},{"img":"lilies","name":"Лилии и строка","group":"Рисунок","date":"Декабрь 2026","note":"Accept what is. Let go of what was. Have faith in what will be."}],"direct":"https://ig.me/m/tattoo.gaide","handle":"tattoo.gaide"};</script>
+<script src="app.js?v=mxuxn0ay"></script>
+</body>
+</html>
