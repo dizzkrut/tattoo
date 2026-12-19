@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Xenonfire. Ксения, тату-мастер в Алматы</title>
+<meta name="description" content="Авторские эскизы и татуировки в стиле графика. Ксения, художник и тату-мастер в Алматы.">
+<meta name="theme-color" content="#f8e8c7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d1658f' d='M16 1c2 7 9 10 9 19a9 10 0 0 1-18 0c0-5 3-7 3-12 3 2 4 5 4 7 2-4 3-8 2-14z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Цвета взяты с её листов эскизов и обложек хайлайтов */
+:root{--cream:#f8e8c7;--paper:#fdfaf3;--pink:#d1658f;--pale:#e9a5bc;--ink:#17121a;--plum:#24123a;--red:#c8102e;--pad:clamp(18px,4.5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Jost,"Century Gothic",Futura,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+ul,ol{list-style:none;padding:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.night :focus-visible{outline-color:var(--cream)}
+section{position:relative;scroll-margin-top:56px}
+h1,h2{font-weight:600;line-height:.96;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.6vw,4.8rem)}
+h3{font-size:1.45rem;font-weight:600;line-height:1.15}
+.lead{font-size:clamp(1.08rem,1.5vw,1.3rem);line-height:1.45;max-width:34em;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;font-weight:500;line-height:1.2;background:var(--ink);color:var(--cream);text-decoration:none;border-radius:4px;transition:background .2s,color .2s}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.night .btn{background:var(--pink);color:var(--ink)}
+.fire{position:absolute;left:0;right:0;bottom:-1px;width:100%;pointer-events:none;overflow:visible}
+
+/* ---------- Шапка ---------- */
+.top{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;gap:26px;height:56px;padding:0 var(--pad);background:var(--cream)}
+.brand{font-weight:600;font-size:1.3rem;letter-spacing:.01em;color:#b23e6d;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:24px}
+.top nav a{text-decoration:none;font-size:1rem}
+.top .btn{min-height:40px;padding:6px 18px;font-size:1rem}
+
+/* ---------- Первый экран ---------- */
+.hero{min-height:max(100svh,640px);padding:clamp(96px,15vh,170px) var(--pad) 0;overflow:hidden}
+.hero h1{font-size:clamp(2.9rem,7.5vw,7.2rem);max-width:6.6em;position:relative;z-index:2}
+.hero .lead{margin:clamp(18px,3vh,32px) 0;position:relative;z-index:2;max-width:25em}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:4}
+.goblet{position:absolute;right:max(3vw,calc(50vw - 660px));bottom:20px;height:min(76vh,760px);aspect-ratio:.56}
+.goblet img{height:100%;width:auto;max-width:none;position:absolute;right:0}
+.hang{position:absolute;right:max(36vw,calc(50vw - 250px));top:50px;width:clamp(80px,9.4vw,140px);transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+[data-tree]+.fire-after{display:none}
+.hero .fire{height:clamp(150px,27vh,270px);z-index:3}
+@keyframes sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+
+/* ---------- Ёлка ---------- */
+/* зерно огня плавно растворяется в ровном розовом */
+.grainy::before{content:"";position:absolute;inset:0 0 auto;height:260px;opacity:.6;background:url(img/grain.webp);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.grainy>div{position:relative}
+.grainy{margin-top:-1px}
+.night{background:var(--plum);color:var(--cream)}
+.yolka{padding:clamp(96px,13vh,130px) var(--pad) clamp(170px,24vh,260px);display:grid;grid-template-columns:minmax(280px,.75fr) 1.25fr;gap:clamp(20px,4vw,70px);align-items:center;max-width:1500px;margin:auto}
+.yolka .price{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:600;line-height:1;margin:26px 0 6px;color:var(--pale)}
+.yolka .btn{margin-top:26px}
+.tree{position:relative;width:100%;max-width:min(820px,84vh);margin:auto;aspect-ratio:1000/1230}
+#tree-fire{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tag{position:absolute;margin-left:-8%;transform-origin:50% 0;animation:sway 5s ease-in-out var(--d) infinite alternate}
+.tag img{width:100%;filter:drop-shadow(0 7px 8px rgba(20,5,30,.5));transition:transform .25s}
+.tag .ribbon{width:44px;position:absolute;left:50%;margin-left:-22px;bottom:calc(100% - 14px);overflow:visible;z-index:1}
+.ribbon path{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.ribbon.red path{stroke:#e0202c}.ribbon.violet path{stroke:#b79be0}.ribbon.twine path{stroke:#d8b27a;stroke-width:3.4}
+.tag.taken img{opacity:0;transform:translateY(60px)}
+.idea-card{position:absolute;left:50%;top:-1%;width:19%;min-width:84px;transform:translateX(-50%) rotate(-3deg);aspect-ratio:.8;background:var(--paper);color:#8d1238;font-weight:600;font-size:clamp(1.05rem,2vw,1.6rem);line-height:1.1;box-shadow:0 8px 12px rgba(20,5,30,.45);z-index:2;display:grid;place-items:center;padding:6px}
+.idea-card svg{position:absolute;top:-34px;left:50%;width:46px;margin-left:-23px}
+.fire.end{height:clamp(110px,17vh,180px)}
+
+/* ---------- Рисунок → кожа ---------- */
+.burn{padding:clamp(60px,10vh,120px) var(--pad) clamp(70px,11vh,130px);background:var(--pink)}
+.burn-in{max-width:1300px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:30px clamp(30px,6vw,100px);align-items:center}
+.burn .lead{margin:22px 0 28px}
+.stage{display:grid;gap:16px;justify-items:center;grid-row:1/3;grid-column:2}
+#burn{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--paper);display:block;box-shadow:0 18px 40px rgba(60,10,40,.35)}
+#burn img,#burn svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pairs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:640px;align-self:start}
+.pair-tab{display:flex;flex-direction:column;text-align:left;font-size:.95rem;line-height:1.2}
+.pair-tab img{margin-bottom:7px;border:3px solid transparent;background:var(--paper)}
+.pair-tab[aria-pressed=true] img{border-color:var(--ink)}
+.pair-tab[aria-pressed=true]{font-weight:600}
+
+/* ---------- Эскизы ---------- */
+.flash{padding:clamp(70px,12vh,140px) var(--pad) clamp(60px,9vh,110px)}
+.flash-head{max-width:1300px;margin:0 auto clamp(30px,5vh,60px)}
+.flash-head .lead{margin-top:18px}
+.flash ul{max-width:1360px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(34px,6vh,70px) clamp(20px,3.4vw,56px)}
+.sketch{display:grid;grid-template-rows:1fr auto;gap:14px;width:100%;height:100%;text-align:center;font-weight:500}
+.sketch img{width:100%;height:clamp(220px,25vw,370px);object-fit:contain;transition:transform .35s}
+
+/* ---------- Работы ---------- */
+.works{background:var(--ink);color:var(--cream);padding-top:clamp(60px,10vh,110px)}
+.works-head{padding:0 var(--pad) 28px;display:flex;flex-wrap:wrap;gap:24px 60px;align-items:end;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:6px 22px}
+.filter{min-height:44px;border-bottom:3px solid transparent}
+.filter[aria-pressed=true]{border-color:var(--pink);font-weight:600}
+#works-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense}
+.work.big{grid-column:span 2;grid-row:span 2}
+.filtered .work.big{grid-column:auto;grid-row:auto}
+.work button{position:relative;display:block;width:100%;height:100%;overflow:hidden}
+.work img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform .6s}
+.work span{position:absolute;left:0;bottom:0;background:var(--ink);padding:5px 12px 3px 10px;font-size:.98rem;line-height:1.25;text-align:left}
+
+/* ---------- Как проходит запись ---------- */
+.how{padding:clamp(70px,12vh,140px) var(--pad)}
+.how-in{max-width:1300px;margin:auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px clamp(20px,3vw,46px);margin:clamp(30px,5vh,56px) 0 clamp(60px,10vh,110px)}
+.steps li{border-top:3px solid var(--ink);padding-top:16px}
+.steps p{margin-top:10px}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(30px,6vw,96px);align-items:start}
+.know h3{font-size:clamp(1.7rem,2.8vw,2.4rem);margin-bottom:18px;letter-spacing:-.01em}
+details{border-bottom:2px solid rgba(23,18,26,.22)}
+summary{cursor:pointer;padding:14px 34px 14px 0;font-weight:500;position:relative;list-style:none;font-size:1.12rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:9px;font-size:1.6rem;line-height:1.2;color:#b23e6d}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 18px 0}
+.care{background:var(--paper);padding:clamp(22px,3vw,40px)}
+.care-tabs{display:flex;gap:8px;margin-bottom:18px}
+.care-tab{flex:1;min-height:48px;padding:6px 10px;box-shadow:inset 0 0 0 2px var(--ink);border-radius:4px}
+.care-tab[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.care .no{margin-top:16px;padding-top:16px;border-top:2px solid rgba(23,18,26,.16)}
+
+/* ---------- О мастере ---------- */
+.about{background:var(--plum);color:var(--cream);padding:clamp(70px,12vh,140px) var(--pad) clamp(190px,26vh,290px)}
+.about-in{max-width:1300px;margin:auto;display:grid;grid-template-columns:1.05fr 1fr;gap:40px clamp(30px,6vw,96px);align-items:center}
+.about-in>div:first-child img{width:100%}
+.about p{margin-top:20px}
+.about .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px;max-width:460px}
+
+/* ---------- Заявка ---------- */
+.order{background:var(--pink);padding:clamp(40px,7vh,80px) var(--pad) clamp(60px,10vh,110px)}
+.order-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,76px);align-items:start}
+.order-side{position:sticky;top:84px}
+.order-side .lead{margin-top:20px}
+.order-side img{margin-top:26px}
+form{background:var(--paper);padding:clamp(20px,3.4vw,48px);display:grid;gap:30px}
+.f-label{display:block;font-weight:600;font-size:1.22rem;margin-bottom:10px}
+input[type=text],textarea{width:100%;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:12px 14px;min-height:54px}
+textarea{min-height:110px;resize:vertical;display:block}
+[aria-invalid=true]{border-color:var(--red)!important}
+#pick{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;background:var(--cream);padding:12px 16px}
+#pick img{height:88px;width:84px;object-fit:contain}
+#pick b{display:block;font-weight:600;line-height:1.2}
+#pick-off{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.where{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:24px;align-items:center}
+.cookie{width:100%;overflow:visible}
+.cookie line,.cookie circle{stroke-linecap:round}
+.cookie-paper{stroke:var(--cream);filter:drop-shadow(0 0 1px #8c6a42) drop-shadow(0 3px 3px rgba(60,30,20,.28));fill:var(--cream)}
+.ball{fill:#fff;stroke:var(--ink);stroke-width:2.5}.vein{fill:none;stroke:var(--red);stroke-width:1.5}
+.iris{fill:#8d868c;stroke:var(--ink);stroke-width:4;stroke-dasharray:1.6 1.6}.pupil{fill:var(--ink)}.shine{fill:#fff}
+.zone{cursor:pointer;stroke:#ecd3a4;outline:none}
+.zone[aria-pressed=true]{stroke:var(--pink)}
+.zone:focus-visible{stroke:var(--red)}
+.chip{min-height:44px;padding:6px 16px;box-shadow:inset 0 0 0 2px var(--ink);border-radius:4px;margin-top:14px}
+.chip[aria-pressed=true]{background:var(--pink)}
+.size-row{display:grid;grid-template-columns:1fr 74px;gap:20px;align-items:end}
+.size-row output{display:block;margin-top:6px}
+#size{width:100%;height:44px;accent-color:#b23e6d;margin:0}
+#size-fire{height:84px;width:74px;display:grid;align-items:end;justify-items:center}
+#size-fire svg{height:84px;transform:scale(var(--s,.5));transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.checks{display:grid;gap:4px}
+.checks label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.checks input{width:24px;height:24px;accent-color:#b23e6d;flex:none}
+#msg{white-space:pre-wrap;background:var(--cream);padding:16px 18px;overflow-wrap:anywhere}
+.send{display:flex;flex-wrap:wrap;gap:12px}
+.send .btn{flex:1 1 220px}
+#status{min-height:1.5em}
+#status.err{color:#a50d26;font-weight:500}
+
+footer{background:var(--ink);color:var(--cream);padding:44px var(--pad);display:flex;flex-wrap:wrap;gap:14px 40px;align-items:baseline}
+footer .brand{color:var(--pink)}
+footer a:not(.brand){text-underline-offset:4px}
+
+/* ---------- Окна ---------- */
+dialog{border:0;padding:0;margin:auto;color:var(--ink);background:var(--cream);max-width:min(920px,94vw);max-height:94svh;overflow:auto}
+dialog::backdrop{background:rgba(23,12,30,.82)}
+.close{position:absolute;z-index:2;top:6px;right:6px;width:48px;height:48px;font-size:2rem;line-height:1}
+#sketch-dlg>div{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:30px;padding:clamp(24px,4vw,50px)}
+#sketch-img{width:100%;height:min(62svh,540px);object-fit:contain;filter:drop-shadow(0 4px 8px rgba(70,40,20,.2))}
+#sketch-dlg h3,#work-dlg h3{font-size:clamp(1.7rem,3vw,2.4rem)}
+#sketch-note{margin:14px 0 24px}
+#work-dlg>div{display:grid;grid-template-columns:auto minmax(220px,300px)}
+#work-img{height:min(86svh,760px);width:auto;aspect-ratio:4/5;object-fit:cover}
+.work-side{padding:60px 28px 28px;display:flex;flex-direction:column;gap:10px}
+.work-nav{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:20px}
+.work-nav button{width:52px;height:52px;box-shadow:inset 0 0 0 2px var(--ink);border-radius:4px;font-size:1.5rem}
+
+@media (hover:hover){
+  .btn:hover{background:var(--pink);color:var(--ink)}
+  .btn.line:hover{background:var(--ink);color:var(--cream)}
+  .night .btn:hover{background:var(--cream)}
+  .order .btn:hover,.burn .btn:hover{background:#43203a;color:var(--cream)}
+  .top nav a:hover,.filter:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  .tag:hover img{transform:scale(1.07)}
+  .tag:hover{z-index:3}
+  .sketch:hover img{transform:translateY(-8px) rotate(-1.5deg)}
+  .work button:hover img{transform:scale(1.05)}
+  .zone:not([aria-pressed=true]):hover{stroke:var(--pale)}
+}
+@media (max-width:1000px){.top nav{display:none}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:800px){
+  body{font-size:17px}
+  .hero{min-height:0;padding-top:92px;padding-bottom:min(126vw,650px)}
+  .hero h1{font-size:clamp(2.75rem,13.6vw,5.4rem)}
+  .goblet{height:min(112vw,580px);right:4vw;bottom:26px}
+  .hang{right:auto;left:7vw;top:auto;bottom:calc(min(112vw,580px) - 74vw);width:21vw;z-index:1}
+  [data-tree]+.fire-after{display:none}
+.hero .fire{height:150px}
+  .yolka,.burn-in,.know,.about-in,.order-in{grid-template-columns:minmax(0,1fr)}
+  .tree{margin-top:44px;width:calc(100% + 24px);margin-left:-12px}
+  .tag .ribbon{width:30px;margin-left:-15px;bottom:calc(100% - 9px)}
+  .idea-card{min-width:74px;top:-3%}
+  .stage{grid-row:auto;grid-column:auto}
+  .pairs{display:flex;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;max-width:none}
+  .pair-tab{flex:0 0 92px}
+  .flash ul{grid-template-columns:1fr 1fr;gap:38px 20px}
+  .sketch img{height:56vw}
+  #works-grid{grid-template-columns:1fr 1fr}
+  .work span{font-size:.9rem}
+  .filters,.pairs{scrollbar-width:none}
+  .tag img{width:126%;max-width:none;margin-left:-13%}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);max-width:100vw}
+  .filter{white-space:nowrap}
+  .order-side{position:static}
+  #sketch-dlg>div,#work-dlg>div{grid-template-columns:minmax(0,1fr)}
+  #sketch-img{height:46svh}
+  #work-img{width:100%;height:auto;max-height:64svh}
+  .work-side{padding:20px}
+  .work-nav{padding-top:8px}
+  #work-dlg .close{background:var(--cream)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .where{grid-template-columns:150px 1fr;gap:16px}
+  #pick{grid-template-columns:64px 1fr}#pick img{width:64px;height:72px}#pick-off{grid-column:1/-1;text-align:left;min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse"><image href="img/grain.webp" width="180" height="180"/></pattern></defs></svg>
+
+<header class="top">
+  <a class="brand" href="#top">XENONFIRE</a>
+  <nav aria-label="Разделы"><a href="#yolka" data-tree>Ёлка</a><a href="#eskizy">Эскизы</a><a href="#raboty">Работы</a><a href="#kak">Как проходит</a><a href="#ksenia">О Ксении</a></nav>
+  <a class="btn" href="#zapis">Запись</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hang" aria-hidden="true"><img src="img/ink/moths.webp" width="257" height="690" alt="" ></div>
+  <div class="goblet"><img src="img/ink/goblet.webp" width="464" height="829" alt="Эскиз Ксении: кубок, полный глаз" fetchpriority="high"></div>
+  <h1>Нарисую всё, что угодно душеньке</h1>
+  <p class="lead">Ксения, художник и тату-мастер в Алматы. Графика: насекомые, цветы, глаза и немного хоррора.</p>
+  <div class="hero-btns"><a class="btn" href="#zapis">Рассказать идею</a><a class="btn line" href="#yolka" data-tree>Снять эскиз с ёлки</a><a class="btn line" href="#raboty">Работы</a></div>
+  <svg class="fire" data-fire="#e9a5bc:1.12:.35:.16,#d1658f:1:.05:.1,#24123a:.36:.6" data-tree aria-hidden="true"></svg>
+  <svg class="fire fire-after" data-fire="#e9a5bc:1.1:.35:.1,#d1658f:.95:.05" aria-hidden="true"></svg>
+</section>
+
+<section class="night" id="yolka" data-tree>
+  <div class="yolka">
+    <div>
+      <h2>Ёлка тату&#8209;мастера</h2>
+      <p class="price">15 000 ₸</p>
+      <p class="lead">Столько стоит каждый эскиз с этой ёлки в декабре и январе. Нажмите на тот, что нравится. А карточка на макушке для вашей идеи, её цену Ксения назовёт отдельно.</p>
+      <button type="button" class="btn" data-own>У меня своя идея</button>
+    </div>
+    <div class="tree">
+      <svg id="tree-fire" viewBox="0 0 1000 1230" aria-hidden="true"></svg>
+      <button type="button" class="idea-card" data-own><svg viewBox="0 0 60 44" fill="none" stroke="#c43bb0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 26C18 4 4 8 9 20C12 28 22 28 30 26C38 28 48 28 51 20C56 8 42 4 30 26M30 26V42"/></svg>твоя идея?</button>
+      <button type="button" class="tag" data-tag="stag" style="left:52%;top:22%;width:9.5%;--d:0.0s">
+      <svg class="ribbon twine" viewBox="0 0 60 64" aria-hidden="true">
+  <path d="M30 62C22 44 22 34 30 24C38 34 38 44 30 62"/>
+  <path d="M30 25C18 8 5 8 8 19C10 27 22 27 30 25C38 27 50 27 52 19C55 8 42 8 30 25M30 25L17 41M30 25L44 40"/></svg><img src="img/tag/stag.webp" width="196" height="639" alt="Жук-олень в раме" loading="lazy"></button>
+<button type="button" class="tag" data-tag="citrus" style="left:32%;top:38%;width:19%;--d:-0.9s">
+      <svg class="ribbon violet" viewBox="0 0 60 64" aria-hidden="true">
+  <path d="M30 62C22 44 22 34 30 24C38 34 38 44 30 62"/>
+  <path d="M30 25C18 8 5 8 8 19C10 27 22 27 30 25C38 27 50 27 52 19C55 8 42 8 30 25M30 25L17 41M30 25L44 40"/></svg><img src="img/tag/citrus.webp" width="437" height="503" alt="Цитрус с глазом" loading="lazy"></button>
+<button type="button" class="tag" data-tag="beetle" style="left:69%;top:36%;width:23%;--d:-1.8s">
+      <svg class="ribbon red" viewBox="0 0 60 64" aria-hidden="true">
+  <path d="M30 62C22 44 22 34 30 24C38 34 38 44 30 62"/>
+  <path d="M30 25C18 8 5 8 8 19C10 27 22 27 30 25C38 27 50 27 52 19C55 8 42 8 30 25M30 25L17 41M30 25L44 40"/></svg><img src="img/tag/beetle.webp" width="466" height="452" alt="Узорчатый жук" loading="lazy"></button>
+<button type="button" class="tag" data-tag="flytrap" style="left:51%;top:58%;width:16.5%;--d:-2.7s">
+      <svg class="ribbon twine" viewBox="0 0 60 64" aria-hidden="true">
+  <path d="M30 62C22 44 22 34 30 24C38 34 38 44 30 62"/>
+  <path d="M30 25C18 8 5 8 8 19C10 27 22 27 30 25C38 27 50 27 52 19C55 8 42 8 30 25M30 25L17 41M30 25L44 40"/></svg><img src="img/tag/flytrap.webp" width="371" height="582" alt="Глазастая мухоловка" loading="lazy"></button>
+<button type="button" class="tag" data-tag="pendant" style="left:23%;top:63%;width:12.5%;--d:-3.6s">
+      <svg class="ribbon twine" viewBox="0 0 60 64" aria-hidden="true">
+  <path d="M30 62C22 44 22 34 30 24C38 34 38 44 30 62"/>
+  <path d="M30 25C18 8 5 8 8 19C10 27 22 27 30 25C38 27 50 27 52 19C55 8 42 8 30 25M30 25L17 41M30 25L44 40"/></svg><img src="img/tag/pendant.webp" width="274" height="594" alt="Паук-подвеска" loading="lazy"></button>
+<button type="button" class="tag" data-tag="mouth" style="left:79%;top:62%;width:18.5%;--d:-4.5s">
+      <svg class="ribbon red" viewBox="0 0 60 64" aria-hidden="true">
+  <path d="M30 62C22 44 22 34 30 24C38 34 38 44 30 62"/>
+  <path d="M30 25C18 8 5 8 8 19C10 27 22 27 30 25C38 27 50 27 52 19C55 8 42 8 30 25M30 25L17 41M30 25L44 40"/></svg><img src="img/tag/mouth.webp" width="381" height="522" alt="Глаз на языке" loading="lazy"></button>
+    </div>
+  </div>
+  <svg class="fire end" data-fire="#d1658f:1:.3" aria-hidden="true"></svg>
+</section>
+
+<section class="burn grainy" id="ogon">
+  <div class="burn-in">
+    <div>
+      <h2>Сначала рисунок, потом кожа</h2>
+      <p class="lead">Эти эскизы с листов Ксении уже стали татуировками. Нажмите на лист и посмотрите, что получилось.</p>
+      <button type="button" class="btn" id="burn-btn">Поджечь рисунок</button>
+    </div>
+    <div class="stage">
+      <button type="button" id="burn" aria-label="Рисунок на бумаге. Нажмите, чтобы увидеть татуировку">
+        <img id="burn-sketch" src="img/pair/snake-dagger.webp" alt="Эскиз: змея и кинжал" width="694" height="868">
+        <svg id="burn-fire" aria-hidden="true"><path fill="#d1658f"/><path fill="url(#grain)"/></svg>
+        <img id="burn-skin" src="img/snake-dagger.webp" alt="Татуировка: змея и кинжал" width="694" height="868" style="visibility:hidden">
+      </button>
+    </div>
+    <div class="pairs"><button type="button" class="pair-tab" data-pair="0" aria-pressed="true"><img src="img/pair/snake-dagger.webp" width="694" height="868" loading="lazy" alt=""><span>Змея и кинжал</span></button><button type="button" class="pair-tab" data-pair="1" aria-pressed="false"><img src="img/pair/window.webp" width="694" height="868" loading="lazy" alt=""><span>Дракон в окне</span></button><button type="button" class="pair-tab" data-pair="2" aria-pressed="false"><img src="img/pair/moth.webp" width="694" height="868" loading="lazy" alt=""><span>Мотылёк с цветами</span></button><button type="button" class="pair-tab" data-pair="3" aria-pressed="false"><img src="img/pair/hand.webp" width="694" height="868" loading="lazy" alt=""><span>Рука и мокрица</span></button><button type="button" class="pair-tab" data-pair="4" aria-pressed="false"><img src="img/pair/dragon.webp" width="694" height="868" loading="lazy" alt=""><span>Дракон</span></button></div>
+  </div>
+</section>
+
+<section class="flash" id="eskizy">
+  <div class="flash-head"><h2>Эскизы Ксении</h2><p class="lead">Если какой-то отозвался, нажмите на него, и он попадёт в заявку.</p></div>
+  <ul><li><button type="button" class="sketch" data-sketch="goblet">
+  <img src="img/ink/goblet.webp" width="464" height="829" alt="" loading="lazy"><span>Кубок глаз</span></button></li>
+<li><button type="button" class="sketch" data-sketch="rose">
+  <img src="img/ink/rose.webp" width="421" height="571" alt="" loading="lazy"><span>Роза и змея</span></button></li>
+<li><button type="button" class="sketch" data-sketch="widow">
+  <img src="img/ink/widow.webp" width="420" height="542" alt="" loading="lazy"><span>Паучиха</span></button></li>
+<li><button type="button" class="sketch" data-sketch="poppy">
+  <img src="img/ink/poppy.webp" width="474" height="673" alt="" loading="lazy"><span>Маки-глаза</span></button></li>
+<li><button type="button" class="sketch" data-sketch="heart">
+  <img src="img/ink/heart.webp" width="375" height="378" alt="" loading="lazy"><span>Сердце в цветке</span></button></li>
+<li><button type="button" class="sketch" data-sketch="jester">
+  <img src="img/ink/jester.webp" width="389" height="447" alt="" loading="lazy"><span>Череп-шут</span></button></li>
+<li><button type="button" class="sketch" data-sketch="moths">
+  <img src="img/ink/moths.webp" width="257" height="690" alt="" loading="lazy"><span>Мотыльки на цепи</span></button></li>
+<li><button type="button" class="sketch" data-sketch="magnolia">
+  <img src="img/ink/magnolia.webp" width="440" height="732" alt="" loading="lazy"><span>Магнолии и паук</span></button></li></ul>
+</section>
+
+<section class="works" id="raboty">
+  <div class="works-head"><h2>Татуировки</h2><div class="filters" role="group" aria-label="Что показать"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Насекомые" aria-pressed="false">Насекомые</button><button type="button" class="filter" data-filter="Цветы" aria-pressed="false">Цветы</button><button type="button" class="filter" data-filter="Змеи и драконы" aria-pressed="false">Змеи и драконы</button><button type="button" class="filter" data-filter="Клинки" aria-pressed="false">Клинки</button><button type="button" class="filter" data-filter="Хоррор" aria-pressed="false">Хоррор</button></div></div>
+  <ul id="works-grid"><li class="work big" data-group="Цветы"><button type="button" data-i="0">
+      <img src="img/s/dandelion.webp" srcset="img/s/dandelion.webp 460w, img/dandelion.webp 694w" sizes="(max-width: 800px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Одуванчики-глаза, плечо">
+      <span>Одуванчики-глаза</span></button></li>
+<li class="work" data-group="Насекомые"><button type="button" data-i="1">
+      <img src="img/s/stag.webp" srcset="img/s/stag.webp 460w, img/stag.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Жук-олень, предплечье">
+      <span>Жук-олень</span></button></li>
+<li class="work" data-group="Клинки"><button type="button" data-i="2">
+      <img src="img/s/dagger-roses.webp" srcset="img/s/dagger-roses.webp 460w, img/dagger-roses.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Кинжал и розы, предплечье">
+      <span>Кинжал и розы</span></button></li>
+<li class="work" data-group="Насекомые"><button type="button" data-i="3">
+      <img src="img/s/moth-chain.webp" srcset="img/s/moth-chain.webp 460w, img/moth-chain.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Мотылёк на цепи, бедро">
+      <span>Мотылёк на цепи</span></button></li>
+<li class="work" data-group="Хоррор"><button type="button" data-i="4">
+      <img src="img/s/skull.webp" srcset="img/s/skull.webp 460w, img/skull.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Череп в короне, плечо">
+      <span>Череп в короне</span></button></li>
+<li class="work" data-group="Цветы"><button type="button" data-i="5">
+      <img src="img/s/lilies.webp" srcset="img/s/lilies.webp 460w, img/lilies.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Паучьи лилии, плечо">
+      <span>Паучьи лилии</span></button></li>
+<li class="work" data-group="Змеи и драконы"><button type="button" data-i="6">
+      <img src="img/s/snake.webp" srcset="img/s/snake.webp 460w, img/snake.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Змея, предплечье">
+      <span>Змея</span></button></li>
+<li class="work" data-group="Клинки"><button type="button" data-i="7">
+      <img src="img/s/dagger-ribbon.webp" srcset="img/s/dagger-ribbon.webp 460w, img/dagger-ribbon.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Кинжал с маком, голень">
+      <span>Кинжал с маком</span></button></li>
+<li class="work" data-group="Насекомые"><button type="button" data-i="8">
+      <img src="img/s/cage.webp" srcset="img/s/cage.webp 460w, img/cage.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Мотылёк в клетке, рука">
+      <span>Мотылёк в клетке</span></button></li>
+<li class="work" data-group="Хоррор"><button type="button" data-i="9">
+      <img src="img/s/ram.webp" srcset="img/s/ram.webp 460w, img/ram.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Череп с рогами, грудь">
+      <span>Череп с рогами</span></button></li>
+<li class="work" data-group="Змеи и драконы"><button type="button" data-i="10">
+      <img src="img/s/dragon.webp" srcset="img/s/dragon.webp 460w, img/dragon.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Дракон, голень">
+      <span>Дракон</span></button></li>
+<li class="work" data-group="Цветы"><button type="button" data-i="11">
+      <img src="img/s/roses.webp" srcset="img/s/roses.webp 460w, img/roses.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Розы, предплечье">
+      <span>Розы</span></button></li>
+<li class="work big" data-group="Змеи и драконы"><button type="button" data-i="12">
+      <img src="img/s/snakes-chest.webp" srcset="img/s/snakes-chest.webp 460w, img/snakes-chest.webp 694w" sizes="(max-width: 800px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Две змеи, ключицы">
+      <span>Две змеи</span></button></li>
+<li class="work" data-group="Насекомые"><button type="button" data-i="13">
+      <img src="img/s/eyes-sleeve.webp" srcset="img/s/eyes-sleeve.webp 460w, img/eyes-sleeve.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Глаза и бражник, рука">
+      <span>Глаза и бражник</span></button></li>
+<li class="work" data-group="Змеи и драконы"><button type="button" data-i="14">
+      <img src="img/s/window.webp" srcset="img/s/window.webp 460w, img/window.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Дракон в окне, бедро">
+      <span>Дракон в окне</span></button></li>
+<li class="work" data-group="Хоррор"><button type="button" data-i="15">
+      <img src="img/s/biomech.webp" srcset="img/s/biomech.webp 460w, img/biomech.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Биомеханика, предплечье">
+      <span>Биомеханика</span></button></li>
+<li class="work" data-group="Цветы"><button type="button" data-i="16">
+      <img src="img/s/sakura.webp" srcset="img/s/sakura.webp 460w, img/sakura.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Ветка сливы, предплечье">
+      <span>Ветка сливы</span></button></li>
+<li class="work" data-group="Клинки"><button type="button" data-i="17">
+      <img src="img/s/snake-dagger.webp" srcset="img/s/snake-dagger.webp 460w, img/snake-dagger.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Змея и кинжал, предплечье">
+      <span>Змея и кинжал</span></button></li>
+<li class="work" data-group="Насекомые"><button type="button" data-i="18">
+      <img src="img/s/moth.webp" srcset="img/s/moth.webp 460w, img/moth.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Мотылёк с цветами, плечо">
+      <span>Мотылёк с цветами</span></button></li>
+<li class="work" data-group="Хоррор"><button type="button" data-i="19">
+      <img src="img/s/hand.webp" srcset="img/s/hand.webp 460w, img/hand.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Рука и мокрица, плечо">
+      <span>Рука и мокрица</span></button></li>
+<li class="work" data-group="Змеи и драконы"><button type="button" data-i="20">
+      <img src="img/s/snake-flower.webp" srcset="img/s/snake-flower.webp 460w, img/snake-flower.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Змея на цветке, запястье">
+      <span>Змея на цветке</span></button></li>
+<li class="work" data-group="Цветы"><button type="button" data-i="21">
+      <img src="img/s/peonies.webp" srcset="img/s/peonies.webp 460w, img/peonies.webp 694w" sizes="(max-width: 800px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Пионы, предплечье">
+      <span>Пионы</span></button></li></ul>
+</section>
+
+<section class="how" id="kak">
+  <div class="how-in">
+    <h2>Как проходит запись</h2>
+    <ol class="steps"><li><h3>Идея</h3><p>Можно прийти с чётким запросом, ощущением или референсами из Pinterest, я спокойно с ними работаю. Обсуждаем, что именно вам в них откликается.</p></li><li><h3>Эскиз</h3><p>На этой основе я делаю авторский эскиз, адаптированный под тело и характер.</p></li><li><h3>Перед сеансом</h3><p>Вместе выбираем размер, место и детали. Я учитываю состояние кожи и ваши ощущения. Мне важно, чтобы вы чувствовали себя уверенно.</p></li><li><h3>Сеанс</h3><p>Работаю аккуратно, внимательно к безопасности, стерилизации и здоровью.</p></li></ol>
+    <div class="know">
+      <div><h3>Если страшно или впервые</h3><details><summary>С чего начать, если это первая тату?</summary><p>Решить, что примерно вы хотите набить. Эскизы я разрабатываю сама. Опишите идею и приложите картинки, которые вам нравятся.</p></details><details><summary>Как выбрать место?</summary><p>Скрытное, не очень или чтобы было на виду. Если это не миниатюра, композиция рисуется под конкретную часть тела, чтобы смотреться органично.</p></details><details><summary>Это больно?</summary><p>Зависит от многих факторов, один из них болевой порог.</p></details><details><summary>Что со стерильностью?</summary><p>Это самая важная часть. Место чистое, расходники одноразовые, многоразовые части очищены и упакованы в барьерную плёнку. Часть места я собираю при вас, чтобы вы убедились, что всё безопасно.</p></details></div>
+      <div class="care"><h3>Как заживает</h3><div class="care-tabs" role="group" aria-label="Способ заживления"><button type="button" class="care-tab" data-care="0" aria-pressed="true">Олдовый</button><button type="button" class="care-tab" data-care="1" aria-pressed="false">Технологичный</button></div><p data-care-text="0">Дома нежно моете тату антибактериальным мылом, мажете кремом с пантенолом и закрываете одноразовой пелёнкой. Повторяете каждые 4 часа. Обычно неделя или больше, большие работы могут заживать месяц.</p><p data-care-text="1" hidden>После сеанса я клею заживляющую плёнку, и на 4 дня о тату можно забыть. Потом плёнку снимаете, растягивая, и не меньше недели мажете кремом с пантенолом. Жидкость с чернилами под плёнкой это нормально. Не подходит для больших работ с плотным закрасом и тату с обезболиванием.</p><p class="no">Душ можно и нужно. Нельзя алкоголь за день до и после сеанса, бассейн, баню и сауну. Какой способ подойдёт вам, подскажет Ксения.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about night" id="ksenia">
+  <div class="about-in">
+    <div><img src="img/s/sign.webp" srcset="img/s/sign.webp 460w, img/sign.webp 694w" sizes="(max-width: 800px) 92vw, 38vw" width="460" height="575" loading="lazy" alt="Ксения с плакатом «Don’t be sad, get a tattoo»"></div>
+    <div>
+      <h2>Ксения, она же Xenonfire</h2>
+      <p class="lead">Профессиональный художник. Рисует не только на коже: на столе у неё и акварель, и линеры, и бумажные эскизы.</p>
+      <p class="lead">Сделает проект по вашему запросу и с удовольствием ответит на все вопросы.</p>
+      <div class="duo"><img src="img/s/portrait.webp" srcset="img/s/portrait.webp 460w, img/portrait.webp 694w" sizes="(max-width: 800px) 45vw, 22vw" width="460" height="575" loading="lazy" alt="Ксения"><img src="img/s/watercolor.webp" srcset="img/s/watercolor.webp 460w, img/watercolor.webp 694w" sizes="(max-width: 800px) 45vw, 22vw" width="460" height="575" loading="lazy" alt="Ксения рисует зимний пейзаж чёрной акварелью"></div>
+    </div>
+  </div>
+  <svg class="fire hero-h" style="height:clamp(130px,21vh,220px)" data-fire="#8f2f62:1.1:.2:.1,#d1658f:.9:.7" aria-hidden="true"></svg>
+</section>
+
+<section class="order grainy" id="zapis">
+  <div class="order-in">
+    <div class="order-side">
+      <h2>Рассказать Ксении</h2>
+      <p class="lead">Заполните, что знаете. Сайт соберёт сообщение, и вы отправите его сами.</p>
+      <img src="img/s/idea.webp" srcset="img/s/idea.webp 460w, img/idea.webp 694w" sizes="(max-width: 800px) 92vw, 38vw" width="460" height="575" loading="lazy" alt="Ксения держит карточку «твоя идея?»">
+    </div>
+    <form id="order" novalidate>
+      <div id="pick" hidden><img id="pick-img" alt=""><div><b id="pick-name"></b><span id="pick-note"></span></div><button type="button" id="pick-off">Убрать</button></div>
+      <div><label class="f-label" for="idea" id="idea-label">Твоя идея?</label><textarea id="idea" placeholder="Например: мотылёк с глазами на крыльях"></textarea></div>
+      <div class="where">
+        <svg class="cookie" viewBox="0 0 240 430" role="group" aria-label="Выберите место на теле">
+  <g class="cookie-paper"><line x1="114" y1="106" x2="126" y2="106" stroke-width="22"/><line x1="104" y1="146" x2="136" y2="146" stroke-width="46"/><line x1="107" y1="206" x2="133" y2="206" stroke-width="50"/><line x1="70" y1="143" x2="49" y2="180" stroke-width="29"/><line x1="170" y1="143" x2="191" y2="180" stroke-width="29"/><line x1="40" y1="206" x2="28" y2="240" stroke-width="25"/><line x1="200" y1="206" x2="212" y2="240" stroke-width="25"/><line x1="20" y1="266" x2="18" y2="270" stroke-width="25"/><line x1="220" y1="266" x2="222" y2="270" stroke-width="25"/><line x1="99" y1="258" x2="93" y2="303" stroke-width="34"/><line x1="141" y1="258" x2="147" y2="303" stroke-width="34"/><line x1="89" y1="336" x2="86" y2="370" stroke-width="28"/><line x1="151" y1="336" x2="154" y2="370" stroke-width="28"/><line x1="84" y1="399" x2="74" y2="401" stroke-width="23"/><line x1="156" y1="399" x2="166" y2="401" stroke-width="23"/><circle cx="120" cy="62" r="17" stroke-width="38"/></g>
+  <g class="cookie-face"><circle class="ball" cx="120" cy="60" r="33"/><path class="vein" d="M90 50l8 5-2 6 7 2M149 72l-7-3-1-7M128 90l-2-8 4-5"/><circle class="iris" cx="120" cy="60" r="16"/><circle class="pupil" cx="120" cy="60" r="8"/><circle class="shine" cx="125" cy="55" r="3.4"/></g>
+  <g class="zone" data-zone="шея" role="button" tabindex="0" aria-pressed="false" aria-label="шея"><title>шея</title><line x1="114" y1="106" x2="126" y2="106" stroke-width="22"/></g>
+  <g class="zone" data-zone="грудь" role="button" tabindex="0" aria-pressed="false" aria-label="грудь"><title>грудь</title><line x1="104" y1="146" x2="136" y2="146" stroke-width="46"/></g>
+  <g class="zone" data-zone="рёбра и живот" role="button" tabindex="0" aria-pressed="false" aria-label="рёбра и живот"><title>рёбра и живот</title><line x1="107" y1="206" x2="133" y2="206" stroke-width="50"/></g>
+  <g class="zone" data-zone="плечо" role="button" tabindex="0" aria-pressed="false" aria-label="плечо"><title>плечо</title><line x1="70" y1="143" x2="49" y2="180" stroke-width="29"/><line x1="170" y1="143" x2="191" y2="180" stroke-width="29"/></g>
+  <g class="zone" data-zone="предплечье" role="button" tabindex="0" aria-pressed="false" aria-label="предплечье"><title>предплечье</title><line x1="40" y1="206" x2="28" y2="240" stroke-width="25"/><line x1="200" y1="206" x2="212" y2="240" stroke-width="25"/></g>
+  <g class="zone" data-zone="кисть" role="button" tabindex="0" aria-pressed="false" aria-label="кисть"><title>кисть</title><line x1="20" y1="266" x2="18" y2="270" stroke-width="25"/><line x1="220" y1="266" x2="222" y2="270" stroke-width="25"/></g>
+  <g class="zone" data-zone="бедро" role="button" tabindex="0" aria-pressed="false" aria-label="бедро"><title>бедро</title><line x1="99" y1="258" x2="93" y2="303" stroke-width="34"/><line x1="141" y1="258" x2="147" y2="303" stroke-width="34"/></g>
+  <g class="zone" data-zone="голень" role="button" tabindex="0" aria-pressed="false" aria-label="голень"><title>голень</title><line x1="89" y1="336" x2="86" y2="370" stroke-width="28"/><line x1="151" y1="336" x2="154" y2="370" stroke-width="28"/></g>
+  <g class="zone" data-zone="стопа" role="button" tabindex="0" aria-pressed="false" aria-label="стопа"><title>стопа</title><line x1="84" y1="399" x2="74" y2="401" stroke-width="23"/><line x1="156" y1="399" x2="166" y2="401" stroke-width="23"/></g>
+</svg>
+        <div><span class="f-label">Где будет тату</span><p>Нажмите на фигурку. Можно выбрать несколько мест.</p><button type="button" class="chip" data-zone="спина" aria-pressed="false">спина</button><p style="margin-top:14px" aria-live="polite">Место: <b id="zone-text">пока не выбрано</b></p></div>
+      </div>
+      <div class="size-row">
+        <div><label class="f-label" for="size" style="margin:0">Размер</label><input type="range" id="size" min="0" max="3" step="1" value="1"><output id="size-text" for="size"></output></div>
+        <div id="size-fire" aria-hidden="true"><svg viewBox="0 0 70 84"><path fill="#d1658f" d="M36 0C42 20 62 30 62 56C62 74 50 84 35 84C19 84 8 73 8 57C8 44 15 38 16 24C23 29 26 36 26 43C33 32 38 18 36 0Z"/><path fill="#f8e8c7" d="M37 40C39 52 49 55 49 67C49 76 43 80 35 80C27 80 21 75 21 67C21 60 25 57 26 51C29 53 31 56 31 60C35 54 38 48 37 40Z"/></svg></div>
+      </div>
+      <div class="checks"><label><input type="checkbox" id="first">Это моя первая тату</label><label><input type="checkbox" id="cover">Нужно перекрыть старую</label></div>
+      <div><label class="f-label" for="name">Как вас зовут</label><input type="text" id="name" autocomplete="given-name" required></div>
+      <div><span class="f-label">Сообщение</span><p id="msg"></p></div>
+      <div>
+        <div class="send"><button type="submit" class="btn">Отправить в WhatsApp</button><button type="button" class="btn line" id="to-direct">Скопировать и открыть директ</button></div>
+        <p id="status" role="status" style="margin-top:12px"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><a class="brand" href="#top">XENONFIRE</a><span>Тату в Алматы</span><a href="https://wa.me/77778824683">WhatsApp</a><a href="https://www.instagram.com/xenonfire.tattoo">Instagram</a></footer>
+
+<dialog id="sketch-dlg" aria-labelledby="sketch-name"><button type="button" class="close" aria-label="Закрыть">×</button><div><img id="sketch-img" alt=""><div><h3 id="sketch-name"></h3><p id="sketch-note"></p><button type="button" class="btn" id="sketch-take"></button></div></div></dialog>
+<dialog id="work-dlg" aria-labelledby="work-name"><button type="button" class="close" aria-label="Закрыть">×</button><div><img id="work-img" alt=""><div class="work-side"><h3 id="work-name"></h3><p id="work-zone"></p><p id="work-note"></p><button type="button" class="btn line" id="work-like">Хочу похожее</button><div class="work-nav"><button type="button" id="work-prev" aria-label="Предыдущая">←</button><button type="button" id="work-next" aria-label="Следующая">→</button><span id="work-count"></span></div></div></div></dialog>
+
+<script type="application/json" id="data">{"title":"Xenonfire. Ксения, тату-мастер в Алматы","description":"Авторские эскизы и татуировки в стиле графика. Ксения, художник и тату-мастер в Алматы.","instagram":"https://www.instagram.com/xenonfire.tattoo","direct":"https://ig.me/m/xenonfire.tattoo","whatsapp":"77778824683","treeUntil":"2027-01-31","treePrice":"15 000 ₸","tree":[{"id":"stag","name":"Жук-олень в раме","x":52,"y":22,"w":9.5,"ribbon":"twine"},{"id":"citrus","name":"Цитрус с глазом","x":32,"y":38,"w":19,"ribbon":"violet"},{"id":"beetle","name":"Узорчатый жук","x":69,"y":36,"w":23,"ribbon":"red"},{"id":"flytrap","name":"Глазастая мухоловка","x":51,"y":58,"w":16.5,"ribbon":"twine"},{"id":"pendant","name":"Паук-подвеска","x":23,"y":63,"w":12.5,"ribbon":"twine"},{"id":"mouth","name":"Глаз на языке","x":79,"y":62,"w":18.5,"ribbon":"red"}],"pairs":[{"id":"snake-dagger","name":"Змея и кинжал"},{"id":"window","name":"Дракон в окне"},{"id":"moth","name":"Мотылёк с цветами"},{"id":"hand","name":"Рука и мокрица"},{"id":"dragon","name":"Дракон"}],"sketches":[{"id":"goblet","name":"Кубок глаз"},{"id":"rose","name":"Роза и змея"},{"id":"widow","name":"Паучиха"},{"id":"poppy","name":"Маки-глаза"},{"id":"heart","name":"Сердце в цветке"},{"id":"jester","name":"Череп-шут"},{"id":"moths","name":"Мотыльки на цепи"},{"id":"magnolia","name":"Магнолии и паук"}],"filters":["Насекомые","Цветы","Змеи и драконы","Клинки","Хоррор"],"works":[{"img":"dandelion","name":"Одуванчики-глаза","zone":"плечо","group":"Цветы","big":true},{"img":"stag","name":"Жук-олень","zone":"предплечье","group":"Насекомые","note":"Набит сразу машинкой, без предварительного рисунка на коже."},{"img":"dagger-roses","name":"Кинжал и розы","zone":"предплечье","group":"Клинки"},{"img":"moth-chain","name":"Мотылёк на цепи","zone":"бедро","group":"Насекомые"},{"img":"skull","name":"Череп в короне","zone":"плечо","group":"Хоррор"},{"img":"lilies","name":"Паучьи лилии","zone":"плечо","group":"Цветы"},{"img":"snake","name":"Змея","zone":"предплечье","group":"Змеи и драконы"},{"img":"dagger-ribbon","name":"Кинжал с маком","zone":"голень","group":"Клинки"},{"img":"cage","name":"Мотылёк в клетке","zone":"рука","group":"Насекомые"},{"img":"ram","name":"Череп с рогами","zone":"грудь","group":"Хоррор","note":"Большой проект, снят в процессе работы."},{"img":"dragon","name":"Дракон","zone":"голень","group":"Змеи и драконы"},{"img":"roses","name":"Розы","zone":"предплечье","group":"Цветы"},{"img":"snakes-chest","name":"Две змеи","zone":"ключицы","group":"Змеи и драконы","big":true},{"img":"eyes-sleeve","name":"Глаза и бражник","zone":"рука","group":"Насекомые"},{"img":"window","name":"Дракон в окне","zone":"бедро","group":"Змеи и драконы"},{"img":"biomech","name":"Биомеханика","zone":"предплечье","group":"Хоррор"},{"img":"sakura","name":"Ветка сливы","zone":"предплечье","group":"Цветы"},{"img":"snake-dagger","name":"Змея и кинжал","zone":"предплечье","group":"Клинки"},{"img":"moth","name":"Мотылёк с цветами","zone":"плечо","group":"Насекомые"},{"img":"hand","name":"Рука и мокрица","zone":"плечо","group":"Хоррор"},{"img":"snake-flower","name":"Змея на цветке","zone":"запястье","group":"Змеи и драконы"},{"img":"peonies","name":"Пионы","zone":"предплечье","group":"Цветы"}],"steps":[{"name":"Идея","text":"Можно прийти с чётким запросом, ощущением или референсами из Pinterest, я спокойно с ними работаю. Обсуждаем, что именно вам в них откликается."},{"name":"Эскиз","text":"На этой основе я делаю авторский эскиз, адаптированный под тело и характер."},{"name":"Перед сеансом","text":"Вместе выбираем размер, место и детали. Я учитываю состояние кожи и ваши ощущения. Мне важно, чтобы вы чувствовали себя уверенно."},{"name":"Сеанс","text":"Работаю аккуратно, внимательно к безопасности, стерилизации и здоровью."}],"first":[{"q":"С чего начать, если это первая тату?","a":"Решить, что примерно вы хотите набить. Эскизы я разрабатываю сама. Опишите идею и приложите картинки, которые вам нравятся."},{"q":"Как выбрать место?","a":"Скрытное, не очень или чтобы было на виду. Если это не миниатюра, композиция рисуется под конкретную часть тела, чтобы смотреться органично."},{"q":"Это больно?","a":"Зависит от многих факторов, один из них болевой порог."},{"q":"Что со стерильностью?","a":"Это самая важная часть. Место чистое, расходники одноразовые, многоразовые части очищены и упакованы в барьерную плёнку. Часть места я собираю при вас, чтобы вы убедились, что всё безопасно."}],"care":[{"name":"Олдовый","text":"Дома нежно моете тату антибактериальным мылом, мажете кремом с пантенолом и закрываете одноразовой пелёнкой. Повторяете каждые 4 часа. Обычно неделя или больше, большие работы могут заживать месяц."},{"name":"Технологичный","text":"После сеанса я клею заживляющую плёнку, и на 4 дня о тату можно забыть. Потом плёнку снимаете, растягивая, и не меньше недели мажете кремом с пантенолом. Жидкость с чернилами под плёнкой это нормально. Не подходит для больших работ с плотным закрасом и тату с обезболиванием."}],"sizes":["совсем маленькая","с ладонь","больше ладони","рукав или большой проект"]}</script>
+<script src="app.js"></script>
+</body>
+</html>
