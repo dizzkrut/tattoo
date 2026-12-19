@@ -10,9 +10,20 @@
   const goTo = (id) => $(id).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
 
   /* ---------- Две лисы: на первом экране и в подвале ---------- */
-  const fox = new Fox($('#fox'), { cx: .69, cy: .5, lines: true, radius: (w, h) => w <= 760 ? Math.min(w * .185, h * .105) : Math.min(w * .105, h * .155) });
-  const place = () => { fox.opts.cx = narrow() ? .5 : .69; fox.opts.cy = narrow() ? .36 : .5; fox.resize(); fox.draw(); };
+  // На телефоне лиса занимает место между шапкой и текстом, поэтому не перекрывает надписи на любом экране
+  const HEAD = 70; // высота шапки
+  const room = () => $('#gaze-copy').offsetTop - HEAD - 14;
+  const foxSize = (w, h) => w <= 760 ? Math.max(34, Math.min(w * .185, room() / 3.05)) : Math.min(w * .105, h * .155);
+  const fox = new Fox($('#fox'), { cx: .69, cy: .5, lines: true, radius: foxSize });
+  const place = () => {
+    fox.opts.cx = narrow() ? .5 : .69;
+    // у морды от центра вверх 1,7 радиуса (уши), вниз 1,35 (подбородок)
+    const H = $('#fox').clientHeight, R = foxSize(innerWidth, H);
+    fox.opts.cy = narrow() ? (HEAD + (room() - R * 3.05) / 2 + R * 1.7) / H : .5;
+    fox.resize(); fox.draw();
+  };
   place(); addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place); // после загрузки шрифтов высота текста меняется
   const den = new Fox($('#fox2'), { cx: .5, cy: .54, lines: true, ghosts: true, tails: 1, radius: (w, h) => Math.min(w * .15, h * .135) });
 
   /* ---------- Девять хвостов ---------- */

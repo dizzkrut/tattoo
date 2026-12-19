@@ -69,7 +69,7 @@ section { position: relative; }
 .gaze canvas { touch-action: pan-y; }
 .gaze-copy { position: absolute; left: var(--pad); bottom: clamp(26px, 6vh, 64px); max-width: min(900px, 92vw); pointer-events: none; }
 .gaze-copy a { pointer-events: auto; }
-.who { font-weight: 800; font-size: clamp(16px, 1.4vw, 20px); margin-bottom: 14px; }
+.who { width: fit-content; font-weight: 800; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.3; margin-bottom: 14px; background: var(--ink); color: #fff; padding: 7px 22px 8px 16px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
 h1 { font-size: clamp(46px, 8.9vw, 160px); line-height: .98; color: #fff; -webkit-text-stroke: clamp(10px, 1.1vw, 18px) var(--ink); paint-order: stroke fill; letter-spacing: .01em; }
 h1 .ln { display: block; width: max-content; }
 h1 .shift { margin-left: .5em; }
@@ -283,7 +283,8 @@ dialog::backdrop { background: rgba(12, 10, 16, .88); }
   .count { height: 46px; padding: 0 18px 0 14px; } .count svg { width: 34px; }
   .gaze { height: 220vh; }
   .peek { display: none; }
-  .gaze-copy { bottom: 24px; }
+  .gaze-copy { bottom: 24px; right: var(--pad); } .who { font-size: 15px; margin-bottom: 10px; }
+  .gaze-act { flex-wrap: nowrap; margin-top: 18px; } .gaze-act .btn { flex: 1 1 auto; padding: 8px 14px; font-size: 15px; white-space: nowrap; }
   h1 { font-size: clamp(46px, 16.4vw, 100px); } h1 .shift { margin-left: .16em; }
   .lab-head, .order-grid, .about-grid, .memo-grid { grid-template-columns: minmax(0, 1fr); }
   .sheet { margin: 0 12px; height: 60vh; height: 60svh; } .mood { left: 18px; max-width: 80%; }
@@ -490,9 +491,9 @@ dialog::backdrop { background: rgba(12, 10, 16, .88); }
 <div class="flash" id="flash" aria-hidden="true"></div>
 <div class="sfx" id="sfx" role="status"></div>
 <script id="site" type="application/json">{"works":[{"img":"phoenix","name":"Обновка на колене","groups":["Неотрайбл","Цвет"],"quote":"Сделали обновку для тату и пирсинг мастера. Работа получилась шикарная, я прям довольна"},{"img":"eva","name":"Евангелион","groups":["Графика"],"quote":"Шикарнейшая работа по аниме Евангелион"},{"img":"pochita","name":"Почита","groups":["Цвет"],"quote":"Милашный персонаж, отрисован индивидуально для коллеги"},{"img":"neck","name":"Шея поверх старых тату","groups":["Перекрытия","Графика"],"quote":"Полностью зажившая татуировка, полтора года. Фото без фильтров"},{"img":"nezuko","name":"Незуко","groups":["Цвет"]},{"img":"leg","name":"Неотрайбл на голени","groups":["Неотрайбл"]},{"img":"sword","name":"Меч и полумесяц","groups":["Графика","Цвет"],"quote":"Тонкие линии, острый смысл. Чёрный и красный — классика, проверенная временем"},{"img":"ant","name":"Муравей","groups":["Неотрайбл"]},{"img":"team","name":"Какаши и команда","groups":["Цвет"]},{"img":"eyes","name":"Глаза","groups":["Перекрытия","Графика"],"quote":"Дополнили старую работу новыми элементами. Работа выстроена под форму руки — чтобы тату жила в движении"},{"img":"cicada","name":"Механическая цикада","groups":["Графика"]},{"img":"ramen","name":"Рамен","groups":["Цвет"]},{"img":"torso","name":"Неотрайбл на рёбрах","groups":["Неотрайбл"]},{"img":"owl","name":"Филин","groups":["Цвет"]},{"img":"beast","name":"Многоглазый зверь","groups":["Графика"]},{"img":"flame","name":"Псидак в огне","groups":["Цвет"]},{"img":"chain","name":"Кинжал и завитки","groups":["Неотрайбл","Графика"]},{"img":"icarus","name":"Падение Икара","groups":["Графика"]},{"img":"monstera","name":"Монстера","groups":["Цвет"]},{"img":"hand","name":"Чёрная кисть","groups":["Неотрайбл"]},{"img":"knife","name":"Нож и эскиз к нему","groups":["Графика"]}],"sketches":[{"img":"e-rabbit","name":"Змея с кроликом","text":"«Классика», говорит Лисия. Карандаш, чёрный и красный."},{"img":"e-reze","name":"Девушка с ромашкой","text":"Плотная графика и сиреневые акценты."},{"img":"e-kirari","name":"Кирари Момобами","text":"«Безумный азарт» в неотрайбл-раме."},{"img":"e-legs","name":"Парный неотрайбл","text":"Зеркальная пара на ноги, сразу с примером расположения."},{"img":"e-kitsune","name":"Кицунэ","text":"«Отлично подойдёт к вашему телу, очень хочется реализовать»."},{"img":"e-yumeko","name":"Юмэко Джабами","text":"«Безумный азарт»: карты, кости и красные глаза."},{"img":"e-rem","name":"Рем с цепью","text":"Размер и детали можно мягко скорректировать под твой запрос."},{"img":"e-rat","name":"Змея с крысой","text":"«Затянуло меня немного не туда», призналась Лисия."},{"img":"","name":"Твой эскиз","text":"Нужной карты в веере нет? «Отрисую для тебя индивидуальный эскиз»."}],"tails":[{"id":"come","name":"Зайти в нору","hint":"Уже здесь"},{"id":"pet","name":"Погладить лису","hint":"Нажми на морду на первом экране"},{"id":"draw","name":"Нарисовать энергию","hint":"Проведи линию на чёрном листе"},{"id":"look","name":"Рассмотреть работу вблизи","hint":"Открой любую тату"},{"id":"filter","name":"Выбрать направление","hint":"Кнопки над работами"},{"id":"card","name":"Вытянуть карту","hint":"Веер эскизов"},{"id":"memo","name":"Дочитать памятку","hint":"Четыре карточки про сеанс"},{"id":"hen","name":"Поймать курицу","hint":"Бегает под портретом Лисии"},{"id":"order","name":"Собрать заявку","hint":"Форма внизу страницы"}],"direct":"https://ig.me/m/tami_tyan"}</script>
-<script src="kern.js?v=mxu56b6p" defer></script>
-<script src="fox.js?v=mxu56b6p" defer></script>
-<script src="energy.js?v=mxu56b6p" defer></script>
-<script src="app.js?v=mxu56b6p" defer></script>
+<script src="kern.js?v=mxu5q4e3" defer></script>
+<script src="fox.js?v=mxu5q4e3" defer></script>
+<script src="energy.js?v=mxu5q4e3" defer></script>
+<script src="app.js?v=mxu5q4e3" defer></script>
 </body>
 </html>
