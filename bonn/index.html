@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BONN | Никита, тату-мастер в Астане</title>
+<meta name="description" content="Абстракции, киберсигилл и уникальные проекты. Никита, Астана. Запись в Telegram и директ.">
+<meta name="theme-color" content="#d4d4d4">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;700&family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Бумага, серые буквы, тушь и красный взяты с постеров Никиты */
+:root {
+  --paper: #d4d4d4; --letter: #b4b4b4; --ink: #0b0b0b; --red: #f00f0f; --dark: #202020; --ash: #a9a9a9;
+  --pad: clamp(18px, 4vw, 64px);
+  --head: "Fira Sans Condensed", "Arial Narrow", sans-serif;
+  --text: "Fira Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background-color: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--text); overflow-x: hidden; }
+img, svg, canvas { display: block; }
+img { width: 100%; height: auto; }
+ul, ol { list-style: none; padding: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; padding: 0; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+section { position: relative; padding: clamp(72px, 10vw, 150px) var(--pad); scroll-margin-top: 40px; }
+
+/* Зерно бумаги: только на сером фоне, фото и текст остаются чистыми */
+body, .draw { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 -.06'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .95; text-wrap: balance; }
+h2 { font-size: clamp(40px, 6.6vw, 104px); letter-spacing: -.01em; }
+h3 { font-size: 24px; line-height: 1.1; }
+.lead { max-width: 34em; font-size: clamp(17px, 1.4vw, 21px); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 28px; font: 700 18px/1.1 var(--head); text-transform: uppercase; text-decoration: none; background: var(--ink); color: #fff; border: 2px solid var(--ink); text-align: center; }
+.btn.line { background: transparent; color: var(--ink); }
+.btn.light { background: #fff; border-color: #fff; color: var(--ink); }
+@media (hover: hover) {
+  .btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn.line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+}
+
+/* ---------- Лицо ---------- */
+.face { overflow: visible; }
+.iris { transition: transform .14s ease-out; }
+.lid { transform: translateY(-104px); transition: transform .13s ease-in; }
+.face.sleepy .lid { transform: translateY(-60px); transition-duration: .9s; }
+.face.shut .lid { transform: translateY(-32px); transition-duration: .09s; }
+
+/* ---------- Шапка ---------- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); padding: 10px var(--pad); }
+.bar.solid { background: var(--paper); }
+.bar .face { width: 40px; height: 46px; }
+.bar:not(.solid) .face { display: none; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 46px; font: 700 26px/1 var(--head); text-decoration: none; margin-right: auto; }
+.bar nav { display: flex; gap: clamp(14px, 2.2vw, 32px); }
+.bar nav a { font: 500 18px/1 var(--head); text-decoration: none; padding: 12px 0; }
+.bar .btn { min-height: 44px; padding: 8px 20px; font-size: 17px; }
+@media (hover: hover) { .bar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } }
+
+/* ---------- Первый экран: постер ---------- */
+.hero { min-height: 100vh; min-height: 100svh; padding-top: 90px; padding-bottom: clamp(28px, 4vw, 56px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+.bonn { position: absolute; z-index: -2; top: 0; right: 6vw; height: 100%; width: min(41vh, 40vw); fill: var(--letter); }
+.hero .face { position: absolute; z-index: -1; right: calc(6vw + min(41vh, 40vw) / 2); top: 47%; width: min(58vh, 40vw); transform: translate(50%, -50%); }
+#ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero-text { position: relative; z-index: 1; max-width: 56vw; }
+h1 { font-size: clamp(64px, 11.6vw, 208px); line-height: .84; letter-spacing: -.025em; margin: 0 0 clamp(20px, 2.4vw, 36px) -.04em; }
+.hero-text .lead { max-width: 27em; margin-bottom: 26px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Работы: фото открываются, как глаза ---------- */
+.night { background: var(--dark); color: #f1f1f1; }
+.works-head { display: grid; gap: 28px; margin-bottom: 44px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.filter { font: 500 22px/1 var(--head); padding: 12px 0; color: var(--ash); border-bottom: 3px solid transparent; }
+.filter sup { font-size: 13px; margin-left: 4px; line-height: 0; }
+.filter[aria-pressed=true] { color: #fff; border-color: var(--red); }
+@media (hover: hover) { .filter:hover { color: #fff; } }
+.works { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 28px 16px; }
+.work { min-width: 0; }
+.work-btn { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; }
+.eye { display: block; position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; background: #2c2c2c; }
+.eye img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.works:not(.filtered) .big { grid-column: span 2; grid-row: span 2; }
+.works:not(.filtered) .big .eye { aspect-ratio: auto; flex: 1; }
+.js .eye { clip-path: ellipse(50% .5% at 50% 50%); transition: clip-path .95s cubic-bezier(.7, 0, .15, 1); }
+.js .open .eye { clip-path: ellipse(76% 76% at 50% 50%); }
+.work-cap { display: flex; justify-content: space-between; gap: 10px; padding-top: 9px; font: 500 18px/1.2 var(--head); }
+.work-cap b { font-weight: 500; } .work-cap i { font-style: normal; color: var(--ash); }
+@media (hover: hover) { .work-btn:hover b { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+
+/* ---------- Просмотр работы ---------- */
+#viewer { width: 100%; max-width: none; height: 100%; max-height: none; border: 0; padding: 0; background: var(--dark); color: #f1f1f1; }
+#viewer[open] { display: grid; grid-template-columns: minmax(0, auto) minmax(280px, 1fr); }
+#viewer img { height: 100vh; height: 100dvh; width: auto; max-width: 64vw; object-fit: cover; }
+.v-info { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; justify-content: flex-end; padding: var(--pad); }
+.v-info h2 { font-size: clamp(34px, 4.4vw, 72px); overflow-wrap: anywhere; }
+#v-meta { color: var(--ash); }
+#v-note { font-size: 20px; max-width: 24em; }
+.v-nav { display: flex; gap: 10px; }
+.sq { width: 54px; height: 54px; flex: none; border: 2px solid currentColor; display: grid; place-items: center; }
+.sq svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+#v-close { position: absolute; top: 16px; right: 16px; background: var(--dark); }
+@media (hover: hover) { .sq:hover, #v-close:hover { background: var(--red); border-color: var(--red); color: #fff; } }
+
+/* ---------- Проект на руку ---------- */
+.arm h2 { max-width: 10em; margin-bottom: 22px; }
+.arm-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; }
+.arm-row figcaption { padding-top: 12px; }
+.arm-row figcaption b { display: block; font: 700 24px/1.1 var(--head); text-transform: uppercase; margin-bottom: 6px; }
+.not-yet { aspect-ratio: 4/5; background: var(--letter); display: grid; place-items: center; }
+.not-yet svg { width: 62%; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+
+/* ---------- Эскизы ---------- */
+.sketches { background: #fff; padding-right: 0; }
+.sk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; padding-right: var(--pad); margin-bottom: 40px; }
+.sk-head .lead { margin-top: 20px; }
+.rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--pad) 18px 0; scrollbar-color: var(--ink) #e5e5e5; scrollbar-width: thin; }
+.poster { flex: 0 0 clamp(236px, 23vw, 330px); scroll-snap-align: start; }
+.poster-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 4px 4px; }
+.take { border: 2px solid var(--ink); min-height: 46px; padding: 8px 18px; font: 700 17px/1 var(--head); text-transform: uppercase; }
+.take[aria-pressed=true] { background: var(--ink); color: #fff; }
+@media (hover: hover) { .take:hover { background: var(--red); border-color: var(--red); color: #fff; } }
+
+/* ---------- Как рождается эскиз и холст ---------- */
+.born { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 100px); align-items: center; }
+.born ol { display: grid; gap: 26px; margin: 34px 0; }
+.born li p { margin-top: 6px; max-width: 30em; }
+.hours { font: 700 clamp(30px, 3.4vw, 52px)/1 var(--head); }
+.draw { background-color: var(--letter); }
+.draw-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26em); gap: 20px 40px; align-items: end; margin-bottom: 30px; }
+#pad { width: 100%; height: clamp(380px, 68vh, 720px); background: #fff; touch-action: none; cursor: crosshair; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.tool { min-height: 48px; padding: 8px 18px; border: 2px solid var(--ink); font: 700 17px/1 var(--head); display: inline-flex; align-items: center; gap: 10px; }
+.dot { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); }
+.dot.red { background: var(--red); }
+.tool[aria-pressed=true] { background: #fff; }
+.tool.act { border-color: transparent; text-decoration: underline; text-underline-offset: 5px; padding: 8px 10px; }
+.tool:disabled { opacity: .5; cursor: default; }
+
+/* ---------- О мастере ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 100px); align-items: end; }
+.about .side { display: grid; gap: 28px; justify-items: start; }
+.at-work { width: min(100%, 320px); }
+blockquote { font: 500 clamp(22px, 2.2vw, 32px)/1.3 var(--head); max-width: 24em; }
+
+/* ---------- Запись ---------- */
+.order h2 { margin-bottom: 20px; }
+#order { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(28px, 5vw, 80px); margin-top: 48px; align-items: start; }
+.fields { display: grid; gap: 34px; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend, .label { display: block; font: 700 22px/1.15 var(--head); margin-bottom: 14px; padding: 0; }
+.label small { font: 400 16px var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; inset: 0; }
+.chip span { display: flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 2px solid var(--ink); font: 500 18px/1.1 var(--head); }
+.chip input:checked + span, .zone[aria-pressed=true] span { background: var(--ink); color: #fff; }
+.chip input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (hover: hover) { .chip:hover span { box-shadow: inset 0 -4px 0 var(--red); } }
+input[type=text], textarea { width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: 0; padding: 14px 16px; font-size: 18px; }
+textarea { min-height: 110px; resize: vertical; }
+.picked { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.picked img { width: 66px; }
+.picked button { text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+.letter { background: #fff; padding: clamp(20px, 2.4vw, 34px); display: grid; gap: 18px; position: sticky; top: 90px; }
+.letter .label { margin: 0; }
+#msg { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 8em; }
+.letter .btn { width: 100%; }
+#status { min-height: 1.5em; }
+#status.err { color: #b00000; font-weight: 500; }
+
+/* ---------- Подвал ---------- */
+footer { position: relative; overflow: hidden; background: var(--ink); color: #f1f1f1; padding: clamp(60px, 8vw, 110px) var(--pad) 40px; display: grid; grid-template-columns: auto 1fr; gap: 40px clamp(30px, 6vw, 100px); align-items: end; }
+footer .face { width: clamp(130px, 17vw, 250px); }
+footer p { font: 700 clamp(34px, 5.4vw, 84px)/.95 var(--head); text-transform: uppercase; margin-bottom: 24px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.links > * { padding: 10px 0; text-underline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .bar nav { display: none; }
+  .born, .about, #order, .draw-top { grid-template-columns: minmax(0, 1fr); }
+  .letter { position: static; }
+  .works:not(.filtered) .big { grid-row: auto; }
+  .works:not(.filtered) .big .eye { aspect-ratio: 4/5; flex: none; }
+  .works { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+  #viewer[open] { grid-template-columns: minmax(0, 1fr); align-content: start; overflow-y: auto; }
+  #viewer img { width: 100%; max-width: none; height: auto; max-height: 62vh; aspect-ratio: 4/5; object-fit: contain; background: #161616; }
+  .v-info { padding: 20px var(--pad) 30px; gap: 14px; }
+}
+@media (max-width: 700px) {
+  .hero { padding-bottom: 26px; }
+  .bonn { right: 50%; transform: translateX(50%); width: 74vw; }
+  .hero .face { right: 50%; top: 33%; width: min(66vw, 38vh); }
+  .hero-text { max-width: none; width: 100%; }
+  h1 { font-size: 18vw; margin-bottom: 14px; }
+  .hero-text .lead { margin-bottom: 18px; }
+  .hero .btn { flex: 1; padding: 12px 10px; }
+  .work-cap { display: block; } .work-cap i { display: block; font-size: 16px; }
+  .arm-row { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .not-yet { aspect-ratio: 4/3; }
+  .sk-head .v-nav { display: none; }
+  .poster { flex-basis: 70vw; }
+  #pad { height: 420px; }
+  footer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .eye { clip-path: none; transition: none; }
+  .iris, .lid { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="BONN, в начало"><svg class="face" id="face-head" viewBox="165 130 590 670" aria-hidden="true">
+  <defs><clipPath id="head-eye0"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z"/></clipPath><clipPath id="head-eye1"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z"/></clipPath></defs>
+  <ellipse cx="472" cy="462" rx="250" ry="306" fill="#fff"/>
+  <g clip-path="url(#head-eye0)"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z" fill="#fff"/>
+    <g class="iris"><circle cx="338" cy="488" r="30"/><ellipse cx="333" cy="480" rx="9" ry="5" fill="#fff"/></g>
+    <g class="lid"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z" fill="#fff" stroke="#0b0b0b" stroke-width="24"/></g></g><g clip-path="url(#head-eye1)"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z" fill="#fff"/>
+    <g class="iris"><circle cx="580" cy="456" r="32"/><ellipse cx="581" cy="448" rx="9" ry="5" fill="#fff"/></g>
+    <g class="lid"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z" fill="#fff" stroke="#0b0b0b" stroke-width="24"/></g></g>
+  <path d="M476 146C474 146 474 147 473 148C472 149 471 150 471 152C471 154 473 162 474 164C475 166 472 166 478 168C484 170 503 175 514 180C525 185 543 194 552 200C561 206 572 217 579 224C586 231 594 239 600 247C606 255 619 274 624 282C629 290 634 300 636 305C638 310 639 315 640 320C641 325 641 335 642 340C643 345 644 349 646 352C648 355 652 358 653 360C654 362 654 362 653 364C652 366 652 375 648 376C644 377 631 369 624 368C617 367 611 366 600 368C589 370 558 378 548 381C538 384 536 385 532 387C528 389 523 392 520 395C517 398 515 403 512 407C509 411 501 423 496 426C491 429 479 431 476 431C473 431 474 428 473 428C472 428 467 427 467 428C467 429 474 432 476 433C478 434 476 435 478 436C480 437 487 439 489 440C491 441 491 443 491 444C491 445 490 447 489 448C488 449 484 451 483 452C482 453 480 455 482 456C484 457 495 458 497 460C499 462 497 466 497 468C497 470 495 471 495 472C495 473 495 475 496 476C497 477 502 477 504 478C506 479 510 485 512 486C514 487 515 486 516 486C517 486 517 487 519 484C521 481 526 469 528 465C530 461 533 460 536 458C539 456 542 454 548 452C554 450 571 444 580 444C589 444 600 447 608 451C616 455 630 465 636 470C642 475 647 480 647 484C647 488 642 496 639 500C636 504 630 509 624 512C618 515 605 521 600 523C595 525 593 524 588 524C583 524 565 523 562 524C559 525 564 530 566 532C568 534 572 537 576 538C580 539 584 541 592 538C600 535 621 525 631 520C641 515 655 503 660 500C665 497 663 497 664 502C665 507 664 525 664 536C664 547 663 562 661 576C659 590 654 623 652 636C650 649 646 659 645 664C644 669 647 668 648 668C649 668 650 668 652 667C654 666 657 663 659 660C661 657 665 651 666 648C667 645 666 643 668 639C670 635 673 632 677 620C681 608 692 573 697 556C702 539 707 520 709 504C711 488 710 454 710 444C710 434 711 434 712 432C713 430 714 429 716 429C718 429 722 429 724 430C726 431 727 435 728 436C729 437 729 434 729 440C729 446 729 472 728 480C727 488 725 490 724 497C723 504 724 518 721 532C718 546 706 585 702 596C698 607 695 607 692 612C689 617 687 627 684 633C681 639 674 644 669 652C664 660 650 682 647 688C644 694 647 692 648 692C649 692 650 692 652 690C654 688 661 680 665 676C669 672 673 668 677 660C681 652 690 635 696 623C702 611 712 586 716 576C720 566 721 561 722 556C723 551 722 545 723 540C724 535 727 533 729 524C731 515 733 493 734 476C735 459 735 425 734 408C733 391 730 370 728 360C726 350 723 342 721 336C719 330 713 321 711 316C709 311 711 304 710 300C709 296 707 291 705 288C703 285 699 279 697 276C695 273 695 268 693 264C691 260 687 252 684 248C681 244 678 240 672 233C666 226 645 206 640 200C635 194 639 194 638 192C637 190 636 187 632 185C628 183 617 183 612 180C607 177 601 169 596 167C591 165 587 166 580 164C573 162 557 154 548 152C539 150 529 149 520 148C511 147 490 145 484 145C478 145 478 146 476 146ZM368 167C363 168 353 170 348 172C343 174 340 176 332 183C324 190 300 211 292 218C284 225 282 228 279 232C276 236 274 240 272 243C270 246 271 246 268 252C265 258 254 273 248 285C242 297 233 321 228 335C223 349 217 371 214 384C211 397 209 415 208 424C207 433 208 443 208 448C208 453 211 454 211 460C211 466 210 482 211 492C212 502 213 514 215 528C217 542 223 574 227 588C231 602 236 614 240 623C244 632 247 639 253 648C259 657 275 680 280 688C285 696 286 700 289 704C292 708 297 712 300 714C303 716 305 716 308 718C311 720 316 725 320 728C324 731 332 736 336 738C340 740 346 741 348 742C350 743 351 742 352 742C353 742 354 741 354 740C354 739 352 734 351 732C350 730 352 731 348 728C344 725 329 715 324 710C319 705 316 702 311 696C306 690 298 679 292 671C286 663 278 650 272 638C266 626 253 601 248 585C243 569 237 537 234 524C231 511 231 502 230 492C229 482 228 467 229 452C230 437 232 403 234 388C236 373 239 359 242 348C245 337 250 319 254 308C258 297 268 279 272 273C276 267 278 268 281 264C284 260 285 255 292 248C299 241 317 226 328 218C339 210 365 196 372 192C379 188 375 190 375 188C375 186 373 183 375 180C377 177 390 170 392 168C394 166 389 165 388 165C387 165 387 165 384 165C381 165 373 166 368 167ZM208 308C207 310 204 312 203 316C202 320 199 333 198 336C197 339 198 339 198 340C198 341 199 343 200 343C201 343 201 344 203 340C205 336 213 317 215 312C217 307 215 309 215 308C215 307 213 305 212 305C211 305 209 306 208 308ZM192 367C191 367 190 370 189 372C188 374 187 381 187 384C187 387 186 393 186 396C186 399 187 402 188 402C189 402 191 400 192 398C193 396 194 392 194 388C194 384 195 375 195 372C195 369 193 367 192 367ZM616 380C609 380 605 380 600 382C595 384 581 393 579 396C577 399 579 399 584 400C589 401 606 402 612 403C618 404 623 406 626 408C629 410 633 414 636 415C639 416 641 414 644 415C647 416 657 422 660 423C663 424 663 423 664 423C665 423 666 422 666 420C666 418 667 416 666 412C665 408 662 396 661 392C660 388 658 386 656 384C654 382 656 381 650 380C644 379 623 380 616 380ZM288 404C284 405 273 407 271 408C269 409 271 409 272 410C273 411 274 411 280 412C286 413 304 412 312 414C320 416 332 425 335 428C338 431 336 431 330 432C324 433 303 436 296 438C289 440 288 445 284 447C280 449 272 449 268 450C264 451 259 455 256 457C253 459 250 463 248 465C246 467 243 467 242 468C241 469 240 470 240 472C240 474 244 478 245 480C246 482 246 486 246 488C246 490 247 490 248 491C249 492 254 492 256 492C258 492 257 493 260 490C263 487 275 474 280 470C285 466 291 462 294 460C297 458 298 457 304 456C310 455 328 452 334 452C340 452 345 453 348 454C351 455 353 458 356 459C359 460 371 459 366 460C361 461 331 461 320 463C309 465 299 472 292 476C285 480 279 489 274 492C269 495 263 497 260 499C257 501 255 502 254 504C253 506 251 513 250 516C249 519 245 526 244 528C243 530 243 532 244 532C245 532 246 530 248 530C250 530 251 529 256 532C261 535 277 547 286 552C295 557 313 563 320 566C327 569 329 570 332 570C335 570 341 570 344 569C347 568 349 566 351 564C353 562 360 557 356 556C352 555 331 556 324 555C317 554 312 552 308 550C304 548 298 544 293 540C288 536 279 525 276 522C273 519 275 521 275 520C275 519 272 521 276 516C280 511 297 494 306 488C315 482 327 478 336 477C345 476 361 478 368 480C375 482 379 485 384 490C389 495 397 512 400 516C403 520 401 518 404 516C407 514 419 507 421 504C423 501 418 494 418 492C418 490 418 490 420 489C422 488 430 488 432 487C434 486 434 485 433 484C432 483 429 481 428 479C427 477 422 474 424 472C426 470 436 464 440 462C444 460 448 461 449 460C450 459 446 458 444 458C442 458 439 458 436 458C433 458 423 457 420 456C417 455 418 455 418 452C418 449 421 436 420 434C419 432 411 440 408 440C405 440 403 438 401 436C399 434 398 430 397 428C396 426 396 425 392 423C388 421 379 416 368 413C357 410 326 403 316 401C306 399 300 402 296 402C292 402 292 403 288 404ZM580 420C573 420 568 423 564 424C560 425 551 427 554 428C557 429 577 429 584 430C591 431 598 432 604 434C610 436 620 440 626 444C632 448 638 457 643 460C648 463 657 465 660 466C663 467 662 465 662 464C662 463 664 463 661 460C658 457 644 445 639 440C634 435 627 430 623 428C619 426 618 424 612 423C606 422 587 420 580 420ZM184 436C183 437 181 442 181 444C181 446 181 450 181 452C181 454 182 458 182 460C182 462 184 465 184 466C184 467 184 465 185 464C186 463 188 462 188 459C188 456 188 447 188 444C188 441 189 441 188 440C187 439 185 435 184 436ZM216 454C215 454 213 457 213 460C213 463 213 469 213 472C213 475 215 478 216 478C217 478 220 475 220 472C220 469 220 463 219 460C218 457 217 454 216 454ZM524 507C522 507 521 507 520 508C519 509 519 510 519 512C519 514 521 518 522 520C523 522 526 525 528 526C530 527 533 525 534 524C535 523 536 518 536 516C536 514 534 511 532 510C530 509 526 507 524 507ZM392 539C390 540 384 546 383 548C382 550 381 551 382 552C383 553 386 556 388 556C390 556 393 554 394 552C395 550 398 546 398 544C398 542 397 539 396 538C395 537 394 538 392 539ZM464 611C463 610 463 624 462 628C461 632 456 634 455 636C454 638 455 639 455 640C455 641 455 643 456 644C457 645 458 646 460 646C462 646 467 642 468 641C469 640 471 640 470 636C469 632 465 612 464 611ZM508 609C507 610 506 617 507 620C508 623 511 625 512 628C513 631 510 638 511 640C512 642 514 644 516 644C518 644 521 642 522 640C523 638 526 634 525 632C524 630 516 627 514 624C512 621 514 614 513 612C512 610 509 608 508 609Z" fill="#0b0b0b" fill-rule="evenodd"/>
+</svg><span>BONN</span></a>
+  <nav aria-label="Разделы"><a href="#works">Работы</a><a href="#sketches">Эскизы</a><a href="#draw">Набросок</a><a href="#about">Никита</a></nav>
+  <a class="btn" href="#order-block">Запись</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="bonn" viewBox="0 0 100 350" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0 350) rotate(-90)" fill-rule="evenodd">
+  <path d="M0 0H48A26 26 0 0 1 74 26V28A22 22 0 0 1 64 47A26 26 0 0 1 78 70V72A28 28 0 0 1 50 100H0ZM22 20V39H46A9 9 0 0 0 46 20ZM22 58V80H48A11 11 0 0 0 48 58Z"/>
+  <path d="M130 0A38 38 0 0 1 168 38V62A38 38 0 0 1 92 62V38A38 38 0 0 1 130 0ZM130 20A16 16 0 0 0 114 36V64A16 16 0 0 0 146 64V36A16 16 0 0 0 130 20Z"/>
+  <path d="M182 0H203L238 62V0H259V100H238L203 38V100H182Z"/><path d="M273 0H294L329 62V0H350V100H329L294 38V100H273Z"/></g></svg>
+  <svg class="face" id="face-hero" viewBox="165 130 590 670" aria-hidden="true">
+  <defs><clipPath id="hero-eye0"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z"/></clipPath><clipPath id="hero-eye1"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z"/></clipPath></defs>
+  <ellipse cx="472" cy="462" rx="250" ry="306" fill="#fff"/>
+  <g clip-path="url(#hero-eye0)"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z" fill="#fff"/>
+    <g class="iris"><circle cx="338" cy="488" r="30"/><ellipse cx="333" cy="480" rx="9" ry="5" fill="#fff"/></g>
+    <g class="lid"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z" fill="#fff" stroke="#0b0b0b" stroke-width="24"/></g></g><g clip-path="url(#hero-eye1)"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z" fill="#fff"/>
+    <g class="iris"><circle cx="580" cy="456" r="32"/><ellipse cx="581" cy="448" rx="9" ry="5" fill="#fff"/></g>
+    <g class="lid"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z" fill="#fff" stroke="#0b0b0b" stroke-width="24"/></g></g>
+  <path d="M476 146C474 146 474 147 473 148C472 149 471 150 471 152C471 154 473 162 474 164C475 166 472 166 478 168C484 170 503 175 514 180C525 185 543 194 552 200C561 206 572 217 579 224C586 231 594 239 600 247C606 255 619 274 624 282C629 290 634 300 636 305C638 310 639 315 640 320C641 325 641 335 642 340C643 345 644 349 646 352C648 355 652 358 653 360C654 362 654 362 653 364C652 366 652 375 648 376C644 377 631 369 624 368C617 367 611 366 600 368C589 370 558 378 548 381C538 384 536 385 532 387C528 389 523 392 520 395C517 398 515 403 512 407C509 411 501 423 496 426C491 429 479 431 476 431C473 431 474 428 473 428C472 428 467 427 467 428C467 429 474 432 476 433C478 434 476 435 478 436C480 437 487 439 489 440C491 441 491 443 491 444C491 445 490 447 489 448C488 449 484 451 483 452C482 453 480 455 482 456C484 457 495 458 497 460C499 462 497 466 497 468C497 470 495 471 495 472C495 473 495 475 496 476C497 477 502 477 504 478C506 479 510 485 512 486C514 487 515 486 516 486C517 486 517 487 519 484C521 481 526 469 528 465C530 461 533 460 536 458C539 456 542 454 548 452C554 450 571 444 580 444C589 444 600 447 608 451C616 455 630 465 636 470C642 475 647 480 647 484C647 488 642 496 639 500C636 504 630 509 624 512C618 515 605 521 600 523C595 525 593 524 588 524C583 524 565 523 562 524C559 525 564 530 566 532C568 534 572 537 576 538C580 539 584 541 592 538C600 535 621 525 631 520C641 515 655 503 660 500C665 497 663 497 664 502C665 507 664 525 664 536C664 547 663 562 661 576C659 590 654 623 652 636C650 649 646 659 645 664C644 669 647 668 648 668C649 668 650 668 652 667C654 666 657 663 659 660C661 657 665 651 666 648C667 645 666 643 668 639C670 635 673 632 677 620C681 608 692 573 697 556C702 539 707 520 709 504C711 488 710 454 710 444C710 434 711 434 712 432C713 430 714 429 716 429C718 429 722 429 724 430C726 431 727 435 728 436C729 437 729 434 729 440C729 446 729 472 728 480C727 488 725 490 724 497C723 504 724 518 721 532C718 546 706 585 702 596C698 607 695 607 692 612C689 617 687 627 684 633C681 639 674 644 669 652C664 660 650 682 647 688C644 694 647 692 648 692C649 692 650 692 652 690C654 688 661 680 665 676C669 672 673 668 677 660C681 652 690 635 696 623C702 611 712 586 716 576C720 566 721 561 722 556C723 551 722 545 723 540C724 535 727 533 729 524C731 515 733 493 734 476C735 459 735 425 734 408C733 391 730 370 728 360C726 350 723 342 721 336C719 330 713 321 711 316C709 311 711 304 710 300C709 296 707 291 705 288C703 285 699 279 697 276C695 273 695 268 693 264C691 260 687 252 684 248C681 244 678 240 672 233C666 226 645 206 640 200C635 194 639 194 638 192C637 190 636 187 632 185C628 183 617 183 612 180C607 177 601 169 596 167C591 165 587 166 580 164C573 162 557 154 548 152C539 150 529 149 520 148C511 147 490 145 484 145C478 145 478 146 476 146ZM368 167C363 168 353 170 348 172C343 174 340 176 332 183C324 190 300 211 292 218C284 225 282 228 279 232C276 236 274 240 272 243C270 246 271 246 268 252C265 258 254 273 248 285C242 297 233 321 228 335C223 349 217 371 214 384C211 397 209 415 208 424C207 433 208 443 208 448C208 453 211 454 211 460C211 466 210 482 211 492C212 502 213 514 215 528C217 542 223 574 227 588C231 602 236 614 240 623C244 632 247 639 253 648C259 657 275 680 280 688C285 696 286 700 289 704C292 708 297 712 300 714C303 716 305 716 308 718C311 720 316 725 320 728C324 731 332 736 336 738C340 740 346 741 348 742C350 743 351 742 352 742C353 742 354 741 354 740C354 739 352 734 351 732C350 730 352 731 348 728C344 725 329 715 324 710C319 705 316 702 311 696C306 690 298 679 292 671C286 663 278 650 272 638C266 626 253 601 248 585C243 569 237 537 234 524C231 511 231 502 230 492C229 482 228 467 229 452C230 437 232 403 234 388C236 373 239 359 242 348C245 337 250 319 254 308C258 297 268 279 272 273C276 267 278 268 281 264C284 260 285 255 292 248C299 241 317 226 328 218C339 210 365 196 372 192C379 188 375 190 375 188C375 186 373 183 375 180C377 177 390 170 392 168C394 166 389 165 388 165C387 165 387 165 384 165C381 165 373 166 368 167ZM208 308C207 310 204 312 203 316C202 320 199 333 198 336C197 339 198 339 198 340C198 341 199 343 200 343C201 343 201 344 203 340C205 336 213 317 215 312C217 307 215 309 215 308C215 307 213 305 212 305C211 305 209 306 208 308ZM192 367C191 367 190 370 189 372C188 374 187 381 187 384C187 387 186 393 186 396C186 399 187 402 188 402C189 402 191 400 192 398C193 396 194 392 194 388C194 384 195 375 195 372C195 369 193 367 192 367ZM616 380C609 380 605 380 600 382C595 384 581 393 579 396C577 399 579 399 584 400C589 401 606 402 612 403C618 404 623 406 626 408C629 410 633 414 636 415C639 416 641 414 644 415C647 416 657 422 660 423C663 424 663 423 664 423C665 423 666 422 666 420C666 418 667 416 666 412C665 408 662 396 661 392C660 388 658 386 656 384C654 382 656 381 650 380C644 379 623 380 616 380ZM288 404C284 405 273 407 271 408C269 409 271 409 272 410C273 411 274 411 280 412C286 413 304 412 312 414C320 416 332 425 335 428C338 431 336 431 330 432C324 433 303 436 296 438C289 440 288 445 284 447C280 449 272 449 268 450C264 451 259 455 256 457C253 459 250 463 248 465C246 467 243 467 242 468C241 469 240 470 240 472C240 474 244 478 245 480C246 482 246 486 246 488C246 490 247 490 248 491C249 492 254 492 256 492C258 492 257 493 260 490C263 487 275 474 280 470C285 466 291 462 294 460C297 458 298 457 304 456C310 455 328 452 334 452C340 452 345 453 348 454C351 455 353 458 356 459C359 460 371 459 366 460C361 461 331 461 320 463C309 465 299 472 292 476C285 480 279 489 274 492C269 495 263 497 260 499C257 501 255 502 254 504C253 506 251 513 250 516C249 519 245 526 244 528C243 530 243 532 244 532C245 532 246 530 248 530C250 530 251 529 256 532C261 535 277 547 286 552C295 557 313 563 320 566C327 569 329 570 332 570C335 570 341 570 344 569C347 568 349 566 351 564C353 562 360 557 356 556C352 555 331 556 324 555C317 554 312 552 308 550C304 548 298 544 293 540C288 536 279 525 276 522C273 519 275 521 275 520C275 519 272 521 276 516C280 511 297 494 306 488C315 482 327 478 336 477C345 476 361 478 368 480C375 482 379 485 384 490C389 495 397 512 400 516C403 520 401 518 404 516C407 514 419 507 421 504C423 501 418 494 418 492C418 490 418 490 420 489C422 488 430 488 432 487C434 486 434 485 433 484C432 483 429 481 428 479C427 477 422 474 424 472C426 470 436 464 440 462C444 460 448 461 449 460C450 459 446 458 444 458C442 458 439 458 436 458C433 458 423 457 420 456C417 455 418 455 418 452C418 449 421 436 420 434C419 432 411 440 408 440C405 440 403 438 401 436C399 434 398 430 397 428C396 426 396 425 392 423C388 421 379 416 368 413C357 410 326 403 316 401C306 399 300 402 296 402C292 402 292 403 288 404ZM580 420C573 420 568 423 564 424C560 425 551 427 554 428C557 429 577 429 584 430C591 431 598 432 604 434C610 436 620 440 626 444C632 448 638 457 643 460C648 463 657 465 660 466C663 467 662 465 662 464C662 463 664 463 661 460C658 457 644 445 639 440C634 435 627 430 623 428C619 426 618 424 612 423C606 422 587 420 580 420ZM184 436C183 437 181 442 181 444C181 446 181 450 181 452C181 454 182 458 182 460C182 462 184 465 184 466C184 467 184 465 185 464C186 463 188 462 188 459C188 456 188 447 188 444C188 441 189 441 188 440C187 439 185 435 184 436ZM216 454C215 454 213 457 213 460C213 463 213 469 213 472C213 475 215 478 216 478C217 478 220 475 220 472C220 469 220 463 219 460C218 457 217 454 216 454ZM524 507C522 507 521 507 520 508C519 509 519 510 519 512C519 514 521 518 522 520C523 522 526 525 528 526C530 527 533 525 534 524C535 523 536 518 536 516C536 514 534 511 532 510C530 509 526 507 524 507ZM392 539C390 540 384 546 383 548C382 550 381 551 382 552C383 553 386 556 388 556C390 556 393 554 394 552C395 550 398 546 398 544C398 542 397 539 396 538C395 537 394 538 392 539ZM464 611C463 610 463 624 462 628C461 632 456 634 455 636C454 638 455 639 455 640C455 641 455 643 456 644C457 645 458 646 460 646C462 646 467 642 468 641C469 640 471 640 470 636C469 632 465 612 464 611ZM508 609C507 610 506 617 507 620C508 623 511 625 512 628C513 631 510 638 511 640C512 642 514 644 516 644C518 644 521 642 522 640C523 638 526 634 525 632C524 630 516 627 514 624C512 621 514 614 513 612C512 610 509 608 508 609Z" fill="#0b0b0b" fill-rule="evenodd"/>
+</svg>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>Лишь<br>единожды</h1>
+    <p class="lead">Столько раз Никита бьёт каждый свой эскиз. Абстракции, киберсигилл и&nbsp;уникальные проекты в&nbsp;Астане.</p>
+    <div class="row"><a class="btn" href="#order-block">Записаться</a><a class="btn line" href="#works">Смотреть работы</a></div>
+  </div>
+</section>
+
+<section class="night" id="works">
+  <div class="works-head">
+    <h2>Они смотрят в&nbsp;ответ</h2>
+    <div class="filters" role="group" aria-label="Фильтр работ"><button type="button" class="filter" data-filter="Все" aria-pressed="true">Все<sup>22</sup></button><button type="button" class="filter" data-filter="Глаза" aria-pressed="false">Глаза<sup>8</sup></button><button type="button" class="filter" data-filter="Киберсигилл" aria-pressed="false">Киберсигилл<sup>4</sup></button><button type="button" class="filter" data-filter="Абстракция" aria-pressed="false">Абстракция<sup>4</sup></button><button type="button" class="filter" data-filter="Тёмное" aria-pressed="false">Тёмное<sup>6</sup></button></div>
+  </div>
+  <ul class="works" id="grid">
+<li class="work big" data-i="0" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Красный росчерк">
+        <span class="eye"><img src="img/s/eye-red.webp" srcset="img/s/eye-red.webp 460w, img/eye-red.webp 760w" sizes="(max-width: 900px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Красный росчерк, глаза, предплечье"></span>
+        <span class="work-cap"><b>Красный росчерк</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="1" data-group="Киберсигилл">
+      <button type="button" class="work-btn" aria-label="Открыть: Когти">
+        <span class="eye"><img src="img/s/leg.webp" srcset="img/s/leg.webp 460w, img/leg.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Когти, киберсигилл, нога"></span>
+        <span class="work-cap"><b>Когти</b><i>Нога</i></span>
+      </button>
+    </li>
+<li class="work" data-i="2" data-group="Абстракция">
+      <button type="button" class="work-btn" aria-label="Открыть: Ткань">
+        <span class="eye"><img src="img/s/cells.webp" srcset="img/s/cells.webp 460w, img/cells.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Ткань, абстракция, рука"></span>
+        <span class="work-cap"><b>Ткань</b><i>Рука</i></span>
+      </button>
+    </li>
+<li class="work" data-i="3" data-group="Тёмное">
+      <button type="button" class="work-btn" aria-label="Открыть: Первый рыцарь">
+        <span class="eye"><img src="img/s/knight.webp" srcset="img/s/knight.webp 460w, img/knight.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Первый рыцарь, тёмное, плечо"></span>
+        <span class="work-cap"><b>Первый рыцарь</b><i>Плечо</i></span>
+      </button>
+    </li>
+<li class="work" data-i="4" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Вспышка">
+        <span class="eye"><img src="img/s/eye-star.webp" srcset="img/s/eye-star.webp 460w, img/eye-star.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Вспышка, глаза, предплечье"></span>
+        <span class="work-cap"><b>Вспышка</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="5" data-group="Киберсигилл">
+      <button type="button" class="work-btn" aria-label="Открыть: Паук">
+        <span class="eye"><img src="img/s/spider.webp" srcset="img/s/spider.webp 460w, img/spider.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Паук, киберсигилл, рёбра"></span>
+        <span class="work-cap"><b>Паук</b><i>Рёбра</i></span>
+      </button>
+    </li>
+<li class="work" data-i="6" data-group="Абстракция">
+      <button type="button" class="work-btn" aria-label="Открыть: Крюк">
+        <span class="eye"><img src="img/s/claw.webp" srcset="img/s/claw.webp 460w, img/claw.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Крюк, абстракция, рука"></span>
+        <span class="work-cap"><b>Крюк</b><i>Рука</i></span>
+      </button>
+    </li>
+<li class="work" data-i="7" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Взгляд и клинок">
+        <span class="eye"><img src="img/s/eye-sword.webp" srcset="img/s/eye-sword.webp 460w, img/eye-sword.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Взгляд и клинок, глаза, предплечье"></span>
+        <span class="work-cap"><b>Взгляд и клинок</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="8" data-group="Тёмное">
+      <button type="button" class="work-btn" aria-label="Открыть: Сколопендра">
+        <span class="eye"><img src="img/s/centipede.webp" srcset="img/s/centipede.webp 460w, img/centipede.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Сколопендра, тёмное, предплечье"></span>
+        <span class="work-cap"><b>Сколопендра</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="9" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Пунктир">
+        <span class="eye"><img src="img/s/eye-line.webp" srcset="img/s/eye-line.webp 460w, img/eye-line.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Пунктир, глаза, рука"></span>
+        <span class="work-cap"><b>Пунктир</b><i>Рука</i></span>
+      </button>
+    </li>
+<li class="work" data-i="10" data-group="Абстракция">
+      <button type="button" class="work-btn" aria-label="Открыть: Разлом">
+        <span class="eye"><img src="img/s/wrist.webp" srcset="img/s/wrist.webp 460w, img/wrist.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Разлом, абстракция, предплечье"></span>
+        <span class="work-cap"><b>Разлом</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work big" data-i="11" data-group="Киберсигилл">
+      <button type="button" class="work-btn" aria-label="Открыть: Кость">
+        <span class="eye"><img src="img/s/knee.webp" srcset="img/s/knee.webp 460w, img/knee.webp 760w" sizes="(max-width: 900px) 100vw, 50vw" width="460" height="575" loading="lazy" alt="Кость, киберсигилл, колено"></span>
+        <span class="work-cap"><b>Кость</b><i>Колено</i></span>
+      </button>
+    </li>
+<li class="work" data-i="12" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Двое">
+        <span class="eye"><img src="img/s/eye-double.webp" srcset="img/s/eye-double.webp 460w, img/eye-double.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Двое, глаза, предплечье"></span>
+        <span class="work-cap"><b>Двое</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="13" data-group="Тёмное">
+      <button type="button" class="work-btn" aria-label="Открыть: Укус">
+        <span class="eye"><img src="img/s/mouth.webp" srcset="img/s/mouth.webp 460w, img/mouth.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Укус, тёмное, предплечье"></span>
+        <span class="work-cap"><b>Укус</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="14" data-group="Абстракция">
+      <button type="button" class="work-btn" aria-label="Открыть: Красная жила">
+        <span class="eye"><img src="img/s/wing.webp" srcset="img/s/wing.webp 460w, img/wing.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Красная жила, абстракция, рука"></span>
+        <span class="work-cap"><b>Красная жила</b><i>Рука</i></span>
+      </button>
+    </li>
+<li class="work" data-i="15" data-group="Киберсигилл">
+      <button type="button" class="work-btn" aria-label="Открыть: Ветви">
+        <span class="eye"><img src="img/s/branches.webp" srcset="img/s/branches.webp 460w, img/branches.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Ветви, киберсигилл, рука"></span>
+        <span class="work-cap"><b>Ветви</b><i>Рука</i></span>
+      </button>
+    </li>
+<li class="work" data-i="16" data-group="Тёмное">
+      <button type="button" class="work-btn" aria-label="Открыть: Чёрное солнце">
+        <span class="eye"><img src="img/s/sun.webp" srcset="img/s/sun.webp 460w, img/sun.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Чёрное солнце, тёмное, грудь"></span>
+        <span class="work-cap"><b>Чёрное солнце</b><i>Грудь</i></span>
+      </button>
+    </li>
+<li class="work" data-i="17" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Глаз на ногах">
+        <span class="eye"><img src="img/s/eye-legs.webp" srcset="img/s/eye-legs.webp 460w, img/eye-legs.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Глаз на ногах, глаза, голень"></span>
+        <span class="work-cap"><b>Глаз на ногах</b><i>Голень</i></span>
+      </button>
+    </li>
+<li class="work" data-i="18" data-group="Тёмное">
+      <button type="button" class="work-btn" aria-label="Открыть: Череп в листве">
+        <span class="eye"><img src="img/s/skull.webp" srcset="img/s/skull.webp 460w, img/skull.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Череп в листве, тёмное, предплечье"></span>
+        <span class="work-cap"><b>Череп в листве</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="19" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Щель">
+        <span class="eye"><img src="img/s/eye-thorn.webp" srcset="img/s/eye-thorn.webp 460w, img/eye-thorn.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Щель, глаза, предплечье"></span>
+        <span class="work-cap"><b>Щель</b><i>Предплечье</i></span>
+      </button>
+    </li>
+<li class="work" data-i="20" data-group="Тёмное">
+      <button type="button" class="work-btn" aria-label="Открыть: Собор">
+        <span class="eye"><img src="img/s/cathedral.webp" srcset="img/s/cathedral.webp 460w, img/cathedral.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Собор, тёмное, кисть"></span>
+        <span class="work-cap"><b>Собор</b><i>Кисть</i></span>
+      </button>
+    </li>
+<li class="work" data-i="21" data-group="Глаза">
+      <button type="button" class="work-btn" aria-label="Открыть: Стоп-кадр">
+        <span class="eye"><img src="img/s/eye-frame.webp" srcset="img/s/eye-frame.webp 460w, img/eye-frame.webp 760w" sizes="(max-width: 900px) 50vw, 25vw" width="460" height="575" loading="lazy" alt="Стоп-кадр, глаза, предплечье"></span>
+        <span class="work-cap"><b>Стоп-кадр</b><i>Предплечье</i></span>
+      </button>
+    </li>
+  </ul>
+</section>
+
+<section class="arm">
+  <h2>«Постепенно заполняем руку»</h2>
+  <p class="lead">Большой проект не обязан случиться за один день. Эта рука растёт от сеанса к сеансу, и каждый новый кусок связан с прошлым.</p>
+  <div class="arm-row">
+    <figure><img src="img/s/branches.webp" srcset="img/s/branches.webp 460w, img/branches.webp 760w" sizes="(max-width: 700px) 92vw, 30vw" width="460" height="575" loading="lazy" alt="Рука с ветвями, начало августа"><figcaption><b>Август</b>Основная абстракция: ветви вдоль всей руки.</figcaption></figure>
+    <figure><img src="img/s/cathedral.webp" srcset="img/s/cathedral.webp 460w, img/cathedral.webp 760w" sizes="(max-width: 700px) 92vw, 30vw" width="460" height="575" loading="lazy" alt="Та же рука, на кисти добавлен собор"><figcaption><b>Декабрь, третий сеанс</b>На кисти появился собор.</figcaption></figure>
+    <figure><div class="not-yet"><svg viewBox="0 0 200 76" aria-hidden="true"><path d="M8 14Q100 78 192 14M34 32L22 52M66 43L58 64M100 47V70M134 43L142 64M166 32L178 52"/></svg></div><figcaption><b>Дальше</b>Фон, который свяжет собор с абстракцией, и путь до плеча.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sketches" id="sketches">
+  <div class="sk-head">
+    <div><h2>Эскизы Никиты</h2><p class="lead">Отметьте тот, который зацепил, и он попадёт в заявку. Свободен ли эскиз сейчас, подскажет Никита.</p></div>
+    <div class="v-nav"><button type="button" class="sq" id="rail-prev" aria-label="Предыдущие эскизы"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" class="sq" id="rail-next" aria-label="Следующие эскизы"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <ul class="rail" id="rail">
+<li class="poster"><img src="img/s/s-crane.webp" srcset="img/s/s-crane.webp 420w, img/s-crane.webp 690w" sizes="(max-width: 700px) 70vw, 330px" width="420" height="700" loading="lazy" alt="Эскиз: Журавль">
+      <div class="poster-foot"><h3>Журавль</h3><button type="button" class="take" data-sketch="0" aria-pressed="false">Хочу этот</button></div></li>
+<li class="poster"><img src="img/s/s-skeleton.webp" srcset="img/s/s-skeleton.webp 420w, img/s-skeleton.webp 690w" sizes="(max-width: 700px) 70vw, 330px" width="420" height="700" loading="lazy" alt="Эскиз: Скелет в доспехах">
+      <div class="poster-foot"><h3>Скелет в доспехах</h3><button type="button" class="take" data-sketch="1" aria-pressed="false">Хочу этот</button></div></li>
+<li class="poster"><img src="img/s/s-star.webp" srcset="img/s/s-star.webp 420w, img/s-star.webp 690w" sizes="(max-width: 700px) 70vw, 330px" width="420" height="700" loading="lazy" alt="Эскиз: Звезда">
+      <div class="poster-foot"><h3>Звезда</h3><button type="button" class="take" data-sketch="2" aria-pressed="false">Хочу этот</button></div></li>
+<li class="poster"><img src="img/s/s-knight.webp" srcset="img/s/s-knight.webp 420w, img/s-knight.webp 690w" sizes="(max-width: 700px) 70vw, 330px" width="420" height="700" loading="lazy" alt="Эскиз: Рыцарь на колене">
+      <div class="poster-foot"><h3>Рыцарь на колене</h3><button type="button" class="take" data-sketch="3" aria-pressed="false">Хочу этот</button></div></li>
+<li class="poster"><img src="img/s/s-shin.webp" srcset="img/s/s-shin.webp 420w, img/s-shin.webp 690w" sizes="(max-width: 700px) 70vw, 330px" width="420" height="700" loading="lazy" alt="Эскиз: Кость на голень">
+      <div class="poster-foot"><h3>Кость на голень</h3><button type="button" class="take" data-sketch="4" aria-pressed="false">Хочу этот</button></div></li>
+<li class="poster"><img src="img/s/s-greyhound.webp" srcset="img/s/s-greyhound.webp 420w, img/s-greyhound.webp 690w" sizes="(max-width: 700px) 70vw, 330px" width="420" height="700" loading="lazy" alt="Эскиз: Борзая">
+      <div class="poster-foot"><h3>Борзая</h3><button type="button" class="take" data-sketch="5" aria-pressed="false">Хочу этот</button></div></li>
+<li class="poster"><img src="img/s/s-lines.webp" srcset="img/s/s-lines.webp 420w, img/s-lines.webp 690w" sizes="(max-width: 700px) 70vw, 330px" width="420" height="700" loading="lazy" alt="Эскиз: Линии на руку">
+      <div class="poster-foot"><h3>Линии на руку</h3><button type="button" class="take" data-sketch="6" aria-pressed="false">Хочу этот</button></div></li>
+  </ul>
+</section>
+
+<section class="born">
+  <div><img src="img/s/design.webp" srcset="img/s/design.webp 460w, img/design.webp 760w" sizes="(max-width: 900px) 100vw, 40vw" width="460" height="575" loading="lazy" alt="Эскиз абстракции на руку"></div>
+  <div>
+    <h2>«Всё началось спонтанно»</h2>
+    <ol><li><h3>Рука на бумаге</h3><p>«Обвёл руку на бумаге и начал интуитивно накидывать формы»</p></li>
+<li><h3>Идея</h3><p>«Поймал интересную идею, и понеслось»</p></li>
+<li><h3>Procreate</h3><p>«Два дня подряд зарывался в детали до глубокой ночи, забывая даже поесть»</p></li></ol>
+    <p class="hours">Около 20 часов на этот дизайн</p>
+  </div>
+</section>
+
+<section class="draw" id="draw">
+  <div class="draw-top">
+    <h2>Накидайте свою форму</h2>
+    <p class="lead">Проведите линию вокруг глаза, шипы вырастут сами. Набросок можно скачать и приложить к заявке.</p>
+  </div>
+  <canvas id="pad" role="img" aria-label="Холст для наброска: проведите линию пальцем или мышью"></canvas>
+  <div class="tools">
+    <button type="button" class="tool" data-color="#0b0b0b" aria-pressed="true"><span class="dot"></span>Чёрный</button>
+    <button type="button" class="tool" data-color="#f00f0f" aria-pressed="false"><span class="dot red"></span>Красный</button>
+    <button type="button" class="tool act" id="undo" disabled>Отменить</button>
+    <button type="button" class="tool act" id="clear" disabled>Стереть всё</button>
+    <button type="button" class="tool act" id="save" disabled>Скачать набросок</button>
+  </div>
+</section>
+
+<section class="night about" id="about">
+  <div><img src="img/s/portrait.webp" srcset="img/s/portrait.webp 460w, img/portrait.webp 760w" sizes="(max-width: 900px) 100vw, 40vw" width="460" height="575" loading="lazy" alt="Никита, тату-мастер BONN"></div>
+  <div class="side">
+    <div class="at-work"><img src="img/s/work.webp" srcset="img/s/work.webp 460w, img/work.webp 760w" sizes="320px" width="460" height="575" loading="lazy" alt="Никита за работой"></div>
+    <h2>Никита,<br>он же BONN</h2>
+    <p class="lead">Тату-мастер в Астане. Бьёт абстракции, киберсигилл и создаёт уникальные проекты: по своему эскизу или по вашей идее.</p>
+    <blockquote>«Благодарю каждого, кто выбирает меня в качестве своего мастера, и мои эскизы»</blockquote>
+  </div>
+</section>
+
+<section class="order" id="order-block">
+  <h2>Обсудим идею</h2>
+  <p class="lead">Отметьте, что уже знаете. Сообщение соберётся само, останется отправить его Никите.</p>
+  <form id="order" novalidate>
+    <div class="fields">
+      <fieldset><legend>Что бьём</legend><div class="chips"><label class="chip"><input type="radio" name="base" value="Индивидуальный дизайн" checked><span>Индивидуальный дизайн</span></label><label class="chip"><input type="radio" name="base" value="Готовый эскиз"><span>Готовый эскиз</span></label></div>
+        <div class="picked" id="picked" hidden><img id="picked-img" src="data:," alt=""><span id="picked-name"></span><button type="button" id="picked-off">Убрать</button></div>
+      </fieldset>
+      <fieldset><legend>Где</legend><div class="chips"><button type="button" class="chip zone" data-zone="Предплечье" aria-pressed="false"><span>Предплечье</span></button><button type="button" class="chip zone" data-zone="Плечо" aria-pressed="false"><span>Плечо</span></button><button type="button" class="chip zone" data-zone="Вся рука" aria-pressed="false"><span>Вся рука</span></button><button type="button" class="chip zone" data-zone="Кисть" aria-pressed="false"><span>Кисть</span></button><button type="button" class="chip zone" data-zone="Грудь" aria-pressed="false"><span>Грудь</span></button><button type="button" class="chip zone" data-zone="Рёбра" aria-pressed="false"><span>Рёбра</span></button><button type="button" class="chip zone" data-zone="Спина" aria-pressed="false"><span>Спина</span></button><button type="button" class="chip zone" data-zone="Бедро" aria-pressed="false"><span>Бедро</span></button><button type="button" class="chip zone" data-zone="Колено" aria-pressed="false"><span>Колено</span></button><button type="button" class="chip zone" data-zone="Голень" aria-pressed="false"><span>Голень</span></button></div></fieldset>
+      <fieldset><legend>Размер</legend><div class="chips"><label class="chip"><input type="radio" name="size" value="Небольшая"><span>Небольшая</span></label><label class="chip"><input type="radio" name="size" value="Средний проект" checked><span>Средний проект</span></label><label class="chip"><input type="radio" name="size" value="Крупный проект"><span>Крупный проект</span></label><label class="chip"><input type="radio" name="size" value="Пока не знаю"><span>Пока не знаю</span></label></div></fieldset>
+      <div><label class="label" for="idea">Идея <small>(если есть)</small></label><textarea id="idea" name="idea" maxlength="500"></textarea></div>
+      <div><label class="label" for="name">Как вас зовут</label><input type="text" id="name" name="name" autocomplete="given-name" maxlength="60" aria-describedby="status"></div>
+    </div>
+    <div class="letter">
+      <span class="label">Ваше сообщение</span>
+      <p id="msg"></p>
+      <button type="submit" class="btn">Открыть в Telegram</button>
+      <button type="button" class="btn line" id="to-direct">Скопировать и открыть директ</button>
+      <p id="status" role="status"></p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <svg class="face" id="face-foot" viewBox="165 130 590 670" aria-hidden="true">
+  <defs><clipPath id="foot-eye0"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z"/></clipPath><clipPath id="foot-eye1"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z"/></clipPath></defs>
+  <ellipse cx="472" cy="462" rx="250" ry="306" fill="#fff"/>
+  <g clip-path="url(#foot-eye0)"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z" fill="#fff"/>
+    <g class="iris"><circle cx="338" cy="488" r="30"/><ellipse cx="333" cy="480" rx="9" ry="5" fill="#fff"/></g>
+    <g class="lid"><path d="M274 519C275 515 285 508 290 503C295 498 299 491 306 487C313 483 329 478 338 477C347 476 361 477 368 479C375 481 380 484 384 489C388 494 396 506 397 513C398 520 397 530 394 535C391 540 384 548 378 551C372 554 358 555 350 555C342 555 327 553 320 552C313 551 305 548 300 545C295 542 288 535 284 531C280 527 273 523 274 519Z" fill="#fff" stroke="#0b0b0b" stroke-width="24"/></g></g><g clip-path="url(#foot-eye1)"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z" fill="#fff"/>
+    <g class="iris"><circle cx="580" cy="456" r="32"/><ellipse cx="581" cy="448" rx="9" ry="5" fill="#fff"/></g>
+    <g class="lid"><path d="M521 480C522 475 526 467 530 463C534 459 539 455 546 452C553 449 571 444 580 444C589 444 602 448 610 451C618 454 629 462 634 467C639 472 647 478 648 483C649 488 644 495 640 500C636 505 626 512 620 515C614 518 607 520 600 521C593 522 578 523 570 522C562 521 552 519 546 516C540 513 530 505 526 500C522 495 520 485 521 480Z" fill="#fff" stroke="#0b0b0b" stroke-width="24"/></g></g>
+  <path d="M476 146C474 146 474 147 473 148C472 149 471 150 471 152C471 154 473 162 474 164C475 166 472 166 478 168C484 170 503 175 514 180C525 185 543 194 552 200C561 206 572 217 579 224C586 231 594 239 600 247C606 255 619 274 624 282C629 290 634 300 636 305C638 310 639 315 640 320C641 325 641 335 642 340C643 345 644 349 646 352C648 355 652 358 653 360C654 362 654 362 653 364C652 366 652 375 648 376C644 377 631 369 624 368C617 367 611 366 600 368C589 370 558 378 548 381C538 384 536 385 532 387C528 389 523 392 520 395C517 398 515 403 512 407C509 411 501 423 496 426C491 429 479 431 476 431C473 431 474 428 473 428C472 428 467 427 467 428C467 429 474 432 476 433C478 434 476 435 478 436C480 437 487 439 489 440C491 441 491 443 491 444C491 445 490 447 489 448C488 449 484 451 483 452C482 453 480 455 482 456C484 457 495 458 497 460C499 462 497 466 497 468C497 470 495 471 495 472C495 473 495 475 496 476C497 477 502 477 504 478C506 479 510 485 512 486C514 487 515 486 516 486C517 486 517 487 519 484C521 481 526 469 528 465C530 461 533 460 536 458C539 456 542 454 548 452C554 450 571 444 580 444C589 444 600 447 608 451C616 455 630 465 636 470C642 475 647 480 647 484C647 488 642 496 639 500C636 504 630 509 624 512C618 515 605 521 600 523C595 525 593 524 588 524C583 524 565 523 562 524C559 525 564 530 566 532C568 534 572 537 576 538C580 539 584 541 592 538C600 535 621 525 631 520C641 515 655 503 660 500C665 497 663 497 664 502C665 507 664 525 664 536C664 547 663 562 661 576C659 590 654 623 652 636C650 649 646 659 645 664C644 669 647 668 648 668C649 668 650 668 652 667C654 666 657 663 659 660C661 657 665 651 666 648C667 645 666 643 668 639C670 635 673 632 677 620C681 608 692 573 697 556C702 539 707 520 709 504C711 488 710 454 710 444C710 434 711 434 712 432C713 430 714 429 716 429C718 429 722 429 724 430C726 431 727 435 728 436C729 437 729 434 729 440C729 446 729 472 728 480C727 488 725 490 724 497C723 504 724 518 721 532C718 546 706 585 702 596C698 607 695 607 692 612C689 617 687 627 684 633C681 639 674 644 669 652C664 660 650 682 647 688C644 694 647 692 648 692C649 692 650 692 652 690C654 688 661 680 665 676C669 672 673 668 677 660C681 652 690 635 696 623C702 611 712 586 716 576C720 566 721 561 722 556C723 551 722 545 723 540C724 535 727 533 729 524C731 515 733 493 734 476C735 459 735 425 734 408C733 391 730 370 728 360C726 350 723 342 721 336C719 330 713 321 711 316C709 311 711 304 710 300C709 296 707 291 705 288C703 285 699 279 697 276C695 273 695 268 693 264C691 260 687 252 684 248C681 244 678 240 672 233C666 226 645 206 640 200C635 194 639 194 638 192C637 190 636 187 632 185C628 183 617 183 612 180C607 177 601 169 596 167C591 165 587 166 580 164C573 162 557 154 548 152C539 150 529 149 520 148C511 147 490 145 484 145C478 145 478 146 476 146ZM368 167C363 168 353 170 348 172C343 174 340 176 332 183C324 190 300 211 292 218C284 225 282 228 279 232C276 236 274 240 272 243C270 246 271 246 268 252C265 258 254 273 248 285C242 297 233 321 228 335C223 349 217 371 214 384C211 397 209 415 208 424C207 433 208 443 208 448C208 453 211 454 211 460C211 466 210 482 211 492C212 502 213 514 215 528C217 542 223 574 227 588C231 602 236 614 240 623C244 632 247 639 253 648C259 657 275 680 280 688C285 696 286 700 289 704C292 708 297 712 300 714C303 716 305 716 308 718C311 720 316 725 320 728C324 731 332 736 336 738C340 740 346 741 348 742C350 743 351 742 352 742C353 742 354 741 354 740C354 739 352 734 351 732C350 730 352 731 348 728C344 725 329 715 324 710C319 705 316 702 311 696C306 690 298 679 292 671C286 663 278 650 272 638C266 626 253 601 248 585C243 569 237 537 234 524C231 511 231 502 230 492C229 482 228 467 229 452C230 437 232 403 234 388C236 373 239 359 242 348C245 337 250 319 254 308C258 297 268 279 272 273C276 267 278 268 281 264C284 260 285 255 292 248C299 241 317 226 328 218C339 210 365 196 372 192C379 188 375 190 375 188C375 186 373 183 375 180C377 177 390 170 392 168C394 166 389 165 388 165C387 165 387 165 384 165C381 165 373 166 368 167ZM208 308C207 310 204 312 203 316C202 320 199 333 198 336C197 339 198 339 198 340C198 341 199 343 200 343C201 343 201 344 203 340C205 336 213 317 215 312C217 307 215 309 215 308C215 307 213 305 212 305C211 305 209 306 208 308ZM192 367C191 367 190 370 189 372C188 374 187 381 187 384C187 387 186 393 186 396C186 399 187 402 188 402C189 402 191 400 192 398C193 396 194 392 194 388C194 384 195 375 195 372C195 369 193 367 192 367ZM616 380C609 380 605 380 600 382C595 384 581 393 579 396C577 399 579 399 584 400C589 401 606 402 612 403C618 404 623 406 626 408C629 410 633 414 636 415C639 416 641 414 644 415C647 416 657 422 660 423C663 424 663 423 664 423C665 423 666 422 666 420C666 418 667 416 666 412C665 408 662 396 661 392C660 388 658 386 656 384C654 382 656 381 650 380C644 379 623 380 616 380ZM288 404C284 405 273 407 271 408C269 409 271 409 272 410C273 411 274 411 280 412C286 413 304 412 312 414C320 416 332 425 335 428C338 431 336 431 330 432C324 433 303 436 296 438C289 440 288 445 284 447C280 449 272 449 268 450C264 451 259 455 256 457C253 459 250 463 248 465C246 467 243 467 242 468C241 469 240 470 240 472C240 474 244 478 245 480C246 482 246 486 246 488C246 490 247 490 248 491C249 492 254 492 256 492C258 492 257 493 260 490C263 487 275 474 280 470C285 466 291 462 294 460C297 458 298 457 304 456C310 455 328 452 334 452C340 452 345 453 348 454C351 455 353 458 356 459C359 460 371 459 366 460C361 461 331 461 320 463C309 465 299 472 292 476C285 480 279 489 274 492C269 495 263 497 260 499C257 501 255 502 254 504C253 506 251 513 250 516C249 519 245 526 244 528C243 530 243 532 244 532C245 532 246 530 248 530C250 530 251 529 256 532C261 535 277 547 286 552C295 557 313 563 320 566C327 569 329 570 332 570C335 570 341 570 344 569C347 568 349 566 351 564C353 562 360 557 356 556C352 555 331 556 324 555C317 554 312 552 308 550C304 548 298 544 293 540C288 536 279 525 276 522C273 519 275 521 275 520C275 519 272 521 276 516C280 511 297 494 306 488C315 482 327 478 336 477C345 476 361 478 368 480C375 482 379 485 384 490C389 495 397 512 400 516C403 520 401 518 404 516C407 514 419 507 421 504C423 501 418 494 418 492C418 490 418 490 420 489C422 488 430 488 432 487C434 486 434 485 433 484C432 483 429 481 428 479C427 477 422 474 424 472C426 470 436 464 440 462C444 460 448 461 449 460C450 459 446 458 444 458C442 458 439 458 436 458C433 458 423 457 420 456C417 455 418 455 418 452C418 449 421 436 420 434C419 432 411 440 408 440C405 440 403 438 401 436C399 434 398 430 397 428C396 426 396 425 392 423C388 421 379 416 368 413C357 410 326 403 316 401C306 399 300 402 296 402C292 402 292 403 288 404ZM580 420C573 420 568 423 564 424C560 425 551 427 554 428C557 429 577 429 584 430C591 431 598 432 604 434C610 436 620 440 626 444C632 448 638 457 643 460C648 463 657 465 660 466C663 467 662 465 662 464C662 463 664 463 661 460C658 457 644 445 639 440C634 435 627 430 623 428C619 426 618 424 612 423C606 422 587 420 580 420ZM184 436C183 437 181 442 181 444C181 446 181 450 181 452C181 454 182 458 182 460C182 462 184 465 184 466C184 467 184 465 185 464C186 463 188 462 188 459C188 456 188 447 188 444C188 441 189 441 188 440C187 439 185 435 184 436ZM216 454C215 454 213 457 213 460C213 463 213 469 213 472C213 475 215 478 216 478C217 478 220 475 220 472C220 469 220 463 219 460C218 457 217 454 216 454ZM524 507C522 507 521 507 520 508C519 509 519 510 519 512C519 514 521 518 522 520C523 522 526 525 528 526C530 527 533 525 534 524C535 523 536 518 536 516C536 514 534 511 532 510C530 509 526 507 524 507ZM392 539C390 540 384 546 383 548C382 550 381 551 382 552C383 553 386 556 388 556C390 556 393 554 394 552C395 550 398 546 398 544C398 542 397 539 396 538C395 537 394 538 392 539ZM464 611C463 610 463 624 462 628C461 632 456 634 455 636C454 638 455 639 455 640C455 641 455 643 456 644C457 645 458 646 460 646C462 646 467 642 468 641C469 640 471 640 470 636C469 632 465 612 464 611ZM508 609C507 610 506 617 507 620C508 623 511 625 512 628C513 631 510 638 511 640C512 642 514 644 516 644C518 644 521 642 522 640C523 638 526 634 525 632C524 630 516 627 514 624C512 621 514 614 513 612C512 610 509 608 508 609Z" fill="#0b0b0b" fill-rule="evenodd"/>
+</svg>
+  <div>
+    <p>До встречи на&nbsp;сеансе</p>
+    <div class="links"><a href="https://t.me/bonn_tattoo" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/bonn.ttt" target="_blank" rel="noopener">Instagram @bonn.ttt</a><span>Астана</span></div>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="v-name">
+  <img id="v-img" src="data:," alt="">
+  <div class="v-info">
+    <h2 id="v-name"></h2>
+    <p id="v-meta"></p>
+    <p id="v-note"></p>
+    <button type="button" class="btn light" id="v-want">Хочу в таком стиле</button>
+    <div class="v-nav"><button type="button" class="sq" id="v-prev" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" class="sq" id="v-next" aria-label="Следующая работа"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <button type="button" class="sq" id="v-close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</dialog>
+
+<script>window.SITE = {"works":[{"img":"eye-red","big":true,"name":"Красный росчерк","group":"Глаза","zone":"Предплечье","note":"Основной упор я хотел сделать именно на исполнение и текстуру"},{"img":"leg","name":"Когти","group":"Киберсигилл","zone":"Нога"},{"img":"cells","name":"Ткань","group":"Абстракция","zone":"Рука","note":"В нём я смешал многие стили, в которых люблю работать"},{"img":"knight","name":"Первый рыцарь","group":"Тёмное","zone":"Плечо","note":"Первый рыцарь нашёл своё место на коже"},{"img":"eye-star","name":"Вспышка","group":"Глаза","zone":"Предплечье"},{"img":"spider","name":"Паук","group":"Киберсигилл","zone":"Рёбра","note":"Только посмотрите на эту текстуру"},{"img":"claw","name":"Крюк","group":"Абстракция","zone":"Рука"},{"img":"eye-sword","name":"Взгляд и клинок","group":"Глаза","zone":"Предплечье"},{"img":"centipede","name":"Сколопендра","group":"Тёмное","zone":"Предплечье"},{"img":"eye-line","name":"Пунктир","group":"Глаза","zone":"Рука","note":"Хотелось попробовать что-то новое"},{"img":"wrist","name":"Разлом","group":"Абстракция","zone":"Предплечье"},{"img":"knee","big":true,"name":"Кость","group":"Киберсигилл","zone":"Колено","note":"Забрали один из первых моих эскизов. Очень кайфанул от работы"},{"img":"eye-double","name":"Двое","group":"Глаза","zone":"Предплечье"},{"img":"mouth","name":"Укус","group":"Тёмное","zone":"Предплечье"},{"img":"wing","name":"Красная жила","group":"Абстракция","zone":"Рука"},{"img":"branches","name":"Ветви","group":"Киберсигилл","zone":"Рука"},{"img":"sun","name":"Чёрное солнце","group":"Тёмное","zone":"Грудь"},{"img":"eye-legs","name":"Глаз на ногах","group":"Глаза","zone":"Голень"},{"img":"skull","name":"Череп в листве","group":"Тёмное","zone":"Предплечье"},{"img":"eye-thorn","name":"Щель","group":"Глаза","zone":"Предплечье"},{"img":"cathedral","name":"Собор","group":"Тёмное","zone":"Кисть","note":"На третьем сеансе добавили собор, давний гештальт клиентки"},{"img":"eye-frame","name":"Стоп-кадр","group":"Глаза","zone":"Предплечье"}],"sketches":[{"img":"s-crane","name":"Журавль"},{"img":"s-skeleton","name":"Скелет в доспехах"},{"img":"s-star","name":"Звезда"},{"img":"s-knight","name":"Рыцарь на колене"},{"img":"s-shin","name":"Кость на голень"},{"img":"s-greyhound","name":"Борзая"},{"img":"s-lines","name":"Линии на руку"}],"direct":"https://ig.me/m/bonn.ttt","telegram":"https://t.me/bonn_tattoo"};</script>
+<script src="app.js?v=mxuktysr"></script>
+</body>
+</html>
