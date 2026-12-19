@@ -59,7 +59,7 @@
     opened = i;
     $('#v-img').src = 'img/' + w.img + '.webp';
     $('#v-img').alt = w.name + ', ' + w.style;
-    $('#v-no').textContent = 'Плита ' + w.no;
+    $('#v-no').textContent = 'Работа ' + w.no;
     $('#v-name').textContent = w.name;
     $('#v-meta').textContent = w.zones.join(', ') + ' · ' + w.style;
     $('#v-note').textContent = w.note;
