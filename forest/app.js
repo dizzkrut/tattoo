@@ -91,11 +91,9 @@
 
   /* ---------- Карта зон ---------- */
   const chosen = new Set();
-  const zoneEls = $$('.zone');
   const chipEls = $$('.zone-chip');
 
   function paintZones() {
-    zoneEls.forEach((el) => el.classList.toggle('on', chosen.has(el.dataset.zone)));
     chipEls.forEach((el) => el.setAttribute('aria-pressed', chosen.has(el.dataset.zone)));
     buildMessage();
   }
@@ -103,15 +101,7 @@
     chosen.has(zone) ? chosen.delete(zone) : chosen.add(zone);
     paintZones();
   }
-  // Наведение подсвечивает зону сразу и на фигурах, и в списке
-  function hot(zone, on) {
-    zoneEls.concat(chipEls).forEach((el) => { if (el.dataset.zone === zone) el.classList.toggle('hot', on); });
-  }
-  zoneEls.concat(chipEls).forEach((el) => {
-    el.addEventListener('click', () => toggleZone(el.dataset.zone));
-    el.addEventListener('mouseenter', () => hot(el.dataset.zone, true));
-    el.addEventListener('mouseleave', () => hot(el.dataset.zone, false));
-  });
+  chipEls.forEach((el) => el.addEventListener('click', () => toggleZone(el.dataset.zone)));
 
   // «Хочу в эту зону» из просмотра: переносим зоны работы в заявку
   $('#v-want').addEventListener('click', () => {
