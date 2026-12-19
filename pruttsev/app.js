@@ -269,6 +269,14 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
+// На телефоне чат открываем в этой же вкладке: новая осталась бы пустой (about:blank)
+// после перехода в приложение. На компьютере сайт остаётся открытым, чат в новой вкладке.
+const touch = matchMedia('(pointer: coarse)').matches;
+function openChat(url) {
+  if (touch) location.href = url;
+  else window.open(url, '_blank', 'noopener');
+}
+
 $('#form').addEventListener('submit', (e) => {
   e.preventDefault();
   const via = e.submitter?.dataset.via || 'tg';
@@ -290,13 +298,14 @@ $('#form').addEventListener('submit', (e) => {
   addSticker(`<b>Hello</b><small>i’m</small><span class="who">${esc(name)}</span>`, phone.matches ? 50 : 46, phone.matches ? 42 : 55, phone.matches ? 42 : 14, -6, 0, 'hello');
 
   if (via === 'tg') {
-    window.open(`${DATA.telegram}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     $('#doneNote').textContent = U('opened');
+    openChat(`${DATA.telegram}?text=${encodeURIComponent(text)}`);
   } else {
-    // сначала копируем, потом открываем чат: в новой вкладке буфер уже недоступен
     const url = via === 'wa' ? DATA.whatsapp : DATA.direct;
-    copy(text).then((ok) => { $('#doneNote').textContent = ok ? U('copied') : text; });
-    window.open(url, '_blank', 'noopener');
+    const copying = copy(text).then((ok) => { $('#doneNote').textContent = ok ? U('copied') : text; });
+    // на телефоне ждём, пока текст скопируется, иначе переход оборвёт копирование
+    if (touch) copying.then(() => openChat(url));
+    else openChat(url);
   }
 });
 
