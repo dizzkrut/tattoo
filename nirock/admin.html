@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Кабинет nirock (демо)</title>
+<meta name="theme-color" content="#18100d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Piazzolla:wght@500;800;900&display=swap">
+<style>
+:root {
+  --page: #f1dac3; --card: #fdf5ec; --skin: #d69f74; --lit: #ebc29c; --ink: #18100d; --soft: #6d4f3c; --line: #d9b897; --lily: #9c1c26;
+  --head: Piazzolla, Georgia, serif; --text: "Alegreya Sans", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 400 18px/1.45 var(--text); }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--lily); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 900; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4vw, 52px); }
+h3 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--ink); color: var(--lit); padding: 26px 0; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
+.logo { font: 900 28px/1 var(--head); text-decoration: none; padding: 0 24px 28px; letter-spacing: -.03em; }
+.tabs { display: flex; flex-direction: column; }
+.tab { display: flex; justify-content: space-between; align-items: center; text-align: left; min-height: 50px; padding: 8px 24px; border: 0; background: transparent; font-size: 19px; transition: background .2s; }
+.tab[aria-current="page"] { background: var(--skin); color: var(--ink); font-weight: 700; }
+.tab b { min-width: 26px; padding: 1px 7px; background: var(--lily); color: #fff; font-size: 16px; text-align: center; }
+.tab b:empty { display: none; }
+.side-end { margin-top: auto; padding: 0 24px; display: grid; gap: 12px; font-size: 17px; }
+.side-end button { border: 0; background: transparent; padding: 0; text-align: left; text-decoration: underline; min-height: 32px; }
+main { padding: clamp(24px, 3.4vw, 52px); max-width: 1240px; width: 100%; }
+.sub { color: var(--soft); max-width: 44em; margin: 10px 0 28px; }
+
+.btn { min-height: 46px; padding: 9px 18px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--lit); font-weight: 700; transition: background .2s, color .2s; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.btn.line { background: transparent; color: var(--ink); font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.card { background: var(--card); padding: 22px; }
+label { display: grid; gap: 5px; font-size: 16px; color: var(--soft); }
+.in { width: 100%; min-height: 46px; padding: 8px 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 18px; }
+textarea.in { resize: vertical; }
+.tag { font-size: 16px; color: var(--soft); }
+
+/* Сегодня */
+.today { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.mood { background: var(--skin); padding: 24px 24px 26px; position: sticky; top: 30px; }
+.mood .beast { position: relative; width: 74%; margin: 0 auto 20px; aspect-ratio: 900 / 1477; }
+.mood .beast img { width: 100%; height: 100%; }
+.mood p { font: 800 25px/1.1 var(--head); }
+.mood small { display: block; font-size: 17px; margin-top: 8px; line-height: 1.35; }
+.todo { list-style: none; padding: 0; display: grid; gap: 10px; }
+.todo li { background: var(--card); padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; align-items: center; }
+.todo p { color: var(--soft); margin-top: 3px; }
+.free { background: var(--card); padding: 34px 26px; }
+
+/* Заявки */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; align-items: start; margin-top: 20px; }
+.req { display: grid; gap: 14px; }
+.req.fresh { box-shadow: inset 0 0 0 3px var(--lily); }
+.req header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.req dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; }
+.req dt { color: var(--soft); }
+.req dd { margin: 0; font-weight: 500; }
+.req .idea { font: 500 19px/1.35 var(--head); }
+.req img { height: 120px; width: auto; mix-blend-mode: multiply; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.three { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.three label:first-child { grid-column: 1 / -1; }
+.chip { min-height: 44px; padding: 7px 14px; border: 1.5px solid var(--ink); background: transparent; transition: background .2s; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--lit); }
+
+/* Календарь */
+.cal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.cal-head b { font: 800 24px/1 var(--head); min-width: 210px; text-align: center; }
+.sq { width: 46px; height: 46px; border: 1.5px solid var(--ink); background: transparent; display: grid; place-items: center; padding: 0; }
+.sq svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.month > small { text-align: center; color: var(--soft); font-size: 16px; }
+.day { min-height: 92px; padding: 8px; border: 0; background: var(--card); text-align: left; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.day b { font-weight: 500; }
+.day span { font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+.day em { font-style: normal; }
+.day.off { background: repeating-linear-gradient(135deg, #e3c3a5 0 6px, transparent 6px 12px); }
+.day.busy { background: var(--ink); color: var(--lit); }
+.day.now { box-shadow: inset 0 0 0 3px var(--lily); }
+.day:disabled { opacity: .5; cursor: default; }
+
+/* Эскизы */
+.inks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 20px; }
+.inks .card { display: grid; gap: 12px; }
+.inks .pic { height: 210px; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.add { display: grid; grid-template-columns: 1fr 1fr 1.2fr auto; gap: 12px; align-items: end; }
+
+/* Съёмка и студия */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: start; }
+.split h3 { margin-bottom: 14px; }
+.memo { display: grid; gap: 14px; }
+.list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.list li { background: var(--card); padding: 16px 18px; display: grid; gap: 10px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.steps i { height: 6px; background: var(--line); }
+.steps i.on { background: var(--lily); }
+.switch { display: flex; align-items: center; gap: 12px; font-size: 19px; color: var(--ink); cursor: pointer; min-height: 44px; }
+.switch input { width: 26px; height: 26px; accent-color: var(--lily); flex: none; }
+.sum { font: 800 24px/1.2 var(--head); margin: 16px 0; }
+section + section { margin-top: 34px; }
+
+dialog { border: 0; padding: 0; margin: auto; width: min(560px, calc(100vw - 32px)); background: var(--card); color: var(--ink); }
+dialog::backdrop { background: #18100db8; }
+.sheet { padding: 26px; display: grid; gap: 16px; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--ink); color: var(--lit); padding: 13px 22px; z-index: 50; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+
+@media (hover: hover) {
+  .btn:hover { background: var(--lily); border-color: var(--lily); color: #fff; }
+  .btn.line:hover, .sq:hover { background: var(--ink); border-color: var(--ink); color: var(--lit); }
+  .chip:not([aria-pressed="true"]):hover { background: #18100d1c; }
+  .tab:not([aria-current]):hover { background: #ffffff1a; }
+  .day.free-day:hover { background: #fff; }
+}
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .side { position: static; height: auto; padding: 14px 20px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .logo { padding: 0; }
+  .side-end { margin: 0; padding: 0; display: flex; gap: 18px; align-items: center; }
+  .tabs { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; background: var(--ink); display: grid; grid-template-columns: repeat(6, 1fr); padding-bottom: env(safe-area-inset-bottom); }
+  .tab { position: relative; justify-content: center; text-align: center; min-height: 60px; padding: 4px 0; font-size: 13.5px; letter-spacing: -.01em; }
+  .tab b { position: absolute; top: 3px; right: 4px; font-size: 12px; line-height: 16px; min-width: 18px; padding: 0 4px; }
+  main { padding: 26px 20px 110px; }
+  .today, .split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .mood { position: static; order: -1; display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; padding: 16px 20px; }
+  .mood .beast { width: 100%; margin: 0; }
+  .add { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .todo li { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .inks { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .inks .card { padding: 14px; }
+  .inks .pic { height: 150px; }
+  .month { gap: 3px; }
+  .day { min-height: 58px; padding: 5px; }
+  .day span { font-size: 12px; white-space: nowrap; }
+  .day em { display: none; }
+  .cal-head b { min-width: 0; flex: 1; font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="side">
+    <a class="logo" href="index.html">nirock</a>
+    <nav class="tabs" id="tabs" aria-label="Разделы кабинета"></nav>
+    <div class="side-end"><a href="index.html">На сайт</a><button type="button" id="reset">Сбросить демо</button></div>
+  </div>
+  <main id="panel"></main>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><form method="dialog" class="sheet">
+  <h3 id="sheetTitle"></h3>
+  <label>Текст можно поправить перед отправкой<textarea class="in" id="sheetText" rows="9"></textarea></label>
+  <div class="row"><button type="button" class="btn" id="sheetCopy">Скопировать</button><button class="btn line">Закрыть</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>const DATA = {"ig":"tattoo.nirock","filters":[{"id":"dragon","name":"Драконы"},{"id":"snake","name":"Змеи и пауки"},{"id":"demon","name":"Демоны и герои"},{"id":"line","name":"Цветы и линии"}],"works":[{"img":"dragon-brush","group":"dragon","name":"Дракон кистью","note":"«Можно долго сидеть, буквально ковыряться в каждой маленькой детали»"},{"img":"snake-lilies","group":"snake","name":"Змея и красные лилии","note":"Фото на этапе заживления"},{"img":"skull","group":"demon","name":"Череп с рогами","note":"«Около 8 часов работы с перерывами»"},{"img":"dragon-shoulder","group":"dragon","name":"Дракон на плече","note":"Индивидуальный эскиз, 2 сеанса"},{"img":"rose","group":"line","name":"Роза и сердце","note":"«Роза, сердце и немного хаоса в линиях»"},{"img":"spider","group":"snake","name":"Паук","note":"Парная работа. На второй стороне пары скорпион"},{"img":"sakura","group":"line","name":"Сакура","note":"Первый сеанс рукава, от локтя до запястья"},{"img":"hannya","group":"demon","name":"Маска демона"},{"img":"snake-arm","group":"snake","name":"Змея на предплечье","note":"«Иногда красота это не идеальная форма»"},{"img":"dragon-tamed","group":"dragon","name":"Дракон с лилией","note":"«Приручаю драконов»"},{"img":"tiger","group":"demon","name":"Тигр и паучьи лилии","note":"«Плюс удалось красиво перекрыть шрамы»"},{"img":"smoke","group":"line","name":"Дым и бабочки","note":"«Что-то между дымом и линиями»"},{"img":"snake-brush","group":"snake","name":"Змея кистью"},{"img":"chrysanthemum","group":"line","name":"Хризантема","note":"«Объёмная, живая, с движением». Второй сеанс рукава"},{"img":"geisha","group":"demon","name":"Гейша"},{"img":"dragon-lily","group":"dragon","name":"Дракон и паучьи лилии"},{"img":"katana","group":"demon","name":"Катана"},{"img":"snake-cover","group":"snake","name":"Чёрная змея","note":"Перекрытие старой татуировки"},{"img":"kanji","group":"line","name":"Надпись на японском"},{"img":"tiger-mask","group":"demon","name":"Тигр в огне"},{"img":"beetle","group":"demon","name":"Королева жуков"}],"sketches":[{"id":"spider","name":"Паук","size":"бок, бедро"},{"id":"snake","name":"Змея","size":"бок, спина"},{"id":"rose","name":"Роза","size":"рёбра, бедро"},{"id":"dragon","name":"Дракон","size":"спина, бок"}],"what":["Новая работа","Свободный эскиз","Перекрытие","Продолжить рукав","Обучение","Место в студии"],"zones":["Предплечье","Плечо","Весь рукав","Спина","Рёбра, бок","Грудь","Нога","Шея","Другое"],"sizes":["до 10 см","10–20 см","20–35 см","ещё крупнее"],"samples":[{"name":"Аружан","what":"Продолжить рукав","zone":"Весь рукав","size":"ещё крупнее","idea":"Есть хризантема на плече, хочу довести до запястья","status":"new","ago":0},{"name":"Ерлан","what":"Обучение","idea":"Рисую давно, машинку ни разу не держал. С чего начать?","status":"new","ago":1},{"name":"Дана","what":"Перекрытие","zone":"Предплечье","size":"10–20 см","idea":"Старая надпись, хочу спрятать под змею","status":"talk","ago":2},{"name":"Тимур","what":"Новая работа","zone":"Предплечье","size":"20–35 см","idea":"Дракон, как на боку в вашем посте","status":"booked","ago":9,"dateIn":1,"time":"14:00"},{"name":"Камила","what":"Новая работа","zone":"Рёбра, бок","size":"20–35 см","idea":"Ветка сакуры с чёрными тенями","status":"booked","ago":12,"dateIn":5,"time":"12:00"},{"name":"Мадина","what":"Новая работа","zone":"Плечо","size":"10–20 см","idea":"Лотос","status":"done","ago":45,"dateIn":-31,"time":"13:00"}],"shoots":[{"name":"Змея на лопатке","stage":0},{"name":"Сакура, готовый рукав","stage":1},{"name":"Маска на икре","stage":2}],"masters":[{"name":"Мастер 1","rent":50000,"paid":true},{"name":"Мастер 2","rent":50000,"paid":false}],"guests":[{"name":"Гостевой мастер","fromIn":8,"toIn":12}],"memo":{"Фон":"Чёрная ткань","Свет":"Одна лампа сбоку, чуть выше тату","Расстояние":"Вытянутая рука, зум 2×","Ракурс":"Камера ровно напротив центра работы","Обработка":"Тёплый тон, чёрный сильнее, зерна чуть-чуть"}};</script>
+<script src="store.js"></script>
+<script src="dragon.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
