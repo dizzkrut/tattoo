@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Форест ↟ Татуировки в Алматы: blackwork, dark ornamental, тотальное перекрытие</title>
+<meta name="description" content="Форест — татуировщик из Алматы. Blackwork, dark ornamental, тотальное перекрытие и проекты на всё тело. Консультация и запись — в директ.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b0c'/%3E%3Cpath d='M12 5v22M12 9l11 5M12 17l9 4' stroke='%23e8e4da' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ink: #0a0b0c;
+  --ink-2: #101213;
+  --ink-3: #171a1c;
+  --bone: #e8e4da;
+  --mute: #8f8c85;
+  --line: rgba(232, 228, 218, .14);
+  --line-2: rgba(232, 228, 218, .28);
+  --red: #c4202a;
+  --serif: 'Forum', 'Times New Roman', serif;
+  --sans: 'Onest', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --pad: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--ink); color: var(--bone);
+  font: 300 17px/1.65 var(--sans);
+  overflow-x: hidden;
+}
+/* Плёночное зерно поверх всего, как на его чёрно-белых кадрах */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+::selection { background: var(--red); color: #fff; }
+.wrap { padding-inline: var(--pad); max-width: 1480px; margin-inline: auto; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.up { width: .8em; height: .8em; display: inline-block; vertical-align: -.05em; }
+h1, h2, h3 { font-weight: 400; }
+h2 { font: 400 clamp(40px, 6.4vw, 92px)/.95 var(--serif); letter-spacing: -.01em; }
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px;
+  font: 500 14px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--bone); transition: background .25s, color .25s, border-color .25s;
+}
+.btn:hover { background: var(--bone); color: var(--ink); }
+.btn.solid { background: var(--bone); color: var(--ink); }
+.btn.solid:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.ghost { border-color: var(--line-2); }
+.btn svg { width: 14px; height: 14px; }
+
+/* ---------- Шапка ---------- */
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+  padding: 18px var(--pad); transition: background .3s, backdrop-filter .3s, border-color .3s; border-bottom: 1px solid transparent;
+}
+.top.solid { background: rgba(10, 11, 12, .82); backdrop-filter: blur(10px); border-color: var(--line); }
+.logo { display: block; width: 132px; color: var(--bone); }
+.logo svg { width: 100%; height: auto; overflow: visible; }
+.top nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); }
+.top nav a { text-decoration: none; font: 400 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); transition: color .2s; }
+.top nav a:hover { color: var(--bone); }
+.top nav a.cta { color: var(--ink); background: var(--bone); padding: 12px 18px; }
+.top nav a.cta:hover { background: var(--red); color: #fff; }
+
+/* ---------- Первый экран ---------- */
+.hero { min-height: 100svh; display: grid; align-items: center; padding-block: 110px 56px; position: relative; }
+.hero::after { /* тонкая вертикальная линия-ось, как ось тела на плите */
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); pointer-events: none; opacity: .5;
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 90px); align-items: center; position: relative; z-index: 1; }
+.kicker { margin-bottom: clamp(24px, 4vh, 48px); }
+.kicker b { color: var(--red); font-weight: 500; }
+.q { font: 300 clamp(18px, 2.1vw, 28px)/1.3 var(--sans); color: var(--mute); }
+.ans { display: block; font: 400 clamp(110px, 19vw, 300px)/.82 var(--serif); letter-spacing: -.03em; margin: .06em 0 .1em -.04em; }
+.ans i { font-style: normal; color: var(--red); }
+.lead { max-width: 36ch; font-size: clamp(17px, 1.5vw, 20px); color: rgba(232, 228, 218, .82); }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.stats { display: flex; gap: clamp(22px, 4vw, 56px); margin-top: clamp(34px, 6vh, 64px); padding-top: 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.stats div b { display: block; font: 400 clamp(26px, 3vw, 40px)/1 var(--serif); }
+.stats div span { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+
+/* Работа в рамке: паспарту и табличка, как в музее */
+.frame { position: relative; }
+.frame-in {
+  background: #14110f; padding: clamp(8px, 1vw, 12px); border: 1px solid var(--line-2);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 0 1px #000;
+}
+.mat { background: var(--bone); padding: clamp(16px, 2.4vw, 34px); }
+.mat img { width: 100%; filter: contrast(1.04); }
+.plaque { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.plaque span:first-child { color: var(--bone); }
+.stamp { position: absolute; right: -14px; top: -14px; width: 74px; height: 74px; border-radius: 50%; border: 1px solid var(--red); color: var(--red); display: grid; place-items: center; text-align: center; font: 500 10px/1.25 var(--mono); letter-spacing: .1em; text-transform: uppercase; background: var(--ink); transform: rotate(10deg); }
+
+/* ---------- Бегущая строка ---------- */
+.strip { border-block: 1px solid var(--line); overflow: hidden; padding: 20px 0; }
+.strip-in { display: flex; width: max-content; animation: slide 46s linear infinite; }
+.strip-in span { display: flex; align-items: center; gap: 36px; padding-right: 36px; font: 400 clamp(22px, 2.6vw, 34px)/1 var(--serif); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.strip-in svg { width: 14px; height: 14px; color: var(--red); flex: none; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Блоки ---------- */
+section { padding-block: clamp(80px, 12vw, 170px); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: clamp(30px, 5vw, 64px); }
+.head p { max-width: 38ch; color: var(--mute); }
+
+/* Атлас */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(30px, 4vw, 50px); }
+.filter { padding: 10px 18px; border: 1px solid var(--line-2); font: 400 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); transition: all .2s; }
+.filter:hover { color: var(--bone); border-color: var(--bone); }
+.filter[aria-pressed=true] { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+.count { margin-left: auto; align-self: center; }
+.atlas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.plate[hidden] { display: none; }
+.plate.down { margin-top: clamp(30px, 5vw, 70px); }
+.plate-btn { display: block; width: 100%; text-align: left; border: 1px solid var(--line); padding: 8px; background: var(--ink-2); transition: border-color .3s, transform .4s; }
+.plate-btn:hover { border-color: var(--line-2); transform: translateY(-4px); }
+.plate-img { position: relative; display: block; overflow: hidden; background: #000; }
+.plate-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .4s; filter: grayscale(.15); }
+.plate-btn:hover img { transform: scale(1.045); filter: none; }
+.plate-no { position: absolute; left: 0; top: 0; padding: 7px 10px; background: var(--ink); font: 500 11px/1 var(--mono); letter-spacing: .12em; }
+.plate-btn:hover .plate-no { background: var(--red); color: #fff; }
+.plate-cap { display: block; padding: 14px 6px 8px; }
+.plate-cap b { display: block; font: 400 clamp(18px, 1.6vw, 22px)/1.2 var(--serif); }
+.plate-cap i { display: block; margin-top: 4px; font: 400 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); font-style: normal; }
+.more { margin-top: 56px; display: flex; justify-content: center; }
+
+/* Метод */
+.method { background: var(--ink-2); border-block: 1px solid var(--line); }
+.method-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 7vw, 120px); align-items: start; }
+.quote { font: 400 clamp(24px, 2.6vw, 36px)/1.25 var(--serif); margin-block: 28px 12px; max-width: 24ch; }
+.quote + .mono { margin-bottom: 44px; }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding-block: 26px; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps .no { font: 400 34px/1 var(--serif); color: var(--red); }
+.steps h3 { font: 400 26px/1.1 var(--serif); margin-bottom: 8px; }
+.steps p { color: rgba(232, 228, 218, .72); max-width: 46ch; font-size: 16px; }
+.method-pics { position: relative; padding-bottom: 80px; }
+.method-pics figure { margin: 0; }
+.method-pics .a { width: 78%; }
+.method-pics .b { width: 58%; position: absolute; right: 0; bottom: 0; border: 8px solid var(--ink-2); }
+.method-pics figcaption { margin-top: 10px; max-width: 38%; }
+
+/* Перекрытие */
+.cover-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(30px, 7vw, 110px); align-items: center; }
+.cover h2 { margin-bottom: 26px; }
+.cover p { max-width: 40ch; color: rgba(232, 228, 218, .8); margin-bottom: 14px; }
+.cover .actions { margin-top: 32px; }
+.cover figure { margin: 0; }
+
+/* О мастере */
+.about { background: var(--ink-2); border-block: 1px solid var(--line); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(30px, 7vw, 110px); align-items: center; }
+.about-pics { position: relative; padding-bottom: 60px; }
+.about-pics .p1 { width: 82%; border: 1px solid var(--line-2); padding: 10px; background: var(--ink); }
+.about-pics .p2 { width: 52%; position: absolute; right: 0; bottom: 0; border: 8px solid var(--ink-2); }
+.about h2 { margin-block: 18px 28px; }
+.about p { max-width: 46ch; color: rgba(232, 228, 218, .82); margin-bottom: 16px; }
+.facts { list-style: none; padding: 0; margin-top: 36px; border-top: 1px solid var(--line); }
+.facts li { display: flex; justify-content: space-between; gap: 20px; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts li span:first-child { font: 400 11px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); flex: none; }
+.facts li span:last-child { text-align: right; }
+
+/* Запись */
+.book-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(30px, 6vw, 100px); align-items: start; }
+.map { position: sticky; top: 90px; border: 1px solid var(--line); padding: clamp(18px, 3vw, 34px); background: var(--ink-2); }
+.bodies { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.body { text-align: center; }
+.body svg { width: 100%; max-height: 54vh; overflow: visible; }
+.body figcaption { margin-top: 6px; font: 400 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.skull, .zone { vector-effect: non-scaling-stroke; }
+.body .skull { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.body .zone { fill: rgba(232, 228, 218, .03); stroke: var(--line-2); stroke-width: 1; cursor: pointer; transition: fill .2s, stroke .2s; stroke-linejoin: round; }
+.body .zone:hover, .body .zone.hot { fill: rgba(196, 32, 42, .28); stroke: var(--red); }
+.body .zone.on { fill: var(--red); stroke: var(--red); }
+.zone-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+.zone-chip { padding: 9px 14px; border: 1px solid var(--line-2); font: 400 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: all .2s; text-align: left; }
+.zone-chip small { display: block; margin-top: 2px; font-size: 10px; text-transform: none; letter-spacing: .04em; color: var(--mute); }
+.zone-chip:hover, .zone-chip.hot { border-color: var(--red); }
+.zone-chip[aria-pressed=true] { background: var(--red); border-color: var(--red); color: #fff; }
+.zone-chip[aria-pressed=true] small { color: rgba(255, 255, 255, .75); }
+
+form { display: grid; gap: 30px; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend, .lab { display: block; margin-bottom: 12px; font: 400 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: block; padding: 11px 16px; border: 1px solid var(--line-2); font-size: 15px; cursor: pointer; transition: all .2s; }
+.chip:hover span { border-color: var(--bone); }
+.chip input:checked + span { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.chip input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 3px; }
+.field input, .field textarea { width: 100%; background: transparent; color: var(--bone); border: 0; border-bottom: 1px solid var(--line-2); padding: 10px 0; font: 300 19px/1.4 var(--sans); border-radius: 0; transition: border-color .2s; }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: 0; border-color: var(--red); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(143, 140, 133, .7); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.msg { border: 1px dashed var(--line-2); padding: 18px 20px; font: 400 14px/1.7 var(--mono); color: rgba(232, 228, 218, .78); white-space: pre-wrap; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.status { font: 400 12px/1.5 var(--mono); letter-spacing: .06em; color: var(--mute); min-height: 18px; }
+.status.err { color: var(--red); }
+.note { font-size: 14px; color: var(--mute); max-width: 52ch; }
+
+/* ---------- Подвал ---------- */
+footer { padding: clamp(60px, 9vw, 120px) 0 36px; border-top: 1px solid var(--line); overflow: hidden; }
+.foot-logo { color: var(--bone); opacity: .9; margin-bottom: clamp(36px, 6vw, 80px); }
+.foot-logo svg { width: 100%; height: auto; display: block; }
+.foot-row { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+.foot-row a { text-decoration: none; border-bottom: 1px solid var(--line-2); transition: border-color .2s, color .2s; }
+.foot-row a:hover { color: var(--red); border-color: var(--red); }
+.foot-col { display: grid; gap: 8px; }
+.demo { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Просмотр работы ---------- */
+dialog { padding: 0; border: 0; background: var(--ink); color: var(--bone); width: min(1080px, 94vw); max-height: 94vh; overflow: hidden; }
+dialog::backdrop { background: rgba(0, 0, 0, .86); backdrop-filter: blur(4px); }
+.v-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-height: 94vh; }
+.v-img { background: #000; display: grid; place-items: center; min-height: 0; }
+.v-img img { width: 100%; max-height: 94vh; object-fit: contain; }
+.v-info { padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+.v-info h3 { font: 400 clamp(28px, 3.4vw, 46px)/1.05 var(--serif); }
+.v-info p { color: rgba(232, 228, 218, .8); }
+.v-info .actions { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.v-nav { display: flex; gap: 8px; }
+.v-nav button, .v-close { width: 46px; height: 46px; border: 1px solid var(--line-2); display: grid; place-items: center; transition: all .2s; }
+.v-nav button:hover, .v-close:hover { background: var(--bone); color: var(--ink); }
+.v-close { position: absolute; right: 12px; top: 12px; background: var(--ink); z-index: 2; }
+.v-nav svg, .v-close svg { width: 16px; height: 16px; }
+
+/* ---------- Появление при прокрутке ---------- */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1100px) { .atlas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .hero::after { display: none; }
+  .hero-grid, .method-grid, .cover-grid, .about-grid, .book-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 96px; }
+  .ans { font-size: clamp(120px, 38vw, 260px); }
+  .frame { max-width: 440px; margin-inline: auto; width: 100%; }
+  .map { position: static; }
+  .body svg { max-height: 44vh; }
+  .top nav a:not(.cta) { display: none; }
+  .v-grid { grid-template-columns: 1fr; overflow: auto; }
+  .v-img img { max-height: 56vh; }
+  .count { display: none; }
+  .method-pics { max-width: 520px; }
+  .about-pics { max-width: 460px; }
+}
+@media (max-width: 760px) {
+  .atlas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plate-btn { padding: 5px; }
+  .plate-cap { padding: 10px 3px 4px; }
+  .plate-cap i { font-size: 10px; letter-spacing: .04em; }
+  .two { grid-template-columns: 1fr; gap: 30px; }
+  .logo { width: 108px; }
+  .stamp { right: -6px; top: -18px; width: 64px; height: 64px; font-size: 9px; }
+  .btn { padding: 15px 20px; }
+  .steps li { grid-template-columns: 46px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .strip-in { animation: none; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Значки: руническая подпись, стрелка «↟» из его ника, стрелки просмотра -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="word" viewBox="-6 -4 560 128">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter" stroke-linecap="square">
+      <path d="M30 0V118M30 14L80 40M30 54L70 72M18 68H42"/>
+      <path d="M134 12L172 60L134 108L96 60ZM134 36V84"/>
+      <path d="M206 12V112M206 12L254 32L206 62M220 64L260 112M196 94H216"/>
+      <path d="M306 12V112M306 12L352 26M306 62L344 68M306 110L352 98"/>
+      <path d="M440 14L398 34L436 62L396 92L444 110"/>
+      <path d="M470 16H540M505 0V118M505 16L496 34M505 16L514 34"/>
+    </g>
+    <circle cx="2" cy="112" r="3.2" fill="currentColor"/><circle cx="552" cy="112" r="3.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="up" viewBox="0 0 16 16"><path d="M8 15V3M3 8l5-5 5 5M3 13l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="back" viewBox="0 0 16 16"><path d="M15 8H2M7 3L2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="x" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="logo" href="#" aria-label="Форест, наверх"><svg viewBox="-6 -4 560 128"><use href="#word"/></svg></a>
+  <nav>
+    <a href="#atlas">Атлас</a>
+    <a href="#metod">Метод</a>
+    <a href="#o-mastere">О мастере</a>
+    <a class="cta" href="#zapis">Запись</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ Первый экран ============ -->
+<section class="hero" style="padding-bottom:56px">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="mono kicker"><b>Алматы</b> · Blackwork · Dark ornamental · Тотальное перекрытие</p>
+      <p class="q">Сколько у вас татуировок?</p>
+      <h1 class="ans">Одна<i>.</i></h1>
+      <p class="lead">Форест строит проекты на всё тело как один рисунок: от анатомии, от руки, без повторов. Консультация и запись — в директ.</p>
+      <div class="actions">
+        <a class="btn solid" href="#zapis">Выбрать зону <svg><use href="#arrow"/></svg></a>
+        <a class="btn ghost" href="#atlas">Смотреть работы</a>
+      </div>
+      <div class="stats">
+        <div><b>1 614</b><span>публикаций</span></div>
+        <div><b>5 997</b><span>подписчиков</span></div>
+        <div><b>Алматы</b><span>принимает</span></div>
+      </div>
+    </div>
+    <figure class="frame rv" style="margin:0">
+      <div class="stamp">Проект<br>F26</div>
+      <div class="frame-in"><div class="mat"><img src="img/back.webp" width="760" height="950" alt="Спина, проект целиком: чёрные формы идут вдоль мышц" fetchpriority="high"></div></div>
+      <figcaption class="plaque mono"><span>Плита I · Спина, проект целиком</span><span>Blackwork</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="strip-in">
+  <span>Blackwork <svg><use href="#up"/></svg> Dark ornamental <svg><use href="#up"/></svg> Тотальное перекрытие <svg><use href="#up"/></svg> Фрихенд <svg><use href="#up"/></svg> Проекты на всё тело <svg><use href="#up"/></svg></span>
+  <span>Blackwork <svg><use href="#up"/></svg> Dark ornamental <svg><use href="#up"/></svg> Тотальное перекрытие <svg><use href="#up"/></svg> Фрихенд <svg><use href="#up"/></svg> Проекты на всё тело <svg><use href="#up"/></svg></span>
+</div></div>
+
+<!-- ============ Атлас работ ============ -->
+<section id="atlas">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Атлас работ</h2>
+      <p>12 плит из ленты. Полный архив — в Instagram, там больше полутора тысяч публикаций.</p>
+    </div>
+    <div class="filters rv" role="group" aria-label="Фильтр по зоне тела">
+      <button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button><button type="button" class="filter" data-filter="Рука" aria-pressed="false">Рука</button><button type="button" class="filter" data-filter="Кисть" aria-pressed="false">Кисть</button><button type="button" class="filter" data-filter="Шея и грудь" aria-pressed="false">Шея и грудь</button><button type="button" class="filter" data-filter="Торс и спина" aria-pressed="false">Торс и спина</button><button type="button" class="filter" data-filter="Нога" aria-pressed="false">Нога</button>
+      <span class="mono count" id="count"></span>
+    </div>
+    <ol class="atlas" id="atlas-grid">
+<li class="plate" data-i="0" data-group="Торс и спина">
+      <button type="button" class="plate-btn" aria-label="Открыть: Спина, проект целиком">
+        <span class="plate-img"><img src="img/s/back.webp" srcset="img/s/back.webp 460w, img/back.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Спина, проект целиком, Blackwork"><span class="plate-no">Пл. 01</span></span>
+        <span class="plate-cap"><b>Спина, проект целиком</b><i>Спина, Плечо · Blackwork</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="1" data-group="Торс и спина">
+      <button type="button" class="plate-btn" aria-label="Открыть: Лезвия">
+        <span class="plate-img"><img src="img/s/blade-torso.webp" srcset="img/s/blade-torso.webp 460w, img/blade-torso.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Лезвия, Blackwork"><span class="plate-no">Пл. 02</span></span>
+        <span class="plate-cap"><b>Лезвия</b><i>Торс, Плечо, Предплечье · Blackwork</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="2" data-group="Рука">
+      <button type="button" class="plate-btn" aria-label="Открыть: Рукав и ключица">
+        <span class="plate-img"><img src="img/s/ornament-sleeve.webp" srcset="img/s/ornament-sleeve.webp 460w, img/ornament-sleeve.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Рукав и ключица, Dark ornamental"><span class="plate-no">Пл. 03</span></span>
+        <span class="plate-cap"><b>Рукав и ключица</b><i>Плечо, Предплечье, Торс · Dark ornamental</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="3" data-group="Нога">
+      <button type="button" class="plate-btn" aria-label="Открыть: Живот и бедро">
+        <span class="plate-img"><img src="img/s/hip.webp" srcset="img/s/hip.webp 460w, img/hip.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Живот и бедро, Dark ornamental"><span class="plate-no">Пл. 04</span></span>
+        <span class="plate-cap"><b>Живот и бедро</b><i>Торс, Бедро · Dark ornamental</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="4" data-group="Рука">
+      <button type="button" class="plate-btn" aria-label="Открыть: Рука целиком">
+        <span class="plate-img"><img src="img/s/arm-tribal.webp" srcset="img/s/arm-tribal.webp 460w, img/arm-tribal.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Рука целиком, Dark ornamental"><span class="plate-no">Пл. 05</span></span>
+        <span class="plate-cap"><b>Рука целиком</b><i>Плечо, Предплечье, Кисть · Dark ornamental</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="5" data-group="Кисть">
+      <button type="button" class="plate-btn" aria-label="Открыть: Когти">
+        <span class="plate-img"><img src="img/s/claw.webp" srcset="img/s/claw.webp 460w, img/claw.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Когти, Blackwork"><span class="plate-no">Пл. 06</span></span>
+        <span class="plate-cap"><b>Когти</b><i>Предплечье, Кисть · Blackwork</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="6" data-group="Шея и грудь">
+      <button type="button" class="plate-btn" aria-label="Открыть: Шея">
+        <span class="plate-img"><img src="img/s/neck.webp" srcset="img/s/neck.webp 460w, img/neck.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Шея, Dark ornamental"><span class="plate-no">Пл. 07</span></span>
+        <span class="plate-cap"><b>Шея</b><i>Шея · Dark ornamental</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="7" data-group="Шея и грудь">
+      <button type="button" class="plate-btn" aria-label="Открыть: Грудь">
+        <span class="plate-img"><img src="img/s/chest.webp" srcset="img/s/chest.webp 460w, img/chest.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Грудь, Dark ornamental"><span class="plate-no">Пл. 08</span></span>
+        <span class="plate-cap"><b>Грудь</b><i>Торс · Dark ornamental</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="8" data-group="Кисть">
+      <button type="button" class="plate-btn" aria-label="Открыть: Кисть. Глаза">
+        <span class="plate-img"><img src="img/s/hand-eyes.webp" srcset="img/s/hand-eyes.webp 460w, img/hand-eyes.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Кисть. Глаза, Blackwork"><span class="plate-no">Пл. 09</span></span>
+        <span class="plate-cap"><b>Кисть. Глаза</b><i>Кисть, Предплечье · Blackwork</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="9" data-group="Рука">
+      <button type="button" class="plate-btn" aria-label="Открыть: Чёрное предплечье">
+        <span class="plate-img"><img src="img/s/blackout.webp" srcset="img/s/blackout.webp 460w, img/blackout.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Чёрное предплечье, Blackwork"><span class="plate-no">Пл. 10</span></span>
+        <span class="plate-cap"><b>Чёрное предплечье</b><i>Предплечье · Blackwork</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="10" data-group="Рука">
+      <button type="button" class="plate-btn" aria-label="Открыть: Шипы">
+        <span class="plate-img"><img src="img/s/thorn.webp" srcset="img/s/thorn.webp 460w, img/thorn.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Шипы, Blackwork"><span class="plate-no">Пл. 11</span></span>
+        <span class="plate-cap"><b>Шипы</b><i>Предплечье · Blackwork</i></span>
+      </button>
+    </li>
+<li class="plate" data-i="11" data-group="Нога">
+      <button type="button" class="plate-btn" aria-label="Открыть: Лилии">
+        <span class="plate-img"><img src="img/s/lilies.webp" srcset="img/s/lilies.webp 460w, img/lilies.webp 760w" sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" width="460" height="575" loading="lazy" alt="Лилии, Blackwork"><span class="plate-no">Пл. 12</span></span>
+        <span class="plate-cap"><b>Лилии</b><i>Бедро · Blackwork</i></span>
+      </button>
+    </li>
+    </ol>
+    <div class="more rv"><a class="btn ghost" href="https://www.instagram.com/forest_fil/" target="_blank" rel="noopener">Весь архив в Instagram <svg><use href="#arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ============ Метод ============ -->
+<section class="method" id="metod">
+  <div class="wrap method-grid">
+    <div>
+      <p class="mono rv">Метод</p>
+      <h2 class="rv" style="margin-top:18px">Сначала тело.<br>Потом рисунок.</h2>
+      <p class="quote rv">Фрихенд — способ анатомичного мышления.</p>
+      <p class="mono rv">Из рилса Фореста</p>
+      <ol class="steps rv">
+<li><span class="no">I</span><div><h3>Консультация</h3><p>Пишете в директ: куда, какого размера, что хотите. Если есть старая работа под перекрытие, присылаете фото.</p></div></li>
+<li><span class="no">II</span><div><h3>Эскиз на теле</h3><p>Рисунок строится от анатомии: Форест рисует фрихендом и подгоняет форму под мышцы и изгибы.</p></div></li>
+<li><span class="no">III</span><div><h3>Сеансы</h3><p>Большие проекты делаются по частям. Порядок и количество сеансов обсуждаются на консультации.</p></div></li>
+<li><span class="no">IV</span><div><h3>Заживление</h3><p>После сеанса вы получаете инструкцию по уходу, а в конце проекта — коррекцию, если она нужна.</p></div></li>
+      </ol>
+    </div>
+    <div class="method-pics rv">
+      <figure class="a"><img src="img/sketch.webp" width="760" height="950" loading="lazy" alt="Эскиз проекта на планшете"><figcaption class="mono">Эскиз проекта на планшете</figcaption></figure>
+      <figure class="b"><img src="img/print.webp" width="760" height="950" loading="lazy" alt="Проект всего тела, распечатанный в раме"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Перекрытие ============ -->
+<section class="cover" id="perekrytie">
+  <div class="wrap cover-grid">
+    <div>
+      <p class="mono rv">Тотальное перекрытие</p>
+      <h2 class="rv" style="margin-top:18px">Старая работа мешает?</h2>
+      <p class="rv">Форест перекрывает старые татуировки плотным чёрным и орнаментом: рисунок строится так, чтобы старая работа в нём не читалась.</p>
+      <p class="rv">Пришлите фото в директ: ответит, можно ли перекрыть и каким будет новый рисунок.</p>
+      <div class="actions rv"><a class="btn solid" href="https://ig.me/m/forest_fil" target="_blank" rel="noopener">Прислать фото в директ <svg><use href="#arrow"/></svg></a></div>
+    </div>
+    <figure class="rv"><div class="frame-in"><img src="img/blackout.webp" width="760" height="950" loading="lazy" alt="Предплечье, закрытое сплошным чёрным"></div><figcaption class="plaque mono"><span>Плита 10</span><span>Сплошной чёрный</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ О мастере ============ -->
+<section class="about" id="o-mastere">
+  <div class="wrap about-grid">
+    <div class="about-pics rv">
+      <img class="p1" src="img/forest.webp" width="760" height="950" loading="lazy" alt="Форест, татуировщик из Алматы">
+      <img class="p2" src="img/museum.webp" width="760" height="950" loading="lazy" alt="Форест в музее перед картиной">
+    </div>
+    <div>
+      <p class="mono rv">О мастере</p>
+      <h2 class="rv">Форест<br>Алматы</h2>
+      <p class="rv">Работает в чёрном: blackwork и dark ornamental. Любимая задача — большой проект на всё тело, который читается как один рисунок.</p>
+      <p class="rv">Проекты строит вместе с другими художниками: в части работ орнаментальную основу делает @tana.creator. Часть эскизов Форест рисует строго для себя, для вдохновения.</p>
+      <ul class="facts rv">
+        <li><span>Направления</span><span>Blackwork, dark ornamental, тотальное перекрытие</span></li>
+        <li><span>Город</span><span>Алматы</span></li>
+        <li><span>Запись</span><span>Консультация в директ</span></li>
+        <li><span>Instagram</span><span><a href="https://www.instagram.com/forest_fil/" target="_blank" rel="noopener">@forest_fil</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Запись ============ -->
+<section id="zapis">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Запись<br>на консультацию</h2>
+      <p>Отметьте на теле, где хотите работу, и заполните короткую заявку. Готовое сообщение уйдёт Форесту в директ.</p>
+    </div>
+    <div class="book-grid">
+      <div class="map rv">
+        <p class="lab">1 · Отметьте зоны</p>
+        <div class="bodies" id="bodies"><figure class="body"><svg viewBox="0 0 200 420" role="img" aria-label="Вид спереди">
+    <ellipse class="skull" cx="100" cy="28" rx="16" ry="20"/>
+    <polygon class="zone" data-zone="Плечо" points="62,66 80,64 78,108 64,158 46,158 50,104"/><polygon class="zone" data-zone="Плечо" points="138,66 120,64 122,108 136,158 154,158 150,104"/><polygon class="zone" data-zone="Предплечье" points="46,162 64,162 57,238 38,238"/><polygon class="zone" data-zone="Предплечье" points="154,162 136,162 143,238 162,238"/><polygon class="zone" data-zone="Кисть" points="38,242 57,242 53,284 31,284 30,262"/><polygon class="zone" data-zone="Кисть" points="162,242 143,242 147,284 169,284 170,262"/><polygon class="zone" data-zone="Бедро" points="76,218 100,218 98,322 73,322 70,262"/><polygon class="zone" data-zone="Бедро" points="124,218 100,218 102,322 127,322 130,262"/><polygon class="zone" data-zone="Голень и стопа" points="73,326 98,326 94,404 100,416 70,416 77,404"/><polygon class="zone" data-zone="Голень и стопа" points="127,326 102,326 106,404 100,416 130,416 123,404"/><polygon class="zone" data-zone="Шея" points="91,48 109,48 113,64 87,64"/><polygon class="zone" data-zone="Торс" points="80,66 120,66 126,104 123,150 122,214 78,214 77,150 74,104"/>
+  </svg><figcaption>Спереди</figcaption></figure><figure class="body"><svg viewBox="0 0 200 420" role="img" aria-label="Вид сзади">
+    <ellipse class="skull" cx="100" cy="28" rx="16" ry="20"/>
+    <polygon class="zone" data-zone="Плечо" points="62,66 80,64 78,108 64,158 46,158 50,104"/><polygon class="zone" data-zone="Плечо" points="138,66 120,64 122,108 136,158 154,158 150,104"/><polygon class="zone" data-zone="Предплечье" points="46,162 64,162 57,238 38,238"/><polygon class="zone" data-zone="Предплечье" points="154,162 136,162 143,238 162,238"/><polygon class="zone" data-zone="Кисть" points="38,242 57,242 53,284 31,284 30,262"/><polygon class="zone" data-zone="Кисть" points="162,242 143,242 147,284 169,284 170,262"/><polygon class="zone" data-zone="Бедро" points="76,218 100,218 98,322 73,322 70,262"/><polygon class="zone" data-zone="Бедро" points="124,218 100,218 102,322 127,322 130,262"/><polygon class="zone" data-zone="Голень и стопа" points="73,326 98,326 94,404 100,416 70,416 77,404"/><polygon class="zone" data-zone="Голень и стопа" points="127,326 102,326 106,404 100,416 130,416 123,404"/><polygon class="zone" data-zone="Шея" points="91,48 109,48 113,64 87,64"/><polygon class="zone" data-zone="Спина" points="80,66 120,66 126,104 123,150 122,214 78,214 77,150 74,104"/>
+  </svg><figcaption>Сзади</figcaption></figure></div>
+        <div class="zone-chips" id="zone-chips"><button type="button" class="zone-chip" data-zone="Шея" aria-pressed="false">Шея</button><button type="button" class="zone-chip" data-zone="Плечо" aria-pressed="false">Плечо</button><button type="button" class="zone-chip" data-zone="Предплечье" aria-pressed="false">Предплечье</button><button type="button" class="zone-chip" data-zone="Кисть" aria-pressed="false">Кисть</button><button type="button" class="zone-chip" data-zone="Торс" aria-pressed="false">Торс<small>грудь, рёбра, живот</small></button><button type="button" class="zone-chip" data-zone="Спина" aria-pressed="false">Спина<small>вся спина</small></button><button type="button" class="zone-chip" data-zone="Бедро" aria-pressed="false">Бедро</button><button type="button" class="zone-chip" data-zone="Голень и стопа" aria-pressed="false">Голень и стопа<small>ниже колена</small></button></div>
+      </div>
+
+      <form id="order" class="rv" novalidate>
+        <fieldset><legend>2 · Размер работы</legend><div class="chips"><label class="chip"><input type="radio" name="size" value="До ладони"><span>До ладони</span></label><label class="chip"><input type="radio" name="size" value="Рукав или половина" checked><span>Рукав или половина</span></label><label class="chip"><input type="radio" name="size" value="Большой проект: спина, торс, нога"><span>Большой проект: спина, торс, нога</span></label><label class="chip"><input type="radio" name="size" value="Всё тело"><span>Всё тело</span></label></div></fieldset>
+        <fieldset><legend>3 · Что делаем</legend><div class="chips"><label class="chip"><input type="radio" name="task" value="Новая работа" checked><span>Новая работа</span></label><label class="chip"><input type="radio" name="task" value="Перекрытие старой"><span>Перекрытие старой</span></label><label class="chip"><input type="radio" name="task" value="Пока не знаю, нужна консультация"><span>Пока не знаю, нужна консультация</span></label></div></fieldset>
+        <div class="two">
+          <div class="field"><label class="lab" for="f-name">4 · Как вас зовут</label><input id="f-name" name="name" autocomplete="given-name" placeholder="Имя" required></div>
+          <div class="field"><label class="lab" for="f-contact">Telegram или телефон</label><input id="f-contact" name="contact" autocomplete="off" placeholder="Необязательно"></div>
+        </div>
+        <div class="field"><label class="lab" for="f-idea">5 · Идея в двух словах</label><textarea id="f-idea" name="idea" placeholder="Что хотите, какой размер, есть ли старая работа"></textarea></div>
+        <div>
+          <p class="lab">Сообщение для директа</p>
+          <div class="msg" id="msg" aria-live="polite"></div>
+        </div>
+        <div class="send">
+          <button class="btn solid" type="submit">Скопировать и открыть директ <svg><use href="#arrow"/></svg></button>
+          <button class="btn ghost" type="button" id="copy-only">Только скопировать</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <p class="note">Сообщение копируется в буфер обмена, а Instagram откроется на диалоге с Форестом: достаточно вставить текст и отправить. Адрес и свободные даты он назовёт на консультации.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo"><svg viewBox="-6 -4 560 128"><use href="#word"/></svg></div>
+    <div class="foot-row">
+      <div class="foot-col"><span class="mono">Контакты</span><a href="https://ig.me/m/forest_fil" target="_blank" rel="noopener">Директ @forest_fil</a><a href="https://www.instagram.com/forest_fil/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@forest_fil" target="_blank" rel="noopener">Threads</a></div>
+      <div class="foot-col"><span class="mono">Навигация</span><a href="#atlas">Атлас работ</a><a href="#metod">Метод</a><a href="#zapis">Запись</a></div>
+      <div class="foot-col"><span class="mono">Город</span><span>Алматы</span><span class="mono" style="margin-top:6px">Blackwork ↟ Dark ornamental</span></div>
+    </div>
+    <div class="demo mono"><span>Демо-версия сайта · не официальный сайт мастера</span><span>© 2026 Форест</span></div>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Просмотр работы">
+  <button class="v-close" type="button" id="v-close" aria-label="Закрыть"><svg><use href="#x"/></svg></button>
+  <div class="v-grid">
+    <div class="v-img"><img id="v-img" alt=""></div>
+    <div class="v-info">
+      <p class="mono" id="v-no"></p>
+      <h3 id="v-name"></h3>
+      <p class="mono" id="v-meta"></p>
+      <p id="v-note"></p>
+      <div class="actions">
+        <button class="btn solid" type="button" id="v-want">Хочу в эту зону <svg><use href="#arrow"/></svg></button>
+        <div class="v-nav"><button type="button" id="v-prev" aria-label="Предыдущая"><svg><use href="#back"/></svg></button><button type="button" id="v-next" aria-label="Следующая"><svg><use href="#arrow"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>window.SITE = {"works":[{"img":"back","no":"01","name":"Спина, проект целиком","zones":["Спина","Плечо"],"style":"Blackwork","note":"Чёрные пятна и тонкая штриховка идут вдоль мышц: спина читается как одно целое.","group":"Торс и спина"},{"img":"blade-torso","no":"02","name":"Лезвия","zones":["Торс","Плечо","Предплечье"],"style":"Blackwork","note":"Острые формы по рёбрам продолжаются рукавом. Подпись автора: F26.","group":"Торс и спина"},{"img":"ornament-sleeve","no":"03","name":"Рукав и ключица","zones":["Плечо","Предплечье","Торс"],"style":"Dark ornamental","note":"Проект на всё тело, орнаментальная основа — от @tana.creator.","group":"Рука"},{"img":"hip","no":"04","name":"Живот и бедро","zones":["Торс","Бедро"],"style":"Dark ornamental","note":"Орнамент обходит изгибы и собирается в единый рисунок.","group":"Нога"},{"img":"arm-tribal","no":"05","name":"Рука целиком","zones":["Плечо","Предплечье","Кисть"],"style":"Dark ornamental","note":"От плеча до кисти, чёрный орнамент с пустым воздухом внутри.","group":"Рука"},{"img":"claw","no":"06","name":"Когти","zones":["Предплечье","Кисть"],"style":"Blackwork","note":"Рисунок вытягивается вдоль руки и заканчивается на пальцах.","group":"Кисть"},{"img":"neck","no":"07","name":"Шея","zones":["Шея"],"style":"Dark ornamental","note":"Небольшая работа на шею, острый клин вниз по линии мышцы.","group":"Шея и грудь"},{"img":"chest","no":"08","name":"Грудь","zones":["Торс"],"style":"Dark ornamental","note":"Центральный знак строго по оси тела.","group":"Шея и грудь"},{"img":"hand-eyes","no":"09","name":"Кисть. Глаза","zones":["Кисть","Предплечье"],"style":"Blackwork","note":"Тёмная графика на тыльной стороне кисти, пальцы тоже в работе.","group":"Кисть"},{"img":"blackout","no":"10","name":"Чёрное предплечье","zones":["Предплечье"],"style":"Blackwork","note":"Сплошной ровный чёрный: без рисунка, только форма руки.","group":"Рука"},{"img":"thorn","no":"11","name":"Шипы","zones":["Предплечье"],"style":"Blackwork","note":"Ветка с шипами и длинные острые линии по предплечью.","group":"Рука"},{"img":"lilies","no":"12","name":"Лилии","zones":["Бедро"],"style":"Blackwork","note":"Цветы с колючей лозой, мягкая тень и жёсткий контур.","group":"Нога"}],"direct":"https://ig.me/m/forest_fil"};</script>
+<script src="app.js?v=mxty1apr"></script>
+</body>
+</html>
