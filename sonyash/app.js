@@ -66,13 +66,22 @@ function drawSet() {
   drawMine();
   bar();
 }
+// Пояснение к названию: при наведении на точку, фокусе или нажатии
+const LEAD = $('#lead').textContent;
+function explain(id) {
+  const p = DATA.points[id];
+  $('#lead').innerHTML = p?.hint ? `<b>${esc(p.name)}:</b> ${esc(p.hint)}` : esc(LEAD);
+}
 function toggle(id) {
   const had = set.delete(id);
   if (!had) set.set(id, { look: pierceOf(id).looks?.[0], later: false });
+  if (DATA.points[id]) explain(id);
   drawEar(had ? null : id);
   drawSet();
 }
 
+svg.addEventListener('pointerover', (e) => { const g = e.target.closest('.pt'); if (g && e.pointerType === 'mouse') explain(g.dataset.id); });
+svg.addEventListener('focusin', (e) => { const g = e.target.closest('.pt'); if (g) explain(g.dataset.id); });
 svg.addEventListener('click', (e) => { const g = e.target.closest('.pt'); if (g) toggle(g.dataset.id); });
 svg.addEventListener('keydown', (e) => {
   const g = e.target.closest('.pt');
@@ -119,7 +128,8 @@ function peek(id) {
   const o = pierceOf(id);
   const box = $('#peek');
   $('.frame', box).innerHTML = o.img ? `<img src="img/${o.img}.webp" alt="${esc(o.name)}, работа Софии" width="760" height="950">` : Jewels.solo(o.look);
-  $('p', box).textContent = o.img ? 'Работа Софии' : 'Украшение для примера, нарисовано';
+  $('.where', box).textContent = o.hint ? o.hint[0].toUpperCase() + o.hint.slice(1) : '';
+  $('.soft', box).textContent = o.img ? 'Работа Софии' : 'Украшение для примера, нарисовано';
   $$('.row .name').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.id === id)));
   // на телефоне картинка раскрывается под строкой, на компьютере стоит справа
   if (wide.matches) $('#more').append(box);
@@ -197,7 +207,31 @@ const form = $('#form');
 const want = { kind: 'pierce', date: '', time: '' };
 let sketch = false;
 
+// Что отметить в Dikidi. Названия услуг такие же, как на странице Софии
+const DK_OTHER = { tattoo: ['Консультация по тату'], care: ['Осмотр', 'Замена / Снятие / Даунсайз', 'Траблшутинг / Лечение проколов', 'Восстановление прокола', 'Чистка украшений'] };
+function drawDikidi() {
+  const now = listOf(false);
+  const later = listOf(true);
+  const box = $('#dkList');
+  if (want.kind !== 'pierce') {
+    box.innerHTML = `<p>${want.kind === 'care' ? 'Отметьте там то, что нужно:' : 'Отметьте там услугу:'}</p><ul>${DK_OTHER[want.kind].map((n) => `<li><b>${n}</b></li>`).join('')}</ul>`;
+    return;
+  }
+  if (!now.length) { box.innerHTML = '<p>Соберите сет на ухе, и здесь появится, какие услуги отметить.</p>'; return; }
+  // у Софии несколько проколов могут быть одной услугой, поэтому складываем их вместе
+  const groups = new Map();
+  now.forEach((i) => { const { dk } = pierceOf(i.id); groups.set(dk, [...(groups.get(dk) || []), i]); });
+  const shared = [...groups.values()].some((g) => g.length > 1);
+  box.innerHTML = `<p>Отметьте там эти услуги:</p><ul>${[...groups].map(([dk, g]) => `<li><b>${esc(dk)}</b>ваш выбор: ${esc(names(g))}</li>`).join('')}</ul>
+    <p>${shared ? 'Несколько ваших проколов там стоят одной услугой. ' : ''}Отправьте Софии и сам сет, чтобы она заранее знала, что вы выбрали. <button type="button" class="link" id="copySet">Скопировать сет</button> <span id="copySetNote" role="status"></span></p>`;
+  $('#copySet').addEventListener('click', async () => {
+    const text = `Здравствуйте, София! Записываюсь к вам через Dikidi, мой сет: ${names(now)}.${later.length ? ` В следующий раз хочу: ${names(later)}.` : ''}`;
+    const ok = await copyText(text);
+    $('#copySetNote').innerHTML = ok ? `Скопировано. <a href="${DATA.wa}" target="_blank" rel="noopener">Открыть WhatsApp</a>` : `Скопировать не вышло, вот текст: ${esc(text)}`;
+  });
+}
 function drawMine() {
+  drawDikidi();
   const now = listOf(false);
   const later = listOf(true);
   const base = $('#withBase').checked;
@@ -224,7 +258,7 @@ $('#days').addEventListener('click', (e) => { const b = e.target.closest('button
 $('#times').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { want.time = b.dataset.time; press($$('#times button'), (x) => x === b); } });
 function setKind(kind) { want.kind = kind; press($$('#kinds button'), (b) => b.dataset.kind === kind); drawMine(); bar(); }
 $('#kinds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { sketch = false; setKind(b.dataset.kind); } });
-$('#wantSketch').addEventListener('click', () => { sketch = Store.get().sketchFree; setKind('tattoo'); });
+$('#wantSketch').addEventListener('click', () => { sketch = Store.get().sketchFree; $('#here').open = true; setKind('tattoo'); });
 $$('#toBook, #bar .btn').forEach((b) => b.addEventListener('click', () => setKind('pierce')));
 
 function fail(text, field) {
@@ -260,7 +294,7 @@ form.addEventListener('submit', (e) => {
     marked().length ? `Хочу обсудить до записи: ${marked().join(', ').toLowerCase()}.` : '',
     extra ? `${extra}.`.replace(/([.!?])\.$/, '$1') : '',
   ].filter(Boolean).join('\n');
-  form.hidden = true;
+  $('#ways').hidden = true;
   const done = $('#done');
   done.hidden = false;
   done.innerHTML = `<h3>${esc(nice(visit.date))} в ${esc(visit.time)}</h3>
@@ -278,7 +312,7 @@ form.addEventListener('submit', (e) => {
     $('#copyNote').textContent = ok ? 'Текст скопирован, вставьте его в чат.' : 'Скопировать не вышло. Выделите текст выше и скопируйте вручную.';
     if (ok) open(DATA.wa, '_blank', 'noopener');
   });
-  $('#again').addEventListener('click', () => { done.hidden = true; form.hidden = false; want.time = ''; drawDays(); });
+  $('#again').addEventListener('click', () => { done.hidden = true; $('#ways').hidden = false; want.time = ''; drawDays(); });
   bar();
 });
 

@@ -93,7 +93,7 @@ const Jewels = (() => {
   const nameOf = (look) => LOOKS[look][0];
 
   // Наклон украшения под изгиб хряща
-  const TILT = { conch: -24, helix: 20, rook: 16 };
+  const TILT = { conch: -24, helix: 20, rook: 16, ahelix: 78, atragus: -14 };
   const placed = (id, look) => {
     const p = DATA.points[id];
     const turn = look === 'crown' && id !== 'conch' ? 34 : TILT[id] || 0;

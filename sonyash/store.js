@@ -1,7 +1,7 @@
 // Общее хранилище сайта и кабинета. В демо данные лежат в браузере (localStorage),
 // в рабочей версии эти же функции будут обращаться к серверу.
 const Store = (() => {
-  const KEY = 'sonyash-demo-1';
+  const KEY = 'sonyash-demo-2';
   const DAYS = 28;                       // на сколько дней вперёд открыта запись
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -112,5 +112,17 @@ const sumOf = (list, withBase) => list.reduce((s, i) => {
 
 // Копирование текста. Если браузер не дал, возвращаем false и просим скопировать руками
 async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* пробуем старый способ ниже */ }
+  const box = document.createElement('textarea');
+  const back = document.activeElement;
+  box.value = text;
+  box.readOnly = true;
+  box.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+  (document.querySelector('dialog[open]') || document.body).append(box);
+  box.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  box.remove();
+  back?.focus({ preventScroll: true });
+  return ok;
 }

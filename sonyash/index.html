@@ -70,7 +70,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; text-align: l
   background: radial-gradient(circle at 42% 46%, var(--wine-lit), transparent 46%); }
 .hero h1 { position: absolute; left: var(--pad); bottom: 136px; z-index: 3; font-size: clamp(52px, min(6.5vw, 12svh), 112px); pointer-events: none; }
 .hero h1 span { display: block; }
-.hero .lead { position: absolute; left: var(--pad); bottom: 36px; z-index: 3; width: 300px; line-height: 1.45; }
+.hero .lead { position: absolute; left: var(--pad); top: calc(100% - 124px); z-index: 3; width: 310px; line-height: 1.45; }
 .ear { position: relative; width: var(--ear); aspect-ratio: 1; justify-self: end; }
 .ear img, .ear svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ear svg { overflow: visible; }
@@ -127,7 +127,9 @@ input[type="checkbox"]:checked::after { content: ""; width: 12px; height: 12px; 
 .peek { position: sticky; top: 96px; align-self: start; }
 .peek .frame { aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--wine-lit), var(--wine-deep) 75%); display: grid; place-items: center; }
 .peek .frame svg { width: 62%; }
-.peek p { margin-top: 12px; font-size: 15px; }
+.peek p { margin-top: 10px; }
+.peek .soft { margin-top: 2px; font-size: 15px; }
+.peek p:empty { display: none; }
 
 /* Работы */
 .works { padding-left: 0; padding-right: 0; }
@@ -211,6 +213,18 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
 .done h3 { font-size: clamp(32px, 4vw, 52px); }
 .done p { margin: 16px 0; }
 .done pre { font: 500 16px/1.5 var(--text); white-space: pre-wrap; background: var(--wine-deep); padding: 18px 20px; border-radius: 16px; margin: 20px 0; }
+/* Два пути записи: Dikidi главный, заявка на сайте запасная */
+.dk { margin-bottom: 26px; padding: 26px; border-radius: 22px; background: var(--silver); color: var(--ink); }
+.dk h3 { font-size: 27px; }
+.dk ul { list-style: none; padding: 0; margin: 14px 0; }
+.dk li { padding: 11px 0; border-bottom: 1px solid rgba(42, 6, 10, .2); }
+.dk li b { display: block; font-weight: 700; }
+.dk p { margin: 14px 0; }
+.dk .btn { background: var(--wine); color: var(--silver); }
+.dk :focus-visible { outline-color: var(--wine); }
+@media (hover: hover) { .dk .btn:hover { background: var(--wine-lit); } }
+.here summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.here[open] summary { margin-bottom: 18px; }
 .acts-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 
 .foot { padding: 40px var(--pad) 120px; display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: baseline; border-top: 1px solid var(--line); }
@@ -227,7 +241,7 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
   .hero h1, .hero .lead { position: static; width: auto; }
   .hero h1 { font-size: clamp(46px, 14vw, 88px); }
   .hero h1 span { display: inline; }
-  .hero .lead { margin-top: 14px; }
+  .hero .lead { margin-top: 14px; min-height: 4.4em; }
   .ear { justify-self: auto; margin: 4px 0 14px calc(50% - var(--ear) / 2); }
   .pt text { font-size: 29px; stroke-width: 8px; }
   .set ul { max-height: none; }
@@ -277,7 +291,7 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
 <main id="start">
   <section class="hero">
     <h1><span>Сет </span><span>длиною </span><span>в месяцы</span></h1>
-    <p class="lead">Нажимайте на точки: украшения встанут на места, а цена посчитается сама.</p>
+    <p class="lead" id="lead" aria-live="polite">Нажимайте на точки: украшения встанут на места, а цена посчитается сама.</p>
     <div class="ear" id="ear">
       <img src="img/ear.webp" alt="Ухо с точками для проколов" width="1260" height="1260">
       <svg viewBox="0 0 1000 1000" role="group" aria-label="Проколы уха" id="earSvg"></svg>
@@ -295,7 +309,7 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
         <span id="sumLabel"></span><strong id="sum" aria-live="polite"></strong>
         <label><input type="checkbox" id="withBase"><span id="baseLabel"></span></label>
       </div>
-      <a class="btn" href="#book" id="toBook">Выбрать время</a>
+      <a class="btn" href="#book" id="toBook">Записаться на этот сет</a>
       <button type="button" class="link try" id="trySet">Примерить сет из работы Софии</button>
     </aside>
   </section>
@@ -303,7 +317,7 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
   <section class="wrap more" id="more">
     <h2>Не только ухо</h2>
     <div id="rows"></div>
-    <div class="peek" id="peek"><div class="frame"></div><p class="soft"></p></div>
+    <div class="peek" id="peek"><div class="frame"></div><p class="where"></p><p class="soft"></p></div>
   </section>
 
   <section class="wrap works" id="works">
@@ -345,12 +359,14 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
       <img src="img/process.webp" alt="София за работой: налобный фонарь, маска, перчатки" width="760" height="950" loading="lazy">
     </div>
     <div>
-      <h2>София</h2>
-      <p>Пирсер с пятилетним опытом и тату-мастер с шестилетним. Работает в Алматы, летом 2026-го была на конференции PierceCon.</p>
+      <h2>София, пирсинг-стилист</h2>
+      <p>«Я называю себя не просто мастером, а пирсинг-стилистом». Помогает подобрать украшение и место для него, сначала оценивает анатомию и не делает прокол, если она не подходит.</p>
+      <p>Пирсингом занимается пять лет, тату шесть. Летом 2026-го была на конференции PierceCon.</p>
       <p>Про губы говорит честно: сначала стоматолог, потом прокол. «Всё-таки зубы намного ценнее, чем прокольчик».</p>
       <blockquote>«Очень внимательная, ответственная и строгая в вопросах стерильности и соблюдения всех правил»
         <footer>Клиентка в комментариях к сету из месяцев, ноябрь 2026</footer>
       </blockquote>
+      <p>Принимает в Алматы: улица Гагарина, 196а, 3 этаж.</p>
     </div>
   </section>
 
@@ -368,7 +384,7 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
       <h2>Запись</h2>
       <div class="mine" id="mine"></div>
     </div>
-    <form id="form" novalidate>
+    <div id="ways">
       <fieldset>
         <legend>Что делаем</legend>
         <div class="tabs" role="group" id="kinds">
@@ -377,6 +393,14 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
           <button type="button" data-kind="care" aria-pressed="false">Осмотр и уход</button>
         </div>
       </fieldset>
+      <div class="dk">
+        <h3>Время выбираем в Dikidi</h3>
+        <div id="dkList"></div>
+        <a class="btn" href="https://dikidi.ru/2144898" target="_blank" rel="noopener">Выбрать время в Dikidi</a>
+      </div>
+      <details class="here" id="here">
+        <summary>Или оставьте заявку здесь</summary>
+    <form id="form" novalidate>
       <fieldset>
         <legend>Когда удобно</legend>
         <div class="days" id="days"></div>
@@ -389,20 +413,24 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
         <label class="wide">Что ещё важно знать Софии<textarea name="note" maxlength="500"></textarea></label>
       </fieldset>
       <p class="err" id="err" role="alert" hidden></p>
-      <button class="btn" type="submit">Записаться</button>
+      <button class="btn" type="submit">Отправить заявку</button>
     </form>
+      </details>
+    </div>
     <div class="done" id="done" hidden tabindex="-1"></div>
   </section>
 </main>
 
 <footer class="foot">
   <span class="logo">София</span>
+  <span>Алматы, улица Гагарина, 196а, 3 этаж</span>
+  <a class="link" href="https://dikidi.ru/2144898" target="_blank" rel="noopener">Dikidi</a>
   <a class="link" href="https://www.instagram.com/sonyash__tattoo/" target="_blank" rel="noopener">Instagram</a>
   <a class="link" href="https://wa.me/message/RWWLYZW3QJQEL1" target="_blank" rel="noopener">WhatsApp</a>
   <a class="link" href="admin.html">Кабинет Софии</a>
 </footer>
 
-<div class="bar off" id="bar"><b id="barSum"></b><a class="btn" href="#book">Выбрать время</a></div>
+<div class="bar off" id="bar"><b id="barSum"></b><a class="btn" href="#book">Записаться</a></div>
 
 <dialog class="view" id="view" aria-label="Просмотр работы">
   <button type="button" class="prev" aria-label="Предыдущая работа">‹</button>
@@ -412,7 +440,7 @@ legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
   <button type="button" class="close" aria-label="Закрыть">×</button>
 </dialog>
 
-<script>const DATA = {"ig":"sonyash__tattoo","wa":"https://wa.me/message/RWWLYZW3QJQEL1","times":["11:00","13:00","15:00","17:00","19:00"],"prices":{"ear":{"name":"Мочка, флэт, хеликс, конч","price":12000,"part":"pierce"},"inner":{"name":"Дейс, трагус, руук","price":12000,"part":"pierce"},"pina":{"name":"Вертикальный хеликс","price":12000,"part":"pierce"},"indust":{"name":"Индастриал","price":16000,"part":"pierce"},"nostril":{"name":"Нострил, long нострил","price":12000,"part":"pierce"},"septum":{"name":"Септум","price":12000,"part":"pierce"},"labret":{"name":"Лабрет боковой, центральный","price":12000,"part":"pierce"},"upper":{"name":"Монро, медуза, мадонна","price":12000,"part":"pierce"},"vlabret":{"name":"Вертикальный лабрет","price":12000,"part":"pierce"},"tongue":{"name":"Язык","price":12000,"part":"pierce"},"bites":{"name":"Укусы","price":18000,"part":"pierce"},"brow":{"name":"Бровь, бридж","price":12000,"part":"pierce"},"navel":{"name":"Пупок","price":12000,"part":"pierce"},"nipple":{"name":"Один сосок","price":12000,"part":"pierce"},"nipples":{"name":"Два соска","price":20000,"part":"pierce"},"j-labret":{"name":"Лабрет","price":3000,"part":"base"},"j-ring":{"name":"Кольцо","price":3500,"part":"base"},"j-circ":{"name":"Циркуляр","price":3500,"part":"base"},"j-bar":{"name":"Штанга","price":5500,"part":"base"},"j-banana":{"name":"Банан","price":4500,"part":"base"},"j-navel":{"name":"Банан в пупок","price":5500,"part":"base"},"j-ball":{"name":"Шар","price":1500,"part":"base"},"j-cone":{"name":"Конус","price":1500,"part":"base"},"j-disc":{"name":"Диск","price":1500,"part":"base"},"c-first":{"name":"Обязательный осмотр","price":0,"part":"care"},"c-check":{"name":"Осмотр","price":2000,"from":true,"part":"care"},"c-change":{"name":"Замена или снятие","price":2000,"from":true,"part":"care"},"c-clean":{"name":"Чистка украшений","price":3000,"from":true,"part":"care"},"c-heal":{"name":"Лечение","price":4000,"from":true,"part":"care"},"c-restore":{"name":"Восстановление прокола","price":6000,"from":true,"part":"care"},"t-talk":{"name":"Консультация","price":0,"part":"tattoo"},"t-own":{"name":"Коррекция моей работы","price":0,"part":"tattoo"},"t-other":{"name":"Коррекция чужой работы","price":12000,"from":true,"part":"tattoo"},"t-min":{"name":"Минимальная стоимость","price":18000,"from":true,"part":"tattoo"},"t-session":{"name":"Работа сеансами","price":30000,"part":"tattoo"}},"points":{"pina":{"name":"Вертикальный хеликс","short":"пина","row":"pina","base":"j-banana","x":330,"y":108,"lx":356,"ly":96,"a":"start","looks":["banana","bananaGem"]},"indust":{"name":"Индастриал","short":"индастриал","row":"indust","base":"j-bar","x":528,"y":150,"lx":556,"ly":158,"a":"start","looks":["bar"]},"helix":{"name":"Хеликс","short":"хеликс","row":"ear","base":"j-labret","x":172,"y":335,"lx":172,"ly":392,"a":"middle","looks":["leaf","stud","crown"]},"flat":{"name":"Флэт","short":"флэт","row":"ear","base":"j-labret","x":305,"y":285,"lx":305,"ly":342,"a":"middle","looks":["vine","flower","crown"]},"rook":{"name":"Руук","short":"руук","row":"inner","base":"j-banana","x":446,"y":338,"lx":474,"ly":320,"a":"start","looks":["banana","bananaGem"]},"daith":{"name":"Дейс","short":"дейс","row":"inner","base":"j-ring","x":556,"y":462,"lx":556,"ly":428,"a":"middle","looks":["pave","ring"]},"conch":{"name":"Конч","short":"конч","row":"ear","base":"j-labret","x":405,"y":545,"lx":405,"ly":602,"a":"middle","looks":["crown","flower","arc","drop"]},"tragus":{"name":"Трагус","short":"трагус","row":"inner","base":"j-labret","x":722,"y":500,"lx":722,"ly":556,"a":"middle","looks":["marquise","trio","stud"]},"lobe3":{"name":"Мочка, третий","short":"мочка","row":"ear","base":"j-labret","x":515,"y":800,"lx":515,"ly":856,"a":"middle","looks":["stud","trio","leaf"]},"lobe2":{"name":"Мочка, второй","short":"мочка","row":"ear","base":"j-labret","x":628,"y":846,"lx":628,"ly":902,"a":"middle","looks":["leaf","stud","trio"]},"lobe1":{"name":"Мочка, первый","short":"мочка","row":"ear","base":"j-labret","x":748,"y":862,"lx":748,"ly":918,"a":"middle","looks":["butterfly","stud","heart"]}},"others":[{"id":"nostril","group":"Нос","name":"Нострил","row":"nostril","base":"j-labret","img":"nostril"},{"id":"lnostril","group":"Нос","name":"Long нострил","row":"nostril","base":"j-labret","look":"stud"},{"id":"septum","group":"Нос","name":"Септум","row":"septum","base":"j-circ","look":"circ"},{"id":"medusa","group":"Губы и язык","name":"Медуза","row":"upper","base":"j-labret","img":"medusa"},{"id":"monroe","group":"Губы и язык","name":"Монро","row":"upper","base":"j-labret","img":"monroe"},{"id":"madonna","group":"Губы и язык","name":"Мадонна","row":"upper","base":"j-labret","look":"trio"},{"id":"slabret","group":"Губы и язык","name":"Лабрет боковой","row":"labret","base":"j-labret","img":"labret"},{"id":"clabret","group":"Губы и язык","name":"Лабрет центральный","row":"labret","base":"j-labret","look":"heart"},{"id":"vlabret","group":"Губы и язык","name":"Вертикальный лабрет","row":"vlabret","base":"j-banana","look":"banana"},{"id":"bites","group":"Губы и язык","name":"Укусы","row":"bites","base":"j-labret","times":2,"look":"pair"},{"id":"tongue","group":"Губы и язык","name":"Язык","row":"tongue","base":"j-bar","look":"barShort"},{"id":"brow","group":"Бровь и переносица","name":"Бровь","row":"brow","base":"j-banana","img":"brow"},{"id":"bridge","group":"Бровь и переносица","name":"Бридж","row":"brow","base":"j-bar","img":"bridge"},{"id":"navel","group":"Тело","name":"Пупок","row":"navel","base":"j-navel","img":"navel"},{"id":"nipple","group":"Тело","name":"Один сосок","row":"nipple","base":"j-bar","look":"barShort"},{"id":"nipples","group":"Тело","name":"Два соска","row":"nipples","base":"j-bar","times":2,"look":"barShort"}],"works":[{"img":"long-set","kind":"p","name":"Хеликс, конч, трагус и мочки","note":"Тот самый «сет длиною в месяцы»"},{"img":"magnolia","kind":"t","name":"Магнолия на плече"},{"img":"conch-arc","kind":"p","name":"Конч, дуга из пяти камней"},{"img":"flat-vine","kind":"p","name":"Флэт, золотистая ветка"},{"img":"dragon","kind":"t","name":"Дракон на плече"},{"img":"flat-wing","kind":"p","name":"Флэт и дейс"},{"img":"butterfly","kind":"p","name":"Мочка, три камня и бабочка"},{"img":"moth","kind":"t","name":"Бабочка и ветви на груди"},{"img":"medusa","kind":"p","name":"Медуза, чёрное сердце"},{"img":"daith-ring","kind":"p","name":"Дейс, кольцо с камнями"},{"img":"lily","kind":"t","name":"Цветок на предплечье"},{"img":"conch-flower","kind":"p","name":"Конч и вертикальный хеликс"},{"img":"helix-leaf","kind":"p","name":"Хеликс, три лепестка"},{"img":"cornflower","kind":"t","name":"Василёк в цвете"},{"img":"conch-marquise","kind":"p","name":"Конч, корона"},{"img":"blossom","kind":"t","name":"Цветущая ветвь на ключице"},{"img":"conch-trio","kind":"p","name":"Хеликс, конч и трагус"},{"img":"sun","kind":"t","name":"Солнце и луна на спине"},{"img":"swan","kind":"p","name":"Хеликс, конч и лебедь на мочке"},{"img":"koi","kind":"t","name":"Два карпа на голени"},{"img":"conch-crown","kind":"p","name":"Конч и две мочки"}],"limits":["Беременность","Лактация","Хронические заболевания кожи","Склонность к келоидам","Сахарный диабет","Порок сердца","Заболевания щитовидной железы","Аутоиммунные заболевания","Почечная недостаточность","Язва желудка или кишечника","Онкология, химиотерапия","Аденомы, фибромы, фиброаденомы груди","Бронхиальная астма","Гинекологические заболевания","Хронический стоматит, пародонтит или пародонтоз","Операция недавно или в ближайшие 3–6 месяцев","Приём Акнекутана или других препаратов","Сезонная аллергия","Недавно болели или плохо себя чувствуете","Скоро перелёт, море или бассейн","Активные тренировки","Воспаление или раздражение в зоне прокола","Критические дни (для некоторых проколов)"],"samples":[{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["conch"],"later":["helix","tragus"],"day":0,"time":"13:00","status":"booked","ago":4,"note":""},{"name":"Лера","contact":"@пример_2","kind":"tattoo","now":[],"later":[],"day":0,"time":"17:00","status":"booked","ago":6,"note":"Цветок на предплечье, примерно 12 см"},{"name":"Камила","contact":"@пример_3","kind":"pierce","now":["medusa"],"later":[],"day":2,"time":"15:00","status":"new","ago":0,"note":"Первый прокол, немного боюсь"},{"name":"Мадина","contact":"@пример_4","kind":"pierce","now":["flat","lobe2"],"later":["indust"],"day":3,"time":"11:00","status":"new","ago":0,"note":"","ask":true},{"name":"Вика","contact":"@пример_5","kind":"pierce","now":["conch","lobe1","lobe2"],"later":["helix","flat"],"day":-14,"time":"15:00","status":"done","ago":18,"note":"Любит серебристые украшения"},{"name":"Тимур","contact":"@пример_6","kind":"pierce","now":["brow"],"later":[],"day":-45,"time":"19:00","status":"done","ago":50,"note":""},{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["lobe1","lobe2"],"later":[],"day":-60,"time":"13:00","status":"done","ago":63,"note":""}]};</script>
+<script>const DATA = {"ig":"sonyash__tattoo","wa":"https://wa.me/message/RWWLYZW3QJQEL1","dikidi":"https://dikidi.ru/2144898","address":"улица Гагарина, 196а, 3 этаж","times":["11:00","13:00","15:00","17:00","19:00"],"prices":{"ear":{"name":"Мочка, флэт, хеликс, конч","price":12000,"part":"pierce"},"inner":{"name":"Дейс, трагус, руук","price":12000,"part":"pierce"},"ear4":{"name":"Форвард хеликс, анти-трагус, анти-хеликс, faux руук","price":12000,"part":"pierce"},"lconch":{"name":"Hidden и low конч","price":12000,"part":"pierce"},"pina":{"name":"Вертикальный хеликс","price":12000,"part":"pierce"},"indust":{"name":"Индастриал","price":16000,"part":"pierce"},"nostril":{"name":"Нострил, long нострил","price":12000,"part":"pierce"},"septum":{"name":"Септум","price":12000,"part":"pierce"},"labret":{"name":"Лабрет боковой, центральный","price":12000,"part":"pierce"},"upper":{"name":"Монро, медуза, мадонна","price":12000,"part":"pierce"},"vlabret":{"name":"Вертикальный лабрет","price":12000,"part":"pierce"},"tongue":{"name":"Язык","price":12000,"part":"pierce"},"bites":{"name":"Укусы","price":18000,"part":"pierce"},"brow":{"name":"Бровь, бридж","price":12000,"part":"pierce"},"navel":{"name":"Пупок","price":12000,"part":"pierce"},"nipple":{"name":"Один сосок","price":12000,"part":"pierce"},"nipples":{"name":"Два соска","price":20000,"part":"pierce"},"j-labret":{"name":"Лабрет","price":3000,"part":"base"},"j-ring":{"name":"Кольцо","price":3500,"part":"base"},"j-circ":{"name":"Циркуляр","price":3500,"part":"base"},"j-bar":{"name":"Штанга","price":5500,"part":"base"},"j-banana":{"name":"Банан","price":4500,"part":"base"},"j-navel":{"name":"Банан в пупок","price":5500,"part":"base"},"j-ball":{"name":"Шар","price":1500,"part":"base"},"j-cone":{"name":"Конус","price":1500,"part":"base"},"j-disc":{"name":"Диск","price":1500,"part":"base"},"c-first":{"name":"Обязательный осмотр","price":0,"part":"care"},"c-check":{"name":"Осмотр","price":2000,"from":true,"part":"care"},"c-change":{"name":"Замена или снятие","price":2000,"from":true,"part":"care"},"c-clean":{"name":"Чистка украшений","price":3000,"from":true,"part":"care"},"c-heal":{"name":"Лечение","price":4000,"from":true,"part":"care"},"c-restore":{"name":"Восстановление прокола","price":6000,"from":true,"part":"care"},"t-talk":{"name":"Консультация","price":0,"part":"tattoo"},"t-own":{"name":"Коррекция моей работы","price":0,"part":"tattoo"},"t-other":{"name":"Коррекция чужой работы","price":12000,"from":true,"part":"tattoo"},"t-min":{"name":"Минимальная стоимость","price":18000,"from":true,"part":"tattoo"},"t-session":{"name":"Работа сеансами","price":30000,"part":"tattoo"}},"points":{"pina":{"name":"Вертикальный хеликс","short":"пина","row":"pina","base":"j-banana","x":330,"y":108,"lx":356,"ly":96,"a":"start","looks":["banana","bananaGem"],"dk":"Хеликс / Флэт / Трагус / Дейс / Руук","hint":"верхний край уха, украшение стоит вертикально."},"indust":{"name":"Индастриал","short":"индастриал","row":"indust","base":"j-bar","x":528,"y":150,"lx":556,"ly":158,"a":"start","looks":["bar"],"dk":"Индастриал","hint":"одна длинная штанга через два прокола в верхней части уха."},"helix":{"name":"Хеликс","short":"хеликс","row":"ear","base":"j-labret","x":172,"y":335,"lx":172,"ly":392,"a":"middle","looks":["leaf","stud","crown"],"dk":"Хеликс / Флэт / Трагус / Дейс / Руук","hint":"наружный край уха. По-английски helix и есть «завиток»."},"flat":{"name":"Флэт","short":"флэт","row":"ear","base":"j-labret","x":305,"y":285,"lx":305,"ly":342,"a":"middle","looks":["vine","flower","crown"],"dk":"Хеликс / Флэт / Трагус / Дейс / Руук","hint":"ровная площадка под верхним краем. Flat значит «плоский»."},"rook":{"name":"Руук","short":"руук","row":"inner","base":"j-banana","x":446,"y":338,"lx":474,"ly":320,"a":"start","looks":["banana","bananaGem"],"dk":"Хеликс / Флэт / Трагус / Дейс / Руук","hint":"верхняя складка хряща внутри уха."},"daith":{"name":"Дейс","short":"дейс","row":"inner","base":"j-ring","x":556,"y":462,"lx":556,"ly":428,"a":"middle","looks":["pave","ring"],"dk":"Хеликс / Флэт / Трагус / Дейс / Руук","hint":"самая внутренняя складка, прямо над слуховым проходом."},"conch":{"name":"Конч","short":"конч","row":"ear","base":"j-labret","x":405,"y":545,"lx":405,"ly":602,"a":"middle","looks":["crown","flower","arc","drop"],"dk":"Конч / Hidden конч / Low конч","hint":"чаша в центре уха. От английского conch, «раковина»."},"tragus":{"name":"Трагус","short":"трагус","row":"inner","base":"j-labret","x":722,"y":500,"lx":722,"ly":556,"a":"middle","looks":["marquise","trio","stud"],"dk":"Хеликс / Флэт / Трагус / Дейс / Руук","hint":"выступ перед слуховым проходом, со стороны лица."},"fhelix":{"name":"Форвард хеликс","short":"форвард хеликс","row":"ear4","base":"j-labret","x":592,"y":268,"lx":624,"ly":276,"a":"start","looks":["stud","marquise","trio"],"dk":"Анти трагус / Анти хеликс / Faux руук / Форвард хеликс","hint":"начало завитка, там, где ухо подходит к лицу."},"frook":{"name":"Faux руук","short":"faux руук","row":"ear4","base":"j-labret","x":408,"y":250,"lx":408,"ly":212,"a":"middle","looks":["stud","trio","leaf"],"dk":"Анти трагус / Анти хеликс / Faux руук / Форвард хеликс","hint":"похож на руук, но прокол идёт насквозь, к задней стороне уха."},"ahelix":{"name":"Анти-хеликс","short":"анти-хеликс","row":"ear4","base":"j-banana","x":262,"y":470,"lx":262,"ly":527,"a":"middle","looks":["banana","bananaGem"],"dk":"Анти трагус / Анти хеликс / Faux руук / Форвард хеликс","hint":"складка между наружным краем уха и чашей."},"lconch":{"name":"Low конч","short":"low конч","row":"lconch","base":"j-labret","x":532,"y":606,"lx":532,"ly":663,"a":"middle","looks":["stud","flower","drop"],"dk":"Конч / Hidden конч / Low конч","hint":"нижняя часть чаши. Hidden прячется под краем хряща."},"atragus":{"name":"Анти-трагус","short":"анти-трагус","row":"ear4","base":"j-banana","x":612,"y":702,"lx":612,"ly":768,"a":"middle","looks":["bananaGem","banana"],"dk":"Анти трагус / Анти хеликс / Faux руук / Форвард хеликс","hint":"бугорок напротив трагуса, сразу над мочкой."},"lobe3":{"name":"Мочка, третий","short":"мочка","row":"ear","base":"j-labret","x":515,"y":800,"lx":515,"ly":856,"a":"middle","looks":["stud","trio","leaf"],"dk":"Мочка","hint":"мягкая часть уха, без хряща."},"lobe2":{"name":"Мочка, второй","short":"мочка","row":"ear","base":"j-labret","x":628,"y":846,"lx":628,"ly":902,"a":"middle","looks":["leaf","stud","trio"],"dk":"Мочка","hint":"мягкая часть уха, без хряща."},"lobe1":{"name":"Мочка, первый","short":"мочка","row":"ear","base":"j-labret","x":748,"y":862,"lx":748,"ly":918,"a":"middle","looks":["butterfly","stud","heart"],"dk":"Мочка","hint":"мягкая часть уха, без хряща."}},"others":[{"id":"nostril","group":"Нос","name":"Нострил","row":"nostril","base":"j-labret","img":"nostril","dk":"Нострил","hint":"крыло носа."},{"id":"lnostril","group":"Нос","name":"Long нострил","row":"nostril","base":"j-labret","look":"stud","dk":"Нострил"},{"id":"septum","group":"Нос","name":"Септум","row":"septum","base":"j-circ","look":"circ","dk":"Септум","hint":"под кончиком носа, через перегородку."},{"id":"medusa","group":"Губы и язык","name":"Медуза","row":"upper","base":"j-labret","img":"medusa","dk":"Пирсинг губ","hint":"ямка над верхней губой, по центру."},{"id":"monroe","group":"Губы и язык","name":"Монро","row":"upper","base":"j-labret","img":"monroe","dk":"Пирсинг губ","hint":"над верхней губой сбоку, как родинка Мэрилин Монро."},{"id":"madonna","group":"Губы и язык","name":"Мадонна","row":"upper","base":"j-labret","look":"trio","dk":"Пирсинг губ","hint":"как монро, но с другой стороны."},{"id":"slabret","group":"Губы и язык","name":"Лабрет боковой","row":"labret","base":"j-labret","img":"labret","dk":"Пирсинг губ","hint":"под нижней губой, сбоку."},{"id":"clabret","group":"Губы и язык","name":"Лабрет центральный","row":"labret","base":"j-labret","look":"heart","dk":"Пирсинг губ","hint":"под нижней губой, по центру."},{"id":"vlabret","group":"Губы и язык","name":"Вертикальный лабрет","row":"vlabret","base":"j-banana","look":"banana","dk":"Пирсинг губ","hint":"через нижнюю губу сверху вниз, видно оба конца украшения."},{"id":"bites","group":"Губы и язык","name":"Укусы","row":"bites","base":"j-labret","times":2,"look":"pair","dk":"Укус ангела / Укус змеи / Укус паука","hint":"два прокола сразу: ангела над верхней губой, змеи и паука под нижней."},{"id":"tongue","group":"Губы и язык","name":"Язык","row":"tongue","base":"j-bar","look":"barShort","dk":"Язык","hint":"по центру языка."},{"id":"brow","group":"Бровь и переносица","name":"Бровь","row":"brow","base":"j-banana","img":"brow","dk":"Бровь / Бридж","hint":"край брови."},{"id":"bridge","group":"Бровь и переносица","name":"Бридж","row":"brow","base":"j-bar","img":"bridge","dk":"Бровь / Бридж","hint":"переносица, между глаз."},{"id":"navel","group":"Тело","name":"Пупок","row":"navel","base":"j-navel","img":"navel","dk":"Пупок","hint":"складка над пупком."},{"id":"nipple","group":"Тело","name":"Один сосок","row":"nipple","base":"j-bar","look":"barShort","dk":"Соски"},{"id":"nipples","group":"Тело","name":"Два соска","row":"nipples","base":"j-bar","times":2,"look":"barShort","dk":"Соски"}],"works":[{"img":"long-set","kind":"p","name":"Хеликс, конч, трагус и мочки","note":"Тот самый «сет длиною в месяцы»"},{"img":"magnolia","kind":"t","name":"Магнолия на плече"},{"img":"conch-arc","kind":"p","name":"Конч, дуга из пяти камней"},{"img":"flat-vine","kind":"p","name":"Флэт, золотистая ветка"},{"img":"dragon","kind":"t","name":"Дракон на плече"},{"img":"flat-wing","kind":"p","name":"Флэт и дейс"},{"img":"butterfly","kind":"p","name":"Мочка, три камня и бабочка"},{"img":"moth","kind":"t","name":"Бабочка и ветви на груди"},{"img":"medusa","kind":"p","name":"Медуза, чёрное сердце"},{"img":"daith-ring","kind":"p","name":"Дейс, кольцо с камнями"},{"img":"lily","kind":"t","name":"Цветок на предплечье"},{"img":"conch-flower","kind":"p","name":"Конч и вертикальный хеликс"},{"img":"helix-leaf","kind":"p","name":"Хеликс, три лепестка"},{"img":"cornflower","kind":"t","name":"Василёк в цвете"},{"img":"conch-marquise","kind":"p","name":"Конч, корона"},{"img":"blossom","kind":"t","name":"Цветущая ветвь на ключице"},{"img":"conch-trio","kind":"p","name":"Хеликс, конч и трагус"},{"img":"sun","kind":"t","name":"Солнце и луна на спине"},{"img":"swan","kind":"p","name":"Хеликс, конч и лебедь на мочке"},{"img":"koi","kind":"t","name":"Два карпа на голени"},{"img":"conch-crown","kind":"p","name":"Конч и две мочки"}],"limits":["Беременность","Лактация","Хронические заболевания кожи","Склонность к келоидам","Сахарный диабет","Порок сердца","Заболевания щитовидной железы","Аутоиммунные заболевания","Почечная недостаточность","Язва желудка или кишечника","Онкология, химиотерапия","Аденомы, фибромы, фиброаденомы груди","Бронхиальная астма","Гинекологические заболевания","Хронический стоматит, пародонтит или пародонтоз","Операция недавно или в ближайшие 3–6 месяцев","Приём Акнекутана или других препаратов","Сезонная аллергия","Недавно болели или плохо себя чувствуете","Скоро перелёт, море или бассейн","Активные тренировки","Воспаление или раздражение в зоне прокола","Критические дни (для некоторых проколов)"],"samples":[{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["conch"],"later":["helix","tragus"],"day":0,"time":"13:00","status":"booked","ago":4,"note":""},{"name":"Лера","contact":"@пример_2","kind":"tattoo","now":[],"later":[],"day":0,"time":"17:00","status":"booked","ago":6,"note":"Цветок на предплечье, примерно 12 см"},{"name":"Камила","contact":"@пример_3","kind":"pierce","now":["medusa"],"later":[],"day":2,"time":"15:00","status":"new","ago":0,"note":"Первый прокол, немного боюсь"},{"name":"Мадина","contact":"@пример_4","kind":"pierce","now":["flat","lobe2"],"later":["indust"],"day":3,"time":"11:00","status":"new","ago":0,"note":"","ask":true},{"name":"Вика","contact":"@пример_5","kind":"pierce","now":["conch","lobe1","lobe2"],"later":["helix","flat"],"day":-14,"time":"15:00","status":"done","ago":18,"note":"Любит серебристые украшения"},{"name":"Тимур","contact":"@пример_6","kind":"pierce","now":["brow"],"later":[],"day":-45,"time":"19:00","status":"done","ago":50,"note":""},{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["lobe1","lobe2"],"later":[],"day":-60,"time":"13:00","status":"done","ago":63,"note":""}]};</script>
 <script src="store.js"></script>
 <script src="jewels.js"></script>
 <script src="app.js"></script>
