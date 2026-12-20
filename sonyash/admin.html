@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Кабинет Софии</title>
+<meta name="theme-color" content="#430c12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23430c12'/%3E%3Cpath d='M16 4l5 12-5 12-5-12z' fill='%23f1e9ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wine: #430c12; --wine-deep: #2a060a; --wine-lit: #651720; --garnet: #a51f33;
+  --bg: #ece5e6; --card: #fbf8f8; --ink: #2a060a; --soft: #75585b; --line: rgba(67, 12, 18, .16); --rose: #f2d9db;
+  --head: "Tenor Sans", "Optima", sans-serif; --text: "Mulish", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 500 16px/1.5 var(--text); display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100dvh; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(30px, 3.4vw, 44px); }
+h2 { font-size: 24px; margin: 36px 0 14px; }
+h3 { font-size: 21px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--garnet); outline-offset: 2px; }
+.soft { color: var(--soft); }
+.small { font-size: 14px; }
+
+/* Меню */
+.side { background: var(--wine); color: #f1e9ea; padding: 26px 16px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100dvh; }
+.side .logo { font: 400 25px/1 var(--head); padding: 0 12px 22px; }
+.side nav { display: grid; gap: 4px; }
+.side nav button { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 8px 14px; border-radius: 14px; }
+.side nav button[aria-current="page"] { background: #f1e9ea; color: var(--wine); font-weight: 700; }
+.side nav i { font-style: normal; min-width: 24px; padding: 0 7px; line-height: 24px; text-align: center; border-radius: 12px; background: var(--garnet); color: #fff; font-size: 14px; font-weight: 700; }
+.side .foot { margin-top: auto; display: grid; gap: 4px; font-size: 14px; color: #d3b3b4; padding: 0 12px; }
+.side .foot a, .side .foot button { min-height: 40px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .side nav button:not([aria-current="page"]):hover { background: var(--wine-lit); } }
+
+main { padding: 34px clamp(18px, 4vw, 56px) 80px; max-width: 1180px; }
+main:focus { outline: none; }
+.head { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border-radius: 22px; background: var(--wine); color: #fff; font-weight: 700; text-align: center; }
+.btn.line { background: transparent; color: var(--wine); box-shadow: inset 0 0 0 1px rgba(67, 12, 18, .4); }
+.link { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .btn:hover { background: var(--wine-lit); } .btn.line:hover { background: var(--rose); } }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 14px; }
+.tag { display: inline-block; padding: 1px 10px; border-radius: 10px; background: var(--rose); font-size: 14px; }
+
+/* Карта уха */
+.earmap { display: block; width: 100%; border-radius: 18px; background: radial-gradient(circle at 45% 45%, var(--wine-lit), var(--wine) 70%); }
+.earmap .plan { fill: rgba(42, 6, 10, .4); stroke: #fff; stroke-width: 6; stroke-dasharray: 14 10; }
+
+/* Сегодня */
+.new { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.ask { background: var(--card); border-radius: 22px; padding: 16px; display: grid; grid-template-columns: 112px 1fr; gap: 4px 16px; align-content: start; }
+.ask .acts { grid-column: 1 / -1; }
+.ask .what { font-weight: 700; }
+.photo { width: 100%; aspect-ratio: 43 / 48; object-fit: cover; border-radius: 18px; display: block; }
+.day { list-style: none; padding: 0; background: var(--card); border-radius: 22px; overflow: hidden; }
+.day li { display: grid; grid-template-columns: 76px 1fr auto; gap: 4px 16px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.day li:last-child { border: 0; }
+.day time { font: 400 24px/1 var(--head); }
+.day .acts { margin: 0; }
+.empty { background: var(--card); border-radius: 22px; padding: 22px; color: var(--soft); }
+
+/* Окошки */
+.weeks { display: flex; gap: 8px; align-items: center; }
+.weeks button { min-width: 44px; justify-content: center; }
+.slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+.slots .col { display: grid; gap: 6px; align-content: start; }
+.slots .date { min-height: 60px; text-align: center; font-size: 14px; color: var(--soft); line-height: 1.25; }
+.slots .date b { display: block; font: 400 25px/1.15 var(--head); color: var(--ink); }
+.slots .date.now b { color: var(--garnet); }
+.slot { min-height: 62px; border-radius: 14px; padding: 8px 10px; background: var(--card); line-height: 1.25; overflow: hidden; width: 100%; }
+.slot b { display: block; }
+.slot span { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot.off { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); }
+.slot.busy { background: var(--wine); color: #fff; }
+.slot.fresh { background: var(--rose); box-shadow: inset 0 0 0 2px var(--garnet); }
+.slot:disabled { opacity: .45; cursor: default; }
+.slots .all { min-height: 40px; font-size: 14px; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .slot:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--wine); } }
+
+/* Клиенты */
+.people { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 24px; margin-top: 22px; align-items: start; }
+.people .names { display: grid; gap: 6px; }
+.people .names button { min-height: 60px; padding: 8px 16px; border-radius: 16px; background: var(--card); line-height: 1.3; }
+.people .names button[aria-pressed="true"] { background: var(--wine); color: #fff; }
+.people .names button[aria-pressed="true"] .soft { color: #d3b3b4; }
+.card { background: var(--card); border-radius: 24px; padding: 22px; display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: 24px; }
+.card h3 { font-size: 30px; }
+.card h4 { font: 700 16px var(--text); margin: 18px 0 4px; }
+.card ul { list-style: none; padding: 0; }
+.card li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+input, textarea, select { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(67, 12, 18, .3); background: #fff; font-size: 16px; }
+textarea { min-height: 76px; resize: vertical; }
+label.f { display: block; font-size: 14px; color: var(--soft); margin-top: 14px; }
+label.f input, label.f textarea, label.f select { margin-top: 4px; color: var(--ink); }
+
+/* Прайс */
+.prices { columns: 3 290px; column-gap: 18px; margin-top: 22px; }
+.prices section { break-inside: avoid; margin-bottom: 18px; background: var(--card); border-radius: 22px; padding: 18px 20px; }
+.prices label { display: grid; grid-template-columns: 1fr 112px; gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.prices input { text-align: right; padding: 9px 12px; }
+.prices .flag { grid-template-columns: 1fr auto; min-height: 52px; cursor: pointer; }
+input[type="checkbox"] { appearance: none; width: 52px; height: 30px; padding: 0; border-radius: 15px; background: rgba(67, 12, 18, .28); border: 0; position: relative; cursor: pointer; flex: none; }
+input[type="checkbox"]::after { content: ""; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+input[type="checkbox"]:checked { background: var(--wine); }
+input[type="checkbox"]:checked::after { transform: translateX(22px); }
+
+dialog { margin: auto; border: 0; border-radius: 26px; padding: 26px; width: min(500px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); background: var(--card); color: var(--ink); }
+dialog::backdrop { background: rgba(42, 6, 10, .6); }
+dialog p { margin-top: 10px; }
+dialog .pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+dialog .pick button { min-height: 40px; padding: 6px 14px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); }
+dialog .pick button[aria-pressed="true"] { background: var(--wine); color: #fff; }
+dialog pre { white-space: pre-wrap; font: inherit; background: var(--bg); border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+.err { color: var(--garnet); font-weight: 700; }
+.toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; z-index: 30; background: var(--wine-deep); color: #fff; padding: 13px 22px; border-radius: 24px; max-width: calc(100vw - 28px); text-align: center; transition: opacity .25s, visibility .25s; }
+.toast.off { opacity: 0; visibility: hidden; }
+
+@media (max-width: 900px) {
+  body { display: block; padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .side { position: static; height: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 14px 18px; }
+  .side .logo { padding: 0; }
+  .side .foot { margin: 0; display: flex; gap: 16px; padding: 0; }
+  .side .hint { display: none; }
+  .side nav { position: fixed; inset: auto 0 0; z-index: 20; background: var(--wine); grid-template-columns: repeat(4, 1fr); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .side nav button { justify-content: center; gap: 6px; padding: 6px 4px; min-height: 52px; font-size: 15px; }
+  main { padding-top: 24px; }
+  .slots { grid-template-columns: 1fr; gap: 18px; }
+  .slots .col { grid-template-columns: repeat(3, 1fr); }
+  .slots .date { grid-column: 1 / 3; text-align: left; min-height: 0; display: flex; gap: 8px; align-items: baseline; }
+  .slots .all { text-align: right; order: -1; }
+  .slots .date { order: -2; }
+  .people, .card { grid-template-columns: minmax(0, 1fr); }
+  .card .earmap { max-width: 340px; margin: 0 auto; }
+  .day li { grid-template-columns: 62px 1fr; padding: 14px 16px; }
+  .day .acts { grid-column: 2; }
+  .new { grid-template-columns: minmax(0, 1fr); }
+  .toast { bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="defs"></svg>
+<aside class="side">
+  <span class="logo">София</span>
+  <nav id="nav" aria-label="Разделы кабинета">
+    <button type="button" data-tab="today">Сегодня</button>
+    <button type="button" data-tab="slots">Окошки</button>
+    <button type="button" data-tab="people">Клиенты</button>
+    <button type="button" data-tab="prices">Прайс</button>
+  </nav>
+  <div class="foot">
+    <span class="hint">Пример кабинета. Клиенты вымышлены, данные хранятся в этом браузере.</span>
+    <a href="index.html">На сайт</a>
+    <button type="button" id="reset">Начать заново</button>
+  </div>
+</aside>
+<main id="main" tabindex="-1"></main>
+<dialog id="box"></dialog>
+<div class="toast off" id="toast" role="status"></div>
+
+<script>const DATA = {"ig":"sonyash__tattoo","wa":"https://wa.me/message/RWWLYZW3QJQEL1","times":["11:00","13:00","15:00","17:00","19:00"],"prices":{"ear":{"name":"Мочка, флэт, хеликс, конч","price":12000,"part":"pierce"},"inner":{"name":"Дейс, трагус, руук","price":12000,"part":"pierce"},"pina":{"name":"Вертикальный хеликс","price":12000,"part":"pierce"},"indust":{"name":"Индастриал","price":16000,"part":"pierce"},"nostril":{"name":"Нострил, long нострил","price":12000,"part":"pierce"},"septum":{"name":"Септум","price":12000,"part":"pierce"},"labret":{"name":"Лабрет боковой, центральный","price":12000,"part":"pierce"},"upper":{"name":"Монро, медуза, мадонна","price":12000,"part":"pierce"},"vlabret":{"name":"Вертикальный лабрет","price":12000,"part":"pierce"},"tongue":{"name":"Язык","price":12000,"part":"pierce"},"bites":{"name":"Укусы","price":18000,"part":"pierce"},"brow":{"name":"Бровь, бридж","price":12000,"part":"pierce"},"navel":{"name":"Пупок","price":12000,"part":"pierce"},"nipple":{"name":"Один сосок","price":12000,"part":"pierce"},"nipples":{"name":"Два соска","price":20000,"part":"pierce"},"j-labret":{"name":"Лабрет","price":3000,"part":"base"},"j-ring":{"name":"Кольцо","price":3500,"part":"base"},"j-circ":{"name":"Циркуляр","price":3500,"part":"base"},"j-bar":{"name":"Штанга","price":5500,"part":"base"},"j-banana":{"name":"Банан","price":4500,"part":"base"},"j-navel":{"name":"Банан в пупок","price":5500,"part":"base"},"j-ball":{"name":"Шар","price":1500,"part":"base"},"j-cone":{"name":"Конус","price":1500,"part":"base"},"j-disc":{"name":"Диск","price":1500,"part":"base"},"c-first":{"name":"Обязательный осмотр","price":0,"part":"care"},"c-check":{"name":"Осмотр","price":2000,"from":true,"part":"care"},"c-change":{"name":"Замена или снятие","price":2000,"from":true,"part":"care"},"c-clean":{"name":"Чистка украшений","price":3000,"from":true,"part":"care"},"c-heal":{"name":"Лечение","price":4000,"from":true,"part":"care"},"c-restore":{"name":"Восстановление прокола","price":6000,"from":true,"part":"care"},"t-talk":{"name":"Консультация","price":0,"part":"tattoo"},"t-own":{"name":"Коррекция моей работы","price":0,"part":"tattoo"},"t-other":{"name":"Коррекция чужой работы","price":12000,"from":true,"part":"tattoo"},"t-min":{"name":"Минимальная стоимость","price":18000,"from":true,"part":"tattoo"},"t-session":{"name":"Работа сеансами","price":30000,"part":"tattoo"}},"points":{"pina":{"name":"Вертикальный хеликс","short":"пина","row":"pina","base":"j-banana","x":330,"y":108,"lx":356,"ly":96,"a":"start","looks":["banana","bananaGem"]},"indust":{"name":"Индастриал","short":"индастриал","row":"indust","base":"j-bar","x":528,"y":150,"lx":556,"ly":158,"a":"start","looks":["bar"]},"helix":{"name":"Хеликс","short":"хеликс","row":"ear","base":"j-labret","x":172,"y":335,"lx":172,"ly":392,"a":"middle","looks":["leaf","stud","crown"]},"flat":{"name":"Флэт","short":"флэт","row":"ear","base":"j-labret","x":305,"y":285,"lx":305,"ly":342,"a":"middle","looks":["vine","flower","crown"]},"rook":{"name":"Руук","short":"руук","row":"inner","base":"j-banana","x":446,"y":338,"lx":474,"ly":320,"a":"start","looks":["banana","bananaGem"]},"daith":{"name":"Дейс","short":"дейс","row":"inner","base":"j-ring","x":556,"y":462,"lx":556,"ly":428,"a":"middle","looks":["pave","ring"]},"conch":{"name":"Конч","short":"конч","row":"ear","base":"j-labret","x":405,"y":545,"lx":405,"ly":602,"a":"middle","looks":["crown","flower","arc","drop"]},"tragus":{"name":"Трагус","short":"трагус","row":"inner","base":"j-labret","x":722,"y":500,"lx":722,"ly":556,"a":"middle","looks":["marquise","trio","stud"]},"lobe3":{"name":"Мочка, третий","short":"мочка","row":"ear","base":"j-labret","x":515,"y":800,"lx":515,"ly":856,"a":"middle","looks":["stud","trio","leaf"]},"lobe2":{"name":"Мочка, второй","short":"мочка","row":"ear","base":"j-labret","x":628,"y":846,"lx":628,"ly":902,"a":"middle","looks":["leaf","stud","trio"]},"lobe1":{"name":"Мочка, первый","short":"мочка","row":"ear","base":"j-labret","x":748,"y":862,"lx":748,"ly":918,"a":"middle","looks":["butterfly","stud","heart"]}},"others":[{"id":"nostril","group":"Нос","name":"Нострил","row":"nostril","base":"j-labret","img":"nostril"},{"id":"lnostril","group":"Нос","name":"Long нострил","row":"nostril","base":"j-labret","look":"stud"},{"id":"septum","group":"Нос","name":"Септум","row":"septum","base":"j-circ","look":"circ"},{"id":"medusa","group":"Губы и язык","name":"Медуза","row":"upper","base":"j-labret","img":"medusa"},{"id":"monroe","group":"Губы и язык","name":"Монро","row":"upper","base":"j-labret","img":"monroe"},{"id":"madonna","group":"Губы и язык","name":"Мадонна","row":"upper","base":"j-labret","look":"trio"},{"id":"slabret","group":"Губы и язык","name":"Лабрет боковой","row":"labret","base":"j-labret","img":"labret"},{"id":"clabret","group":"Губы и язык","name":"Лабрет центральный","row":"labret","base":"j-labret","look":"heart"},{"id":"vlabret","group":"Губы и язык","name":"Вертикальный лабрет","row":"vlabret","base":"j-banana","look":"banana"},{"id":"bites","group":"Губы и язык","name":"Укусы","row":"bites","base":"j-labret","times":2,"look":"pair"},{"id":"tongue","group":"Губы и язык","name":"Язык","row":"tongue","base":"j-bar","look":"barShort"},{"id":"brow","group":"Бровь и переносица","name":"Бровь","row":"brow","base":"j-banana","img":"brow"},{"id":"bridge","group":"Бровь и переносица","name":"Бридж","row":"brow","base":"j-bar","img":"bridge"},{"id":"navel","group":"Тело","name":"Пупок","row":"navel","base":"j-navel","img":"navel"},{"id":"nipple","group":"Тело","name":"Один сосок","row":"nipple","base":"j-bar","look":"barShort"},{"id":"nipples","group":"Тело","name":"Два соска","row":"nipples","base":"j-bar","times":2,"look":"barShort"}],"works":[{"img":"long-set","kind":"p","name":"Хеликс, конч, трагус и мочки","note":"Тот самый «сет длиною в месяцы»"},{"img":"magnolia","kind":"t","name":"Магнолия на плече"},{"img":"conch-arc","kind":"p","name":"Конч, дуга из пяти камней"},{"img":"flat-vine","kind":"p","name":"Флэт, золотистая ветка"},{"img":"dragon","kind":"t","name":"Дракон на плече"},{"img":"flat-wing","kind":"p","name":"Флэт и дейс"},{"img":"butterfly","kind":"p","name":"Мочка, три камня и бабочка"},{"img":"moth","kind":"t","name":"Бабочка и ветви на груди"},{"img":"medusa","kind":"p","name":"Медуза, чёрное сердце"},{"img":"daith-ring","kind":"p","name":"Дейс, кольцо с камнями"},{"img":"lily","kind":"t","name":"Цветок на предплечье"},{"img":"conch-flower","kind":"p","name":"Конч и вертикальный хеликс"},{"img":"helix-leaf","kind":"p","name":"Хеликс, три лепестка"},{"img":"cornflower","kind":"t","name":"Василёк в цвете"},{"img":"conch-marquise","kind":"p","name":"Конч, корона"},{"img":"blossom","kind":"t","name":"Цветущая ветвь на ключице"},{"img":"conch-trio","kind":"p","name":"Хеликс, конч и трагус"},{"img":"sun","kind":"t","name":"Солнце и луна на спине"},{"img":"swan","kind":"p","name":"Хеликс, конч и лебедь на мочке"},{"img":"koi","kind":"t","name":"Два карпа на голени"},{"img":"conch-crown","kind":"p","name":"Конч и две мочки"}],"limits":["Беременность","Лактация","Хронические заболевания кожи","Склонность к келоидам","Сахарный диабет","Порок сердца","Заболевания щитовидной железы","Аутоиммунные заболевания","Почечная недостаточность","Язва желудка или кишечника","Онкология, химиотерапия","Аденомы, фибромы, фиброаденомы груди","Бронхиальная астма","Гинекологические заболевания","Хронический стоматит, пародонтит или пародонтоз","Операция недавно или в ближайшие 3–6 месяцев","Приём Акнекутана или других препаратов","Сезонная аллергия","Недавно болели или плохо себя чувствуете","Скоро перелёт, море или бассейн","Активные тренировки","Воспаление или раздражение в зоне прокола","Критические дни (для некоторых проколов)"],"samples":[{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["conch"],"later":["helix","tragus"],"day":0,"time":"13:00","status":"booked","ago":4,"note":""},{"name":"Лера","contact":"@пример_2","kind":"tattoo","now":[],"later":[],"day":0,"time":"17:00","status":"booked","ago":6,"note":"Цветок на предплечье, примерно 12 см"},{"name":"Камила","contact":"@пример_3","kind":"pierce","now":["medusa"],"later":[],"day":2,"time":"15:00","status":"new","ago":0,"note":"Первый прокол, немного боюсь"},{"name":"Мадина","contact":"@пример_4","kind":"pierce","now":["flat","lobe2"],"later":["indust"],"day":3,"time":"11:00","status":"new","ago":0,"note":"","ask":true},{"name":"Вика","contact":"@пример_5","kind":"pierce","now":["conch","lobe1","lobe2"],"later":["helix","flat"],"day":-14,"time":"15:00","status":"done","ago":18,"note":"Любит серебристые украшения"},{"name":"Тимур","contact":"@пример_6","kind":"pierce","now":["brow"],"later":[],"day":-45,"time":"19:00","status":"done","ago":50,"note":""},{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["lobe1","lobe2"],"later":[],"day":-60,"time":"13:00","status":"done","ago":63,"note":""}]};</script>
+<script src="store.js"></script>
+<script src="jewels.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

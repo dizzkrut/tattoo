@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>София, пирсинг и тату в Алматы</title>
+<meta name="description" content="Соберите сет на ухе, узнайте цену и запишитесь к Софии: пирсинг и тату в Алматы.">
+<meta name="theme-color" content="#430c12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23430c12'/%3E%3Cpath d='M16 4l5 12-5 12-5-12z' fill='%23f1e9ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ear.webp">
+<style>
+:root {
+  --wine: #430c12;        /* цвет её обложек «PRICE» */
+  --wine-deep: #2a060a;
+  --wine-lit: #651720;
+  --garnet: #b3273a;
+  --silver: #f1e9ea;
+  --soft: #d3b3b4;        /* второстепенный текст на бордовом */
+  --line: rgba(241, 233, 234, .2);
+  --paper: #efe1d9;       /* бумага её эскиза */
+  --ink: #2a060a;
+  --head: "Tenor Sans", "Optima", sans-serif;
+  --text: "Mulish", "Segoe UI", sans-serif;
+  --pad: clamp(18px, 4vw, 64px);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { background: var(--wine); color: var(--silver); font: 500 17px/1.55 var(--text); overflow-x: clip; }
+/* тканевая зернистость, как на её обложках */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+header, main, footer { position: relative; z-index: 1; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5.4vw, 76px); }
+p { max-width: 62ch; }
+a { color: inherit; }
+img { display: block; width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; padding: 0; text-align: left; }
+:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+.soft { color: var(--soft); }
+.wrap { padding: clamp(72px, 10vw, 140px) var(--pad); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; border-radius: 26px; background: var(--silver); color: var(--wine); font-weight: 700; text-decoration: none; text-align: center; transition: background .2s, color .2s; }
+.btn.line { background: transparent; color: var(--silver); box-shadow: inset 0 0 0 1px var(--silver); }
+.link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; min-height: 44px; }
+@media (hover: hover) {
+  .btn:hover { background: #fff; }
+  .btn.line:hover { background: var(--silver); color: var(--wine); }
+  .link:hover { text-decoration-thickness: 2px; }
+}
+
+/* Шапка */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 14px var(--pad); transition: background .3s; }
+.top.solid { background: rgba(48, 8, 13, .94); }
+.top .logo { font: 400 25px/1 var(--head); text-decoration: none; margin-right: auto; }
+.top nav { display: flex; gap: 28px; }
+.top nav a { text-decoration: none; padding: 10px 0; }
+.top .btn { min-height: 44px; padding: 8px 22px; }
+@media (hover: hover) { .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; } }
+
+/* Первый экран: ухо и сет */
+.hero { --ear: min(max(100svh, 680px) - 84px, 58vw, 980px); position: relative; min-height: max(100svh, 680px); padding: 64px var(--pad) 20px; display: grid; grid-template-columns: 1fr minmax(310px, 350px); gap: 32px; align-items: center;
+  background: radial-gradient(circle at 42% 46%, var(--wine-lit), transparent 46%); }
+.hero h1 { position: absolute; left: var(--pad); bottom: 136px; z-index: 3; font-size: clamp(52px, min(6.5vw, 12svh), 112px); pointer-events: none; }
+.hero h1 span { display: block; }
+.hero .lead { position: absolute; left: var(--pad); bottom: 36px; z-index: 3; width: 300px; line-height: 1.45; }
+.ear { position: relative; width: var(--ear); aspect-ratio: 1; justify-self: end; }
+.ear img, .ear svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ear svg { overflow: visible; }
+.pt { cursor: pointer; outline: none; }
+.pt .hit { fill: transparent; }
+.pt .dot { fill: var(--silver); transition: r .2s; }
+.pt .halo { fill: rgba(42, 6, 10, .45); stroke: var(--silver); stroke-width: 2; transition: r .2s; }
+.pt text { font: 600 21px var(--text); fill: #fff; paint-order: stroke; stroke: rgba(42, 6, 10, .78); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
+.pt[aria-pressed="true"] .dot, .pt[aria-pressed="true"] .halo, .pt[aria-pressed="true"] text { display: none; }
+.pt:focus-visible .hit { stroke: #fff; stroke-width: 3; }
+@media (hover: hover) { .pt:hover .halo { r: 27px; } .pt:hover .dot { r: 12px; } }
+.gems { pointer-events: none; }
+.gems .later { opacity: .42; }
+.gems .in { animation: put .5s cubic-bezier(.2, 1.5, .4, 1); transform-box: fill-box; transform-origin: center; }
+@keyframes put { from { transform: scale(1.7); opacity: 0; } }
+.spark { fill: #fff; transform-box: fill-box; transform-origin: center; animation: spark .75s ease-out both; }
+@keyframes spark { 0% { transform: scale(0) rotate(0); } 45% { transform: scale(1) rotate(30deg); } 100% { transform: scale(0) rotate(70deg); } }
+
+.set { position: relative; z-index: 4; background: rgba(42, 6, 10, .72); border-radius: 22px; padding: 24px 24px 22px; }
+.set h2 { font-size: 30px; display: flex; justify-content: space-between; align-items: baseline; }
+.set .metal { display: flex; gap: 8px; }
+.set .metal button { width: 44px; height: 44px; display: grid; place-items: center; }
+.set .metal i { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #d3d0d6 30%, #6e6a74 75%, #35323a); }
+.set .metal [data-metal="gold"] i { background: radial-gradient(circle at 35% 30%, #fff6d8, #efc766 30%, #a8741f 75%, #553608); }
+.set .metal [aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--wine-deep), 0 0 0 5px var(--silver); }
+.set ul { list-style: none; padding: 0; margin: 12px 0 0; max-height: min(38svh, 330px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--soft) transparent; }
+.set li { display: grid; grid-template-columns: 1fr auto; padding: 10px 0 8px; border-bottom: 1px solid var(--line); }
+.set li b { font-weight: 600; }
+.set li .cost { white-space: nowrap; }
+.set li .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 15px; color: var(--soft); }
+.set li .acts button { min-height: 34px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.set li .acts button:last-child { margin-left: auto; }
+.set li.later b, .set li.later .cost { opacity: .6; }
+.set .tip { font-size: 15px; line-height: 1.45; margin: 12px 0 0; color: var(--soft); }
+.set .sum { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 14px 0 16px; align-items: baseline; }
+.set .sum strong { font: 400 32px/1.1 var(--head); white-space: nowrap; }
+.set .sum label { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; cursor: pointer; }
+.set .btn { width: 100%; }
+.set .try { width: 100%; text-align: center; font-size: 15px; margin-top: 6px; }
+input[type="checkbox"] { appearance: none; flex: none; width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 6px; display: grid; place-items: center; cursor: pointer; }
+input[type="checkbox"]:checked::after { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(14% 44%, 0 65%, 40% 100%, 100% 18%, 82% 4%, 38% 62%); }
+
+/* Не только ухо */
+.more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 34vw); gap: 24px 7vw; }
+.more > h2 { grid-column: 1 / -1; margin-bottom: 20px; }
+.more h3 { font: 600 17px var(--text); letter-spacing: 0; color: var(--soft); margin: 34px 0 4px; }
+.more h3:first-child { margin-top: 0; }
+.row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 18px; border-bottom: 1px solid var(--line); }
+.row .name { font: 400 clamp(24px, 2.7vw, 36px)/1.15 var(--head); padding: 13px 0; transition: padding .25s; }
+.row .name[aria-expanded="true"] { padding-left: 18px; box-shadow: inset 3px 0 0 var(--garnet); }
+.row .plus { min-width: 96px; min-height: 44px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--line); text-align: center; font-size: 15px; }
+.row .plus[aria-pressed="true"] { background: var(--silver); color: var(--wine); font-weight: 700; }
+@media (hover: hover) { .row .plus:hover { box-shadow: inset 0 0 0 1px var(--silver); } }
+.peek { position: sticky; top: 96px; align-self: start; }
+.peek .frame { aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 42%, var(--wine-lit), var(--wine-deep) 75%); display: grid; place-items: center; }
+.peek .frame svg { width: 62%; }
+.peek p { margin-top: 12px; font-size: 15px; }
+
+/* Работы */
+.works { padding-left: 0; padding-right: 0; }
+.works .head { padding: 0 var(--pad); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: end; justify-content: space-between; margin-bottom: 34px; }
+.tabs { display: flex; gap: 8px; }
+.tabs button { min-height: 44px; padding: 8px 20px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--line); }
+.tabs button[aria-pressed="true"] { background: var(--silver); color: var(--wine); font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: 6px; padding: 0 6px; }
+.grid button { position: relative; overflow: hidden; background: var(--wine-deep); aspect-ratio: 4 / 5; }
+.grid button.big { grid-column: span 2; grid-row: span 2; }
+.grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+@media (hover: hover) { .grid button:hover img { transform: scale(1.04); } }
+.grid button:focus-visible { outline-offset: -4px; }
+.view { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: rgba(28, 3, 6, .96); color: var(--silver); }
+.view[open] { display: grid; grid-template-columns: 88px 1fr 88px; grid-template-rows: 1fr auto; align-items: center; }
+.view img { grid-column: 2; max-height: calc(100dvh - 130px); width: auto; max-width: 100%; margin: 24px auto 0; border-radius: 10px; }
+.view p { grid-column: 1 / -1; justify-self: center; text-align: center; padding: 14px 20px 24px; }
+.view button { min-height: 52px; min-width: 52px; display: grid; place-items: center; justify-self: center; font-size: 34px; line-height: 1; }
+.view .close { position: absolute; right: 12px; top: 10px; z-index: 2; }
+.view .next { grid-column: 3; grid-row: 1; }
+
+/* Тату: лист с эскизом */
+.sheet { background: var(--paper); color: var(--ink); }
+.sheet .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5vw; align-items: center; padding-top: clamp(48px, 6vw, 90px); padding-bottom: clamp(48px, 6vw, 90px); }
+.sheet img { mix-blend-mode: multiply; -webkit-mask: radial-gradient(closest-side, #000 82%, transparent); mask: radial-gradient(closest-side, #000 82%, transparent); transform: scale(1.12); }
+.sheet p { margin: 20px 0; }
+.sheet dl { margin: 28px 0; }
+.sheet .btn { background: var(--wine); color: var(--silver); }
+@media (hover: hover) { .sheet .btn:hover { background: var(--wine-lit); } }
+.sheet :focus-visible { outline-color: var(--wine); }
+.price { margin: 0; }
+.price div { display: flex; justify-content: space-between; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sheet .price div { border-color: rgba(42, 6, 10, .2); }
+.price dd { margin: 0; white-space: nowrap; font-weight: 600; }
+
+/* Перед проколом */
+.before { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 40px 7vw; }
+.before .side p { margin-top: 20px; }
+.before .note { margin-top: 28px; padding: 20px 22px; border-radius: 18px; background: var(--wine-deep); }
+.before .note .btn { margin-top: 16px; }
+.checks { columns: 2; column-gap: 40px; list-style: none; padding: 0; }
+.checks li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+.checks label { display: flex; gap: 14px; align-items: center; min-height: 54px; padding: 8px 0; line-height: 1.3; cursor: pointer; }
+
+/* София */
+.sofia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6vw; align-items: center; }
+.sofia .pics { position: relative; padding: 0 22% 20% 0; }
+.sofia .pics img { border-radius: 22px; }
+.sofia .pics img + img { position: absolute; right: 0; bottom: 0; width: 46%; box-shadow: 0 0 0 10px var(--wine); }
+.sofia p { margin-top: 22px; }
+.sofia blockquote { margin: 34px 0 0; padding-left: 24px; border-left: 3px solid var(--garnet); font: 400 clamp(21px, 2vw, 27px)/1.35 var(--head); }
+.sofia blockquote footer { font: 500 15px var(--text); color: var(--soft); margin-top: 12px; }
+
+/* Прайс */
+.list { background: var(--wine-deep); }
+.list .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 5vw; margin-top: 40px; }
+.list h3 { font-size: 27px; margin-bottom: 10px; }
+.list .cols > div > p { margin-top: 14px; font-size: 15px; }
+
+/* Запись */
+.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px 7vw; }
+.book .mine { margin-top: 26px; padding: 22px 24px; border-radius: 22px; background: var(--wine-deep); }
+.book .mine dl { margin-top: 6px; }
+fieldset { border: 0; padding: 0; margin: 0 0 32px; min-width: 0; }
+legend { font: 400 25px/1.2 var(--head); margin-bottom: 14px; padding: 0; }
+.days { display: flex; gap: 8px; overflow-x: auto; padding: 3px 3px 12px; margin: -3px; scrollbar-width: thin; scrollbar-color: var(--soft) transparent; }
+.days button { flex: none; width: 70px; min-height: 84px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); text-align: center; line-height: 1.25; font-size: 15px; }
+.days b { display: block; font: 400 27px/1.15 var(--head); }
+.days button:disabled { opacity: .38; cursor: default; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; align-items: center; }
+.times button { min-height: 48px; padding: 0 22px; border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line); }
+.days [aria-pressed="true"], .times [aria-pressed="true"] { background: var(--silver); color: var(--wine); box-shadow: none; }
+@media (hover: hover) { .days button:not(:disabled):hover, .times button:hover { box-shadow: inset 0 0 0 1px var(--silver); } }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.fields label { display: block; font-size: 15px; color: var(--soft); }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields textarea { display: block; width: 100%; margin-top: 6px; padding: 14px 16px; font-size: 17px; color: var(--silver); background: var(--wine-deep); border: 1px solid transparent; border-radius: 14px; }
+.fields textarea { min-height: 90px; resize: vertical; }
+.fields [aria-invalid="true"] { border-color: #ff9aa5; }
+.err { color: #ffb9c0; margin: 0 0 16px; font-weight: 600; }
+.done h3 { font-size: clamp(32px, 4vw, 52px); }
+.done p { margin: 16px 0; }
+.done pre { font: 500 16px/1.5 var(--text); white-space: pre-wrap; background: var(--wine-deep); padding: 18px 20px; border-radius: 16px; margin: 20px 0; }
+.acts-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+
+.foot { padding: 40px var(--pad) 120px; display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: baseline; border-top: 1px solid var(--line); }
+.foot .logo { font: 400 25px/1 var(--head); margin-right: auto; }
+
+/* Полоса с суммой, когда ухо уже прокрутили */
+.bar { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 15; translate: -50% 0; display: flex; align-items: center; gap: 22px; padding: 8px 8px 8px 26px; border-radius: 34px; background: var(--wine-deep); box-shadow: 0 0 0 1px var(--line), 0 14px 40px rgba(20, 0, 3, .6); white-space: nowrap; transition: transform .35s, visibility .35s; }
+.bar.off { transform: translateY(150%); visibility: hidden; }
+.bar b { font: 400 21px var(--head); }
+
+@media (max-width: 1000px) {
+  .top nav { display: none; }
+  .hero { --ear: min(112vw, 720px); display: block; padding: 84px var(--pad) 48px; background: radial-gradient(circle at 46% 44%, var(--wine-lit), transparent 55%); overflow-x: clip; }
+  .hero h1, .hero .lead { position: static; width: auto; }
+  .hero h1 { font-size: clamp(46px, 14vw, 88px); }
+  .hero h1 span { display: inline; }
+  .hero .lead { margin-top: 14px; }
+  .ear { justify-self: auto; margin: 4px 0 14px calc(50% - var(--ear) / 2); }
+  .pt text { font-size: 29px; stroke-width: 8px; }
+  .set ul { max-height: none; }
+  .more, .sheet .wrap, .before, .sofia, .book { grid-template-columns: minmax(0, 1fr); }
+  .peek { position: static; }
+  .row + .peek { padding: 16px 0 22px; }
+  .sheet img { transform: none; }
+  .grid { grid-template-columns: repeat(4, 1fr); }
+  .list .cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 0 4px; }
+  .row { gap: 12px; }
+  .row .plus { min-width: 84px; }
+  .checks { columns: 1; }
+  .fields { grid-template-columns: 1fr; }
+  .view[open] { grid-template-columns: 1fr 1fr; }
+  .view img { grid-column: 1 / -1; grid-row: 1; max-height: calc(100dvh - 190px); }
+  .view .prev { grid-column: 1; grid-row: 2; }
+  .view .next { grid-column: 2; grid-row: 2; }
+  .view p { grid-row: 3; }
+  .bar { width: calc(100vw - 24px); justify-content: space-between; gap: 10px; padding-left: 20px; }
+  .bar b { font-size: 18px; }
+  .bar .btn { padding: 12px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#start">София</a>
+  <nav aria-label="Разделы">
+    <a href="#more">Пирсинг</a>
+    <a href="#tattoo">Тату</a>
+    <a href="#works">Работы</a>
+    <a href="#price">Прайс</a>
+    <a href="#sofia">О Софии</a>
+  </nav>
+  <a class="btn" href="#book">Записаться</a>
+</header>
+
+<main id="start">
+  <section class="hero">
+    <h1><span>Сет </span><span>длиною </span><span>в месяцы</span></h1>
+    <p class="lead">Нажимайте на точки: украшения встанут на места, а цена посчитается сама.</p>
+    <div class="ear" id="ear">
+      <img src="img/ear.webp" alt="Ухо с точками для проколов" width="1260" height="1260">
+      <svg viewBox="0 0 1000 1000" role="group" aria-label="Проколы уха" id="earSvg"></svg>
+    </div>
+    <aside class="set" id="set" aria-label="Ваш сет">
+      <h2>Ваш сет
+        <span class="metal" role="group" aria-label="Цвет металла">
+          <button type="button" data-metal="silver" aria-pressed="true" aria-label="Серебристый"><i></i></button>
+          <button type="button" data-metal="gold" aria-pressed="false" aria-label="Золотистый"><i></i></button>
+        </span>
+      </h2>
+      <ul id="setList"></ul>
+      <p class="tip" id="tip"></p>
+      <div class="sum">
+        <span id="sumLabel"></span><strong id="sum" aria-live="polite"></strong>
+        <label><input type="checkbox" id="withBase"><span id="baseLabel"></span></label>
+      </div>
+      <a class="btn" href="#book" id="toBook">Выбрать время</a>
+      <button type="button" class="link try" id="trySet">Примерить сет из работы Софии</button>
+    </aside>
+  </section>
+
+  <section class="wrap more" id="more">
+    <h2>Не только ухо</h2>
+    <div id="rows"></div>
+    <div class="peek" id="peek"><div class="frame"></div><p class="soft"></p></div>
+  </section>
+
+  <section class="wrap works" id="works">
+    <div class="head">
+      <h2>Работы</h2>
+      <div class="tabs" role="group" aria-label="Что показать">
+        <button type="button" data-kind="" aria-pressed="true">Все</button>
+        <button type="button" data-kind="p" aria-pressed="false">Пирсинг</button>
+        <button type="button" data-kind="t" aria-pressed="false">Тату</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sheet" id="tattoo">
+    <div class="wrap">
+      <img src="img/sketch.webp" alt="Эскиз Софии: зверь, свернувшийся среди листьев" width="893" height="897" loading="lazy">
+      <div>
+        <h2>Графика и ботаника</h2>
+        <p>Тату София делает шесть лет. Рисует индивидуальный эскиз, а иногда выкладывает свободные, как этот.</p>
+        <dl class="price" data-part="tattoo"></dl>
+        <a class="btn" href="#book" id="wantSketch">Хочу этот эскиз</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap before" id="before">
+    <div class="side">
+      <h2>Перед проколом</h2>
+      <p>София просит заранее рассказать, если что-то из списка про вас. Отметьте нужное, и вопрос попадёт в сообщение.</p>
+      <div class="note" id="limitNote" aria-live="polite"></div>
+    </div>
+    <ul class="checks" id="limits"></ul>
+  </section>
+
+  <section class="wrap sofia" id="sofia">
+    <div class="pics">
+      <img src="img/sofia.webp" alt="София на конференции пирсеров PierceCon" width="760" height="950" loading="lazy">
+      <img src="img/process.webp" alt="София за работой: налобный фонарь, маска, перчатки" width="760" height="950" loading="lazy">
+    </div>
+    <div>
+      <h2>София</h2>
+      <p>Пирсер с пятилетним опытом и тату-мастер с шестилетним. Работает в Алматы, летом 2026-го была на конференции PierceCon.</p>
+      <p>Про губы говорит честно: сначала стоматолог, потом прокол. «Всё-таки зубы намного ценнее, чем прокольчик».</p>
+      <blockquote>«Очень внимательная, ответственная и строгая в вопросах стерильности и соблюдения всех правил»
+        <footer>Клиентка в комментариях к сету из месяцев, ноябрь 2026</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wrap list" id="price">
+    <h2>Прайс</h2>
+    <div class="cols">
+      <div><h3>Проколы</h3><dl class="price" data-part="pierce"></dl><p class="soft">Украшения в стоимость не входят.</p></div>
+      <div><h3>Базовые украшения</h3><dl class="price" data-part="base"></dl></div>
+      <div><h3>Осмотр и уход</h3><dl class="price" data-part="care"></dl></div>
+    </div>
+  </section>
+
+  <section class="wrap book" id="book">
+    <div>
+      <h2>Запись</h2>
+      <div class="mine" id="mine"></div>
+    </div>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Что делаем</legend>
+        <div class="tabs" role="group" id="kinds">
+          <button type="button" data-kind="pierce" aria-pressed="true">Пирсинг</button>
+          <button type="button" data-kind="tattoo" aria-pressed="false">Тату</button>
+          <button type="button" data-kind="care" aria-pressed="false">Осмотр и уход</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Когда удобно</legend>
+        <div class="days" id="days"></div>
+        <div class="times" id="times"></div>
+      </fieldset>
+      <fieldset class="fields">
+        <legend>Как с вами связаться</legend>
+        <label>Имя<input name="name" autocomplete="name" maxlength="60"></label>
+        <label>Телефон или ник в Instagram<input name="contact" maxlength="80"></label>
+        <label class="wide">Что ещё важно знать Софии<textarea name="note" maxlength="500"></textarea></label>
+      </fieldset>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn" type="submit">Записаться</button>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="logo">София</span>
+  <a class="link" href="https://www.instagram.com/sonyash__tattoo/" target="_blank" rel="noopener">Instagram</a>
+  <a class="link" href="https://wa.me/message/RWWLYZW3QJQEL1" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="link" href="admin.html">Кабинет Софии</a>
+</footer>
+
+<div class="bar off" id="bar"><b id="barSum"></b><a class="btn" href="#book">Выбрать время</a></div>
+
+<dialog class="view" id="view" aria-label="Просмотр работы">
+  <button type="button" class="prev" aria-label="Предыдущая работа">‹</button>
+  <img alt="" id="viewImg">
+  <button type="button" class="next" aria-label="Следующая работа">›</button>
+  <p id="viewText"></p>
+  <button type="button" class="close" aria-label="Закрыть">×</button>
+</dialog>
+
+<script>const DATA = {"ig":"sonyash__tattoo","wa":"https://wa.me/message/RWWLYZW3QJQEL1","times":["11:00","13:00","15:00","17:00","19:00"],"prices":{"ear":{"name":"Мочка, флэт, хеликс, конч","price":12000,"part":"pierce"},"inner":{"name":"Дейс, трагус, руук","price":12000,"part":"pierce"},"pina":{"name":"Вертикальный хеликс","price":12000,"part":"pierce"},"indust":{"name":"Индастриал","price":16000,"part":"pierce"},"nostril":{"name":"Нострил, long нострил","price":12000,"part":"pierce"},"septum":{"name":"Септум","price":12000,"part":"pierce"},"labret":{"name":"Лабрет боковой, центральный","price":12000,"part":"pierce"},"upper":{"name":"Монро, медуза, мадонна","price":12000,"part":"pierce"},"vlabret":{"name":"Вертикальный лабрет","price":12000,"part":"pierce"},"tongue":{"name":"Язык","price":12000,"part":"pierce"},"bites":{"name":"Укусы","price":18000,"part":"pierce"},"brow":{"name":"Бровь, бридж","price":12000,"part":"pierce"},"navel":{"name":"Пупок","price":12000,"part":"pierce"},"nipple":{"name":"Один сосок","price":12000,"part":"pierce"},"nipples":{"name":"Два соска","price":20000,"part":"pierce"},"j-labret":{"name":"Лабрет","price":3000,"part":"base"},"j-ring":{"name":"Кольцо","price":3500,"part":"base"},"j-circ":{"name":"Циркуляр","price":3500,"part":"base"},"j-bar":{"name":"Штанга","price":5500,"part":"base"},"j-banana":{"name":"Банан","price":4500,"part":"base"},"j-navel":{"name":"Банан в пупок","price":5500,"part":"base"},"j-ball":{"name":"Шар","price":1500,"part":"base"},"j-cone":{"name":"Конус","price":1500,"part":"base"},"j-disc":{"name":"Диск","price":1500,"part":"base"},"c-first":{"name":"Обязательный осмотр","price":0,"part":"care"},"c-check":{"name":"Осмотр","price":2000,"from":true,"part":"care"},"c-change":{"name":"Замена или снятие","price":2000,"from":true,"part":"care"},"c-clean":{"name":"Чистка украшений","price":3000,"from":true,"part":"care"},"c-heal":{"name":"Лечение","price":4000,"from":true,"part":"care"},"c-restore":{"name":"Восстановление прокола","price":6000,"from":true,"part":"care"},"t-talk":{"name":"Консультация","price":0,"part":"tattoo"},"t-own":{"name":"Коррекция моей работы","price":0,"part":"tattoo"},"t-other":{"name":"Коррекция чужой работы","price":12000,"from":true,"part":"tattoo"},"t-min":{"name":"Минимальная стоимость","price":18000,"from":true,"part":"tattoo"},"t-session":{"name":"Работа сеансами","price":30000,"part":"tattoo"}},"points":{"pina":{"name":"Вертикальный хеликс","short":"пина","row":"pina","base":"j-banana","x":330,"y":108,"lx":356,"ly":96,"a":"start","looks":["banana","bananaGem"]},"indust":{"name":"Индастриал","short":"индастриал","row":"indust","base":"j-bar","x":528,"y":150,"lx":556,"ly":158,"a":"start","looks":["bar"]},"helix":{"name":"Хеликс","short":"хеликс","row":"ear","base":"j-labret","x":172,"y":335,"lx":172,"ly":392,"a":"middle","looks":["leaf","stud","crown"]},"flat":{"name":"Флэт","short":"флэт","row":"ear","base":"j-labret","x":305,"y":285,"lx":305,"ly":342,"a":"middle","looks":["vine","flower","crown"]},"rook":{"name":"Руук","short":"руук","row":"inner","base":"j-banana","x":446,"y":338,"lx":474,"ly":320,"a":"start","looks":["banana","bananaGem"]},"daith":{"name":"Дейс","short":"дейс","row":"inner","base":"j-ring","x":556,"y":462,"lx":556,"ly":428,"a":"middle","looks":["pave","ring"]},"conch":{"name":"Конч","short":"конч","row":"ear","base":"j-labret","x":405,"y":545,"lx":405,"ly":602,"a":"middle","looks":["crown","flower","arc","drop"]},"tragus":{"name":"Трагус","short":"трагус","row":"inner","base":"j-labret","x":722,"y":500,"lx":722,"ly":556,"a":"middle","looks":["marquise","trio","stud"]},"lobe3":{"name":"Мочка, третий","short":"мочка","row":"ear","base":"j-labret","x":515,"y":800,"lx":515,"ly":856,"a":"middle","looks":["stud","trio","leaf"]},"lobe2":{"name":"Мочка, второй","short":"мочка","row":"ear","base":"j-labret","x":628,"y":846,"lx":628,"ly":902,"a":"middle","looks":["leaf","stud","trio"]},"lobe1":{"name":"Мочка, первый","short":"мочка","row":"ear","base":"j-labret","x":748,"y":862,"lx":748,"ly":918,"a":"middle","looks":["butterfly","stud","heart"]}},"others":[{"id":"nostril","group":"Нос","name":"Нострил","row":"nostril","base":"j-labret","img":"nostril"},{"id":"lnostril","group":"Нос","name":"Long нострил","row":"nostril","base":"j-labret","look":"stud"},{"id":"septum","group":"Нос","name":"Септум","row":"septum","base":"j-circ","look":"circ"},{"id":"medusa","group":"Губы и язык","name":"Медуза","row":"upper","base":"j-labret","img":"medusa"},{"id":"monroe","group":"Губы и язык","name":"Монро","row":"upper","base":"j-labret","img":"monroe"},{"id":"madonna","group":"Губы и язык","name":"Мадонна","row":"upper","base":"j-labret","look":"trio"},{"id":"slabret","group":"Губы и язык","name":"Лабрет боковой","row":"labret","base":"j-labret","img":"labret"},{"id":"clabret","group":"Губы и язык","name":"Лабрет центральный","row":"labret","base":"j-labret","look":"heart"},{"id":"vlabret","group":"Губы и язык","name":"Вертикальный лабрет","row":"vlabret","base":"j-banana","look":"banana"},{"id":"bites","group":"Губы и язык","name":"Укусы","row":"bites","base":"j-labret","times":2,"look":"pair"},{"id":"tongue","group":"Губы и язык","name":"Язык","row":"tongue","base":"j-bar","look":"barShort"},{"id":"brow","group":"Бровь и переносица","name":"Бровь","row":"brow","base":"j-banana","img":"brow"},{"id":"bridge","group":"Бровь и переносица","name":"Бридж","row":"brow","base":"j-bar","img":"bridge"},{"id":"navel","group":"Тело","name":"Пупок","row":"navel","base":"j-navel","img":"navel"},{"id":"nipple","group":"Тело","name":"Один сосок","row":"nipple","base":"j-bar","look":"barShort"},{"id":"nipples","group":"Тело","name":"Два соска","row":"nipples","base":"j-bar","times":2,"look":"barShort"}],"works":[{"img":"long-set","kind":"p","name":"Хеликс, конч, трагус и мочки","note":"Тот самый «сет длиною в месяцы»"},{"img":"magnolia","kind":"t","name":"Магнолия на плече"},{"img":"conch-arc","kind":"p","name":"Конч, дуга из пяти камней"},{"img":"flat-vine","kind":"p","name":"Флэт, золотистая ветка"},{"img":"dragon","kind":"t","name":"Дракон на плече"},{"img":"flat-wing","kind":"p","name":"Флэт и дейс"},{"img":"butterfly","kind":"p","name":"Мочка, три камня и бабочка"},{"img":"moth","kind":"t","name":"Бабочка и ветви на груди"},{"img":"medusa","kind":"p","name":"Медуза, чёрное сердце"},{"img":"daith-ring","kind":"p","name":"Дейс, кольцо с камнями"},{"img":"lily","kind":"t","name":"Цветок на предплечье"},{"img":"conch-flower","kind":"p","name":"Конч и вертикальный хеликс"},{"img":"helix-leaf","kind":"p","name":"Хеликс, три лепестка"},{"img":"cornflower","kind":"t","name":"Василёк в цвете"},{"img":"conch-marquise","kind":"p","name":"Конч, корона"},{"img":"blossom","kind":"t","name":"Цветущая ветвь на ключице"},{"img":"conch-trio","kind":"p","name":"Хеликс, конч и трагус"},{"img":"sun","kind":"t","name":"Солнце и луна на спине"},{"img":"swan","kind":"p","name":"Хеликс, конч и лебедь на мочке"},{"img":"koi","kind":"t","name":"Два карпа на голени"},{"img":"conch-crown","kind":"p","name":"Конч и две мочки"}],"limits":["Беременность","Лактация","Хронические заболевания кожи","Склонность к келоидам","Сахарный диабет","Порок сердца","Заболевания щитовидной железы","Аутоиммунные заболевания","Почечная недостаточность","Язва желудка или кишечника","Онкология, химиотерапия","Аденомы, фибромы, фиброаденомы груди","Бронхиальная астма","Гинекологические заболевания","Хронический стоматит, пародонтит или пародонтоз","Операция недавно или в ближайшие 3–6 месяцев","Приём Акнекутана или других препаратов","Сезонная аллергия","Недавно болели или плохо себя чувствуете","Скоро перелёт, море или бассейн","Активные тренировки","Воспаление или раздражение в зоне прокола","Критические дни (для некоторых проколов)"],"samples":[{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["conch"],"later":["helix","tragus"],"day":0,"time":"13:00","status":"booked","ago":4,"note":""},{"name":"Лера","contact":"@пример_2","kind":"tattoo","now":[],"later":[],"day":0,"time":"17:00","status":"booked","ago":6,"note":"Цветок на предплечье, примерно 12 см"},{"name":"Камила","contact":"@пример_3","kind":"pierce","now":["medusa"],"later":[],"day":2,"time":"15:00","status":"new","ago":0,"note":"Первый прокол, немного боюсь"},{"name":"Мадина","contact":"@пример_4","kind":"pierce","now":["flat","lobe2"],"later":["indust"],"day":3,"time":"11:00","status":"new","ago":0,"note":"","ask":true},{"name":"Вика","contact":"@пример_5","kind":"pierce","now":["conch","lobe1","lobe2"],"later":["helix","flat"],"day":-14,"time":"15:00","status":"done","ago":18,"note":"Любит серебристые украшения"},{"name":"Тимур","contact":"@пример_6","kind":"pierce","now":["brow"],"later":[],"day":-45,"time":"19:00","status":"done","ago":50,"note":""},{"name":"Аружан","contact":"@пример_1","kind":"pierce","now":["lobe1","lobe2"],"later":[],"day":-60,"time":"13:00","status":"done","ago":63,"note":""}]};</script>
+<script src="store.js"></script>
+<script src="jewels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
