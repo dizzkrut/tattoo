@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Artem Pruttsev: тату Алматы / Астана</title>
+<meta name="description" content="Реализм, граффити и стикербомбинг на коже. Алматы и Астана, запись открыта.">
+<meta name="theme-color" content="#1a78b8">
+<link rel="icon" href="img/st/crown.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Neucha&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wall: #1a78b8;    /* синий мазок с его цветных работ */
+  --ink: #101114;     /* чёрный пигмент */
+  --sheet: #e8eaec;   /* бумага, на которой он выкладывает эскизы */
+  --coin: #ffcf1f;    /* жёлтый: корона и пиксельные монеты */
+  --fire: #e3241b;    /* красный огнетушитель */
+  --white: #fff;
+  --d2: #c5c9d0;      /* второстепенный текст на чёрном */
+  --d3: #9096a0;      /* приглушённый текст на чёрном */
+  --l2: #474c55;      /* второстепенный текст на бумаге */
+  --l3: #6a7079;      /* приглушённый текст на бумаге */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --pad: clamp(18px, 4.5vw, 72px);
+  --head: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --text: 'Golos Text', system-ui, sans-serif;
+  --marker: 'Neucha', cursive;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 59px; -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.5 var(--text); color: var(--ink); background: var(--ink); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; }
+html[lang="ru"] [data-l="en"], html[lang="en"] [data-l="ru"] { display: none; }
+:focus-visible { outline: 3px solid var(--coin); outline-offset: 3px; }
+.sheet :focus-visible, .tour :focus-visible, .book :focus-visible { outline-color: var(--ink); }
+
+h1, h2 { font-family: var(--head); font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.01em; }
+h2 { font-size: clamp(64px, 11vw, 168px); text-wrap: balance; }
+section { padding: clamp(64px, 9vw, 128px) var(--pad); position: relative; }
+.intro { max-width: 46ch; margin-top: 24px; font-size: 18px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .15s var(--ease), transform .15s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-coin { background: var(--coin); color: var(--ink); }
+@media (hover: hover) { .btn:hover { background: #2b2d33; } .btn-coin:hover { background: #ffdb52; } }
+
+/* Шапка */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 var(--pad); color: #fff; transition: background-color .25s var(--ease); }
+.top.solid { background: var(--ink); }
+.brand { font: 900 27px/1 var(--head); text-transform: uppercase; text-decoration: none; margin-right: auto; white-space: nowrap; }
+.top nav { display: flex; gap: 24px; }
+.top nav a { text-decoration: none; font-weight: 500; font-size: 16px; }
+@media (hover: hover) { .top nav a:hover { text-decoration: underline; text-underline-offset: 5px; } }
+.langs { flex: none; display: flex; border: 2px solid currentColor; border-radius: 8px; overflow: hidden; }
+.langs button { min-width: 38px; min-height: 34px; font-weight: 600; font-size: 14px; }
+.langs button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.top .btn { min-height: 40px; padding: 4px 18px; }
+
+/* Стена */
+.wall { min-height: 100svh; padding-top: 84px; padding-bottom: 28px; background: var(--wall); color: #fff; overflow: hidden; display: flex; flex-direction: column; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.wall > * { position: relative; }
+.spray { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wall h1 { font-size: min(17.4vw, 28svh); margin: auto 0; z-index: 1; pointer-events: none; line-height: .86; padding-top: 8px; }
+.wall h1 > span { display: block; }
+.wall h1 > span:nth-child(n+3):nth-child(-n+4) { margin-left: .42em; }
+.wall-foot { z-index: 3; display: flex; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; pointer-events: none; }
+.wall-foot a { pointer-events: auto; }
+.wall-foot p { max-width: 40ch; font-size: 18px; font-weight: 500; }
+.wall-foot .status { width: 100%; max-width: none; font-weight: 600; }
+.status::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--coin); margin-right: 8px; }
+.status.off::before { background: var(--fire); }
+.wall-foot .hint { margin-left: auto; font-size: 15px; font-weight: 400; max-width: 34ch; }
+.stickers { position: absolute !important; inset: 0; z-index: 2; pointer-events: none; }
+.stk { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: translate(-50%, -50%) rotate(var(--r)); pointer-events: auto; touch-action: pan-y; cursor: grab; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)); transition: filter .15s, scale .15s; }
+.stk img { width: 100%; pointer-events: none; }
+.stk.held { cursor: grabbing; scale: 1.09; filter: drop-shadow(0 18px 14px rgb(0 0 0 / .4)); }
+.stk.slap { animation: slap .34s cubic-bezier(.2, 1.5, .5, 1) backwards; animation-delay: var(--d, 0s); }
+@keyframes slap { from { scale: 1.9; opacity: 0; } }
+
+/* Бейдж HELLO на стене и в форме */
+.hello { display: block; background: var(--fire); border-radius: .9em; padding: .55em .45em .5em; color: #fff; text-align: center; border: .22em solid #fff; }
+.hello b { display: block; font: 900 2.1em/.85 var(--head); text-transform: uppercase; }
+.hello small { display: block; font: 600 .72em/1.2 var(--text); margin: .25em 0 .5em; }
+.hello .who { display: block; background: #fff; color: var(--ink); border-radius: .3em .3em .6em .6em; font: 400 2.2em/1.1 var(--marker); padding: .22em .2em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stk.hello { font-size: 15px; }
+
+/* Работы */
+.works { background: var(--ink); color: #fff; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 32px; }
+.chip-btn { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid rgb(255 255 255 / .35); font-weight: 500; }
+.chip-btn[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--ink); }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 32px); }
+.work { display: block; width: 100%; text-align: left; transition: transform .2s var(--ease); rotate: var(--r); }
+.work img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border: clamp(5px, .6vw, 9px) solid #fff; border-radius: 14px; }
+.work span { display: block; margin-top: 12px; font-weight: 500; }
+.work small { display: block; font-size: 15px; color: var(--d3); font-weight: 400; }
+@media (hover: hover) { .work:hover { transform: translateY(-4px); } }
+
+/* Просмотр работы */
+.viewer { border: 0; padding: 0; margin: auto; background: none; color: #fff; max-width: none; max-height: none; width: 100vw; height: 100dvh; }
+.viewer::backdrop { background: rgb(16 17 20 / .94); }
+.viewer[open] { display: grid; place-items: center; }
+.v-box { display: grid; gap: 16px; justify-items: center; width: min(92vw, calc((100dvh - 190px) * .8)); }
+.v-box img { width: 100%; aspect-ratio: 4/5; border: 9px solid #fff; border-radius: 16px; }
+.v-bar { width: 100%; display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.v-bar p { margin-right: auto; font-weight: 600; }
+.v-nav { min-width: 48px; min-height: 48px; border-radius: 10px; border: 2px solid #fff; display: grid; place-items: center; }
+.v-nav svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.v-close { position: absolute; top: 16px; right: 16px; background: var(--ink); }
+
+/* Эскизы */
+.sheet { background: var(--sheet); }
+.sk-grid { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px clamp(16px, 4vw, 64px); }
+.sk { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; position: relative; }
+.sk-pic { height: clamp(230px, 29vw, 420px); width: 100%; display: grid; place-items: center; }
+.sk-pic img { max-height: 100%; max-width: 100%; height: 100%; object-fit: contain; min-height: 0; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .32)); transform: rotate(var(--r)); transition: transform .25s var(--ease), filter .25s var(--ease); }
+.sk.on .sk-pic img { transform: rotate(0) translateY(-10px) scale(1.04); filter: drop-shadow(0 20px 14px rgb(0 0 0 / .32)); }
+@media (hover: hover) { .sk:not(.gone) .sk-pic:hover img { transform: rotate(calc(var(--r) * -1)) scale(1.03); } }
+.sk strong { font-weight: 600; }
+.sk .chip-btn { border-color: var(--ink); }
+.sk .chip-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.sk .chip-btn:disabled { border-color: transparent; color: var(--l2); cursor: default; }
+.sk.gone .sk-pic img { opacity: .35; }
+
+/* Маршрут */
+.tour { background: var(--coin); }
+.stops { list-style: none; padding: 0; margin-top: 48px; border-top: 4px solid var(--ink); }
+.stop { display: grid; grid-template-columns: 1fr auto 8.5em; align-items: center; gap: 8px 32px; padding: 12px 0 8px; border-bottom: 4px solid var(--ink); }
+.stop.past { border-bottom-width: 2px; }
+.stop.past b { color: rgb(16 17 20 / .42); }
+.stop.past em { color: rgb(16 17 20 / .72); }
+.stop b { font: 900 clamp(46px, 7.4vw, 108px)/.86 var(--head); text-transform: uppercase; }
+.stop b i { position: relative; font-style: normal; display: inline-block; }
+/* пройденный город перечёркнут маркером */
+.stop.past b i::after { content: ''; position: absolute; left: -3%; right: -3%; top: 46%; height: .06em; background: var(--fire); border-radius: 1em; transform: rotate(-1.6deg); }
+.stop time { font-weight: 600; font-size: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stop em { font-style: normal; text-align: right; font-weight: 500; }
+.stop.here em { background: var(--ink); color: #fff; border-radius: 8px; padding: 4px 12px; text-align: center; }
+.tour-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 32px; margin-top: 32px; font-size: 19px; font-weight: 500; }
+
+/* Как проходит */
+.how { background: var(--ink); color: #fff; }
+.steps { list-style: none; padding: 0; margin-top: 48px; border-top: 1px solid rgb(255 255 255 / .16); }
+.steps li { display: grid; grid-template-columns: 48px 112px minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid rgb(255 255 255 / .16); }
+.steps .n { color: var(--d3); font-weight: 500; font-variant-numeric: tabular-nums; }
+.steps h3 { font: 900 56px/.9 var(--head); text-transform: uppercase; }
+.steps img { height: 96px; width: auto; justify-self: center; transform: rotate(var(--r)); }
+.steps p { color: var(--d2); max-width: 44ch; }
+
+/* О мастере */
+.about { background: var(--wall); color: #fff; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 100px); align-items: center; }
+.about > * { position: relative; }
+.about .pics { position: relative; padding: 0 14% 16% 0; }
+.about .pics img { border: 9px solid #fff; border-radius: 16px; aspect-ratio: 4/5; object-fit: cover; width: 100%; height: auto; }
+.about .pics .p1 { transform: rotate(-2.5deg); }
+.about .pics .p2 { position: absolute; width: 46%; right: 0; bottom: 0; transform: rotate(5deg); }
+.about p { font-size: clamp(18px, 1.6vw, 22px); max-width: 34em; margin-top: 20px; }
+
+/* Запись */
+.book { background: var(--sheet); }
+.form { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(30px, 5vw, 80px); margin-top: 48px; align-items: start; }
+.badge { font-size: clamp(22px, 3.2vw, 40px); transform: rotate(-1.5deg); filter: drop-shadow(0 4px 4px rgb(0 0 0 / .3)); margin-bottom: 40px; }
+.badge .who { width: 100%; border: 0; text-align: center; }
+.badge .who::placeholder { color: var(--l3); opacity: 1; }
+.badge small { font-size: .5em; }
+.err { color: #b3120b; font-weight: 600; margin: -16px 0 24px; }
+.err:empty { display: none; }
+fieldset { border: 0; padding: 0; margin-bottom: 28px; min-width: 0; }
+legend, .lab { font-weight: 600; margin-bottom: 8px; padding: 0; display: block; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { position: relative; }
+.opts input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.opts span.o { display: flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 2px solid var(--ink); border-radius: 10px; }
+.opts input:checked + .o { background: var(--ink); color: #fff; }
+.opts input:focus-visible + .o { outline: 3px solid var(--wall); outline-offset: 2px; }
+textarea { width: 100%; min-height: 112px; padding: 16px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; resize: vertical; }
+textarea::placeholder { color: var(--l3); }
+.cal { background: #fff; border-radius: 14px; padding: 16px; max-width: 430px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+.cal-head button { width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; }
+.cal-head button:disabled { opacity: .25; cursor: default; }
+.cal-head svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+.cal-grid small { font-size: 14px; color: var(--l3); padding-bottom: 4px; }
+.cal-grid button { aspect-ratio: 1; min-height: 40px; width: 100%; border-radius: 8px; font-weight: 500; }
+.cal-grid button:disabled { color: #a6abb2; cursor: default; }
+.cal-grid button.taken { text-decoration: line-through; }
+.cal-grid button[aria-pressed="true"] { background: var(--fire); color: #fff; }
+@media (hover: hover) { .cal-grid button:not(:disabled):not([aria-pressed="true"]):hover { background: var(--coin); } }
+.cal-note { font-size: 15px; margin-top: 8px; color: var(--l2); }
+.out { position: sticky; top: 84px; }
+.picked { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+.picked[hidden] { display: none; }
+.picked img { height: 92px; width: 80px; object-fit: contain; }
+.picked span { margin-right: auto; font-weight: 500; }
+.picked button { min-height: 44px; padding: 0 12px; text-decoration: underline; text-underline-offset: 4px; }
+.msg { white-space: pre-line; background: #fff; border-radius: 14px 14px 14px 3px; padding: 16px 20px; margin-bottom: 16px; overflow-wrap: anywhere; }
+.out .btn { width: 100%; background: var(--wall); font-size: 18px; min-height: 56px; }
+@media (hover: hover) { .out .btn:hover { background: #156aa3; } }
+.alt { margin-top: 16px; }
+.alt button { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; padding: 0 4px; }
+.fine { font-size: 15px; color: var(--l2); margin-top: 4px; }
+.done-note { font-weight: 600; margin-top: 12px; }
+
+/* Блок про кабинет и подвал */
+.adm { background: var(--ink); color: #fff; display: grid; grid-template-columns: 1fr auto; gap: 32px 64px; align-items: end; }
+.adm h2 { font-size: clamp(52px, 8vw, 120px); }
+footer { background: var(--ink); color: #fff; padding: 24px var(--pad) 32px; border-top: 1px solid rgb(255 255 255 / .12); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; }
+footer a { padding: 8px 0; }
+footer p { margin-left: auto; padding: 8px 0; color: var(--d3); }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .steps li { grid-template-columns: 40px 96px minmax(0, 1fr); }
+  .steps p { grid-column: 3; }
+  .form, .about { grid-template-columns: minmax(0, 1fr); }
+  .out { position: static; }
+  .top nav { display: none; }
+}
+@media (max-width: 640px) {
+  .top { gap: 10px; }
+  .brand { font-size: 23px; }
+  .top .btn { padding: 4px 14px; }
+  .wall { min-height: max(100svh, 780px); }
+  .wall h1 { font-size: 17.6vw; line-height: .9; margin: auto 0 26px; }
+  .wall h1 > span:nth-child(n+3):nth-child(-n+4) { margin-left: .22em; }
+  .wall-foot p { font-size: 17px; }
+  .wall-foot .hint { margin-left: 0; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .work img { border-radius: 10px; }
+  .sk-grid { grid-template-columns: 1fr 1fr; gap: 48px 16px; }
+  .stop { grid-template-columns: 1fr auto; padding: 12px 0; }
+  .stop b { grid-column: 1 / -1; }
+  .stop em { text-align: right; }
+  .adm { grid-template-columns: 1fr; }
+  .steps li { grid-template-columns: 32px 72px minmax(0, 1fr); gap: 8px 16px; padding: 20px 0; }
+  .steps h3 { font-size: 40px; }
+  .steps img { height: 72px; }
+  .steps p { grid-column: 2 / -1; }
+  footer p { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#wall">Artem Pruttsev</a>
+  <nav>
+    <a href="#works"><span data-l="ru" lang="ru">Работы</span><span data-l="en" lang="en">Works</span></a>
+    <a href="#sketches"><span data-l="ru" lang="ru">Эскизы</span><span data-l="en" lang="en">Sketches</span></a>
+    <a href="#tour"><span data-l="ru" lang="ru">Маршрут</span><span data-l="en" lang="en">Tour</span></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Язык / Language">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn btn-coin" href="#book"><span data-l="ru" lang="ru">Запись</span><span data-l="en" lang="en">Book</span></a>
+</header>
+
+<main>
+<section class="wall" id="wall">
+  <!-- мазки краски, как под предметами на его тату -->
+  <svg class="spray" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-60 760 210 560 130 860 520 590 420 900" stroke="#12629b" stroke-width="66"/>
+    <path d="M900 -40 1010 250 1090 60 1250 420 1330 190 1500 560" stroke="#12629b" stroke-width="58"/>
+    <path d="M890 640 1090 330 1120 620 1360 300" stroke="#ff5a14" stroke-width="46"/>
+  </svg>
+  <h1><span data-l="ru" lang="ru">Продолжаем</span><span data-l="en" lang="en">Sticker</span> <span data-l="ru" lang="ru">стикер-</span><span data-l="en" lang="en">bombing</span> <span data-l="ru" lang="ru">бомбинг</span><span data-l="en" lang="en">goes on</span></h1>
+  <div class="stickers" id="stickers" aria-hidden="true"></div>
+  <div class="wall-foot">
+    <p class="status" id="status"></p>
+    <p><span data-l="ru" lang="ru">Реализм, теги и мазки краски. Индивидуальные проекты в Алматы и Астане.</span><span data-l="en" lang="en">Realism, tags and paint strokes. Custom tattoo projects in Almaty and Astana.</span></p>
+    <a class="btn btn-coin" href="#book"><span data-l="ru" lang="ru">Записаться</span><span data-l="en" lang="en">Book a session</span></a>
+    <p class="hint"><span data-l="ru" lang="ru">Стикеры можно таскать. Нажмите на пустую стену, и прилипнет новый.</span><span data-l="en" lang="en">Drag the stickers. Tap an empty spot on the wall to slap a new one.</span></p>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <h2><span data-l="ru" lang="ru">Уже на коже</span><span data-l="en" lang="en">Already on skin</span></h2>
+  <p class="intro"><span data-l="ru" lang="ru">Нажмите на работу, чтобы рассмотреть детали.</span><span data-l="en" lang="en">Tap a piece to see the details.</span></p>
+  <div class="filters" id="filters"></div>
+  <ul class="grid" id="grid"></ul>
+</section>
+
+<section class="sheet" id="sketches">
+  <h2><span data-l="ru" lang="ru">Ещё не на коже</span><span data-l="en" lang="en">Not on skin yet</span></h2>
+  <p class="intro"><span data-l="ru" lang="ru">«Скетчи закину сюда, сильно уж они мне нравятся». Выберите стикер, и он попадёт в заявку.</span><span data-l="en" lang="en">“Dropping my sketches here, I like them way too much.” Pick a sticker and it goes into your request.</span></p>
+  <ul class="sk-grid" id="skGrid"></ul>
+</section>
+
+<section class="tour" id="tour">
+  <h2><span data-l="ru" lang="ru">Стена меняется</span><span data-l="en" lang="en">The wall keeps moving</span></h2>
+  <p class="intro"><span data-l="ru" lang="ru">Осенний маршрут 2026: семь городов, четыре страны.</span><span data-l="en" lang="en">Autumn 2026 route: seven cities, four countries.</span></p>
+  <ol class="stops" id="stops"></ol>
+  <div class="tour-foot"><p id="homeLine"></p><a class="btn" id="invite" href="#book"><span data-l="ru" lang="ru">Позвать в свой город</span><span data-l="en" lang="en">Invite to your city</span></a></div>
+</section>
+
+<section class="how">
+  <h2><span data-l="ru" lang="ru">Как клеим</span><span data-l="en" lang="en">How it sticks</span></h2>
+  <ol class="steps">
+    <li><span class="n">01</span><img src="img/st/anxiety.webp" alt="" loading="lazy" style="--r:-6deg"><h3><span data-l="ru" lang="ru">Идея</span><span data-l="en" lang="en">Idea</span></h3><p><span data-l="ru" lang="ru">Присылаете мысль, фото или выбираете эскиз. Подойдёт и «хочу что-то такое».</span><span data-l="en" lang="en">Send a thought, a photo, or pick a sketch. “Something like this” works too.</span></p></li>
+    <li><span class="n">02</span><img src="img/st/poet.webp" alt="" loading="lazy" style="--r:4deg"><h3><span data-l="ru" lang="ru">Эскиз</span><span data-l="en" lang="en">Sketch</span></h3><p><span data-l="ru" lang="ru">Собираю композицию под место на теле: предмет, теги, цвет.</span><span data-l="en" lang="en">I build the composition for the spot on your body: object, tags, colour.</span></p></li>
+    <li><span class="n">03</span><img src="img/st/machine.webp" alt="" loading="lazy" style="--r:-3deg"><h3><span data-l="ru" lang="ru">Сеанс</span><span data-l="en" lang="en">Session</span></h3><p><span data-l="ru" lang="ru">Большую работу делим на части. Портрет ротвейлера занял 9 часов за 2 сеанса.</span><span data-l="en" lang="en">Bigger pieces are split up. The rottweiler portrait took 9 hours over 2 sessions.</span></p></li>
+    <li><span class="n">04</span><img src="img/st/extinguisher.webp" alt="" loading="lazy" style="--r:7deg"><h3><span data-l="ru" lang="ru">Заживление</span><span data-l="en" lang="en">Healing</span></h3><p><span data-l="ru" lang="ru">Объясняю, как ухаживать, и остаюсь на связи.</span><span data-l="en" lang="en">I explain the aftercare and stay in touch.</span></p></li>
+  </ol>
+</section>
+
+<section class="about">
+  <svg class="spray" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#12629b" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" style="position:absolute"><path d="M700 960 860 640 930 860 1160 500 1200 760 1500 380"/></svg>
+  <div class="pics">
+    <img class="p1" src="img/portrait.webp" width="760" height="950" loading="lazy" alt="Артём за работой: шапка, наушники, кирпичная стена">
+    <img class="p2" src="img/studio.webp" width="760" height="950" loading="lazy" alt="Артём в студии у расписанной стены">
+  </div>
+  <div>
+    <h2><span data-l="ru" lang="ru">Артём</span><span data-l="en" lang="en">Artem</span></h2>
+    <p><span data-l="ru" lang="ru">Ставит рядом то, что обычно не встречается: мраморного философа и тег, балерину и панельку, тату-машинку в граффити.</span><span data-l="en" lang="en">Puts together things that rarely meet: a marble philosopher and a tag, a ballerina and a tower block, a tattoo machine covered in graffiti.</span></p>
+    <p><span data-l="ru" lang="ru">Осенью 2026 ездил работать в Корею, побывал на тату-фестивалях и увёз домой тату-машинку: выиграл её в челлендже.</span><span data-l="en" lang="en">In autumn 2026 he worked in Korea, joined tattoo festivals and took home a tattoo machine after winning a challenge.</span></p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <h2><span data-l="ru" lang="ru">Наклейте себя</span><span data-l="en" lang="en">Stick yourself here</span></h2>
+  <p class="intro"><span data-l="ru" lang="ru">Подпишите стикер, отметьте пару пунктов, и получится готовое сообщение Артёму.</span><span data-l="en" lang="en">Sign the sticker, tick a few things, and you get a ready message for Artem.</span></p>
+  <form class="form" id="form" novalidate>
+    <div>
+      <label class="hello badge"><b>Hello</b><small>i’m</small>
+        <input class="who" id="name" name="name" maxlength="24" autocomplete="given-name" aria-describedby="nameErr">
+      </label>
+      <p class="err" id="nameErr" role="alert"></p>
+      <fieldset><legend><span data-l="ru" lang="ru">Что делаем</span><span data-l="en" lang="en">What are we doing</span></legend><div class="opts" data-opts="what"></div></fieldset>
+      <fieldset><legend><span data-l="ru" lang="ru">Место</span><span data-l="en" lang="en">Placement</span></legend><div class="opts" data-opts="zone"></div></fieldset>
+      <fieldset><legend><span data-l="ru" lang="ru">Размер</span><span data-l="en" lang="en">Size</span></legend><div class="opts" data-opts="size"></div></fieldset>
+      <fieldset><legend><span data-l="ru" lang="ru">Город</span><span data-l="en" lang="en">City</span></legend><div class="opts" data-opts="city"></div></fieldset>
+      <fieldset><legend><span data-l="ru" lang="ru">Когда удобно</span><span data-l="en" lang="en">Preferred day</span></legend><div class="cal" id="cal"></div><p class="cal-note" id="calNote" aria-live="polite"><span data-l="ru" lang="ru">Можно не выбирать. День подтверждает Артём.</span><span data-l="en" lang="en">Optional. Artem confirms the day.</span></p></fieldset>
+      <label><span class="lab"><span data-l="ru" lang="ru">Идея</span><span data-l="en" lang="en">Idea</span></span><textarea id="idea" maxlength="500"></textarea></label>
+    </div>
+    <div class="out">
+      <span class="lab"><span data-l="ru" lang="ru">Ваше сообщение</span><span data-l="en" lang="en">Your message</span></span>
+      <div class="picked" id="picked" hidden></div>
+      <div class="msg" id="msg"></div>
+      <p class="fine" id="closedNote"></p>
+      <button class="btn" type="submit" data-via="tg"><span data-l="ru" lang="ru">Отправить в Telegram</span><span data-l="en" lang="en">Send via Telegram</span></button>
+      <p class="alt"><span data-l="ru" lang="ru">или через</span><span data-l="en" lang="en">or via</span> <button type="submit" data-via="wa">WhatsApp</button> <button type="submit" data-via="ig">Instagram</button></p>
+      <p class="fine"><span data-l="ru" lang="ru">Для WhatsApp и Instagram текст скопируется, останется вставить его в чат.</span><span data-l="en" lang="en">For WhatsApp and Instagram the text is copied, just paste it into the chat.</span></p>
+      <p class="done-note" id="doneNote" role="status"></p>
+    </div>
+  </form>
+</section>
+
+<section class="adm">
+  <div><h2><span data-l="ru" lang="ru">Артём, это ваш кабинет</span><span data-l="en" lang="en">Artem, this is your dashboard</span></h2><p class="intro"><span data-l="ru" lang="ru">Заявки, календарь, маршрут и эскизы в одном месте. Поменяйте что-нибудь там, и сайт изменится сразу. Блок виден только в демо.</span><span data-l="en" lang="en">Requests, calendar, tour and sketches in one place. Change something there and the site updates at once. This block exists only in the demo.</span></p></div>
+  <a class="btn btn-coin" href="admin.html"><span data-l="ru" lang="ru">Открыть кабинет</span><span data-l="en" lang="en">Open dashboard</span></a>
+</section>
+</main>
+
+<footer>
+  <a href="https://www.instagram.com/a.pruttsev/">Instagram</a>
+  <a href="https://t.me/pruttsev">Telegram</a>
+  <a href="https://wa.me/message/2ARDVDVZJ4EYP1">WhatsApp</a>
+  <p><span data-l="ru" lang="ru">Демо-версия на фото из Instagram @a.pruttsev</span><span data-l="en" lang="en">Demo built with photos from Instagram @a.pruttsev</span></p>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Работа">
+  <button type="button" class="v-nav v-close" data-v="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="v-box">
+    <img id="vImg" alt="">
+    <div class="v-bar">
+      <p id="vName"></p>
+      <button type="button" class="v-nav" data-v="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button type="button" class="v-nav" data-v="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+      <button type="button" class="btn btn-coin" data-v="like"></button>
+    </div>
+  </div>
+</dialog>
+
+<script>const DATA = {"title":"Artem Pruttsev: тату Алматы / Астана","description":"Реализм, граффити и стикербомбинг на коже. Алматы и Астана, запись открыта.","telegram":"https://t.me/pruttsev","whatsapp":"https://wa.me/message/2ARDVDVZJ4EYP1","direct":"https://ig.me/m/a.pruttsev","instagram":"https://www.instagram.com/a.pruttsev/","home":["Алматы","Almaty"],"t":{"navWorks":["Работы","Works"],"navSketches":["Эскизы","Sketches"],"navTour":["Маршрут","Tour"],"navBook":["Запись","Book"],"h1a":["Продолжаем","Sticker"],"h1b":["стикер-","bombing"],"h1c":["бомбинг","goes on"],"lead":["Реализм, теги и мазки краски. Индивидуальные проекты в Алматы и Астане.","Realism, tags and paint strokes. Custom tattoo projects in Almaty and Astana."],"cta":["Записаться","Book a session"],"wallHint":["Стикеры можно таскать. Нажмите на пустую стену, и прилипнет новый.","Drag the stickers. Tap an empty spot on the wall to slap a new one."],"worksH":["Уже на коже","Already on skin"],"worksP":["Нажмите на работу, чтобы рассмотреть детали.","Tap a piece to see the details."],"sketchH":["Ещё не на коже","Not on skin yet"],"sketchP":["«Скетчи закину сюда, сильно уж они мне нравятся». Выберите стикер, и он попадёт в заявку.","“Dropping my sketches here, I like them way too much.” Pick a sticker and it goes into your request."],"tourH":["Стена меняется","The wall keeps moving"],"tourP":["Осенний маршрут 2026: семь городов, четыре страны.","Autumn 2026 route: seven cities, four countries."],"tourInvite":["Позвать в свой город","Invite to your city"],"howH":["Как клеим","How it sticks"],"how1h":["Идея","Idea"],"how1p":["Присылаете мысль, фото или выбираете эскиз. Подойдёт и «хочу что-то такое».","Send a thought, a photo, or pick a sketch. “Something like this” works too."],"how2h":["Эскиз","Sketch"],"how2p":["Собираю композицию под место на теле: предмет, теги, цвет.","I build the composition for the spot on your body: object, tags, colour."],"how3h":["Сеанс","Session"],"how3p":["Большую работу делим на части. Портрет ротвейлера занял 9 часов за 2 сеанса.","Bigger pieces are split up. The rottweiler portrait took 9 hours over 2 sessions."],"how4h":["Заживление","Healing"],"how4p":["Объясняю, как ухаживать, и остаюсь на связи.","I explain the aftercare and stay in touch."],"aboutH":["Артём","Artem"],"about1":["Ставит рядом то, что обычно не встречается: мраморного философа и тег, балерину и панельку, тату-машинку в граффити.","Puts together things that rarely meet: a marble philosopher and a tag, a ballerina and a tower block, a tattoo machine covered in graffiti."],"about2":["Осенью 2026 ездил работать в Корею, побывал на тату-фестивалях и увёз домой тату-машинку: выиграл её в челлендже.","In autumn 2026 he worked in Korea, joined tattoo festivals and took home a tattoo machine after winning a challenge."],"bookH":["Наклейте себя","Stick yourself here"],"bookP":["Подпишите стикер, отметьте пару пунктов, и получится готовое сообщение Артёму.","Sign the sticker, tick a few things, and you get a ready message for Artem."],"fName":["Ваше имя","Your name"],"fWhat":["Что делаем","What are we doing"],"fCity":["Город","City"],"fZone":["Место","Placement"],"fSize":["Размер","Size"],"fDate":["Когда удобно","Preferred day"],"fDateHint":["Можно не выбирать. День подтверждает Артём.","Optional. Artem confirms the day."],"fIdea":["Идея","Idea"],"fMsg":["Ваше сообщение","Your message"],"sendTg":["Отправить в Telegram","Send via Telegram"],"orVia":["или через","or via"],"copyNote":["Для WhatsApp и Instagram текст скопируется, останется вставить его в чат.","For WhatsApp and Instagram the text is copied, just paste it into the chat."],"admH":["Артём, это ваш кабинет","Artem, this is your dashboard"],"admP":["Заявки, календарь, маршрут и эскизы в одном месте. Поменяйте что-нибудь там, и сайт изменится сразу. Блок виден только в демо.","Requests, calendar, tour and sketches in one place. Change something there and the site updates at once. This block exists only in the demo."],"admBtn":["Открыть кабинет","Open dashboard"],"demo":["Демо-версия на фото из Instagram @a.pruttsev","Demo built with photos from Instagram @a.pruttsev"]},"ui":{"all":["Все","All"],"now":["Сейчас","Now"],"open":["запись открыта","booking open"],"closed":["запись закрыта","booking closed"],"past":["был","done"],"here":["сейчас здесь","here now"],"soon":["скоро","soon"],"homeLine":["Сейчас {city}. Новый маршрут появится здесь.","Now in {city}. The next route will show up here."],"pick":["Хочу этот","I want this"],"picked":["В заявке","In request"],"hold":["забронирован","on hold"],"done":["уже забит","already tattooed"],"like":["Хочу в таком духе","I want this vibe"],"close":["Закрыть","Close"],"prev":["Назад","Previous"],"next":["Дальше","Next"],"nameErr":["Подпишите стикер: без имени не отправить.","Sign the sticker first: we need a name."],"copied":["Текст скопирован. Вставьте его в чат и отправьте.","Copied. Paste it into the chat and send."],"opened":["Открыли Telegram с готовым текстом. Осталось нажать «Отправить».","Telegram is open with your text. Just hit send."],"closedNote":["Запись сейчас закрыта, но написать можно: Артём ответит, когда откроет даты.","Booking is closed right now, but you can still write: Artem will reply when dates open."],"ideaPh":["Например: огнетушитель с тегами, как наклейка","E.g. a fire extinguisher with tags, like a sticker"],"namePh":["имя","name"],"inCity":["В этот день Артём в городе {city}","Artem is in {city} that day"],"months":["январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь","January,February,March,April,May,June,July,August,September,October,November,December"],"days":["пн,вт,ср,чт,пт,сб,вс","Mo,Tu,We,Th,Fr,Sa,Su"],"mHi":["Артём, привет! Я {name}.","Hi Artem! I'm {name}."],"mSketch":["Понравился эскиз","Sketch I like"],"mRef":["Нравится работа","Piece I like"],"mFrom":["Заявка с сайта","Sent from your website"]},"filters":[{"id":"color","name":["Цвет","Colour"]},{"id":"graff","name":["Граффити и реализм","Graffiti and realism"]},{"id":"black","name":["Чёрно-серое","Black and grey"]}],"works":[{"img":"machine","group":"color","name":["Тату-машинка","Tattoo machine"]},{"img":"philosopher","group":"graff","name":["Философ","Philosopher"]},{"img":"anxiety","group":"color","name":["hello, i’m Anxiety","hello, i’m Anxiety"]},{"img":"ballerina","group":"graff","name":["Балерина","Ballerina"]},{"img":"extinguisher","group":"color","name":["Огнетушитель","Fire extinguisher"]},{"img":"rottweiler","group":"black","name":["Ротвейлер","Rottweiler"],"note":["9 часов, 2 сеанса","9 hours, 2 sessions"]},{"img":"dino","group":"color","name":["dino.exe","dino.exe"]},{"img":"block","group":"graff","name":["Высотка","Tower block"]},{"img":"arcade","group":"color","name":["Автомат","Arcade"]},{"img":"madonna","group":"graff","name":["Мадонна с тегами","Tagged Madonna"]},{"img":"lizard","group":"color","name":["Ящерица","Lizard"]},{"img":"lady","group":"graff","name":["Дама и тег","Lady and a tag"]},{"img":"phone","group":"color","name":["Трубка","Mobile phone"]},{"img":"pigeon","group":"graff","name":["Человек и голубь","Man and pigeon"]},{"img":"cartridge","group":"color","name":["Картридж","Cartridge"]},{"img":"swallows","group":"black","name":["Ласточки","Swallows"]},{"img":"cheetah","group":"color","name":["Вверх ногами","Upside down"]},{"img":"brba","group":"graff","name":["Br / Ba","Br / Ba"]},{"img":"console","group":"color","name":["Приставка","Console"]},{"img":"house","group":"graff","name":["Дом 103","House 103"]},{"img":"tondo","group":"black","name":["Лицо в круге","Face in a circle"]}],"sketches":[{"id":"robot","name":["Робот","Robot"]},{"id":"poet","name":["Философ и плёнка","Philosopher and film"]},{"id":"mobile","name":["Мобильник","Brick phone"]},{"id":"unicycle","name":["Моноцикл","Unicycle"]},{"id":"van","name":["Фургон","Van"]},{"id":"angel","name":["Статуя с камерой","Statue with a camera"]}],"tour":[{"city":["Астана","Astana"],"country":"KZ","from":"2026-09-05","to":"2026-09-15"},{"city":["Алматы","Almaty"],"country":"KZ","from":"2026-09-17","to":"2026-09-27"},{"city":["Сеул","Seoul"],"country":"KR","from":"2026-09-27","to":"2026-10-12"},{"city":["Пусан","Busan"],"country":"KR","from":"2026-10-12","to":"2026-10-26"},{"city":["Чэнду","Chengdu"],"country":"CN","from":"2026-10-26","to":"2026-11-11"},{"city":["Гуанчжоу","Guangzhou"],"country":"CN","from":"2026-11-11","to":"2026-11-20"},{"city":["Чиангмай","Chiang Mai"],"country":"TH","from":"2026-11-20","to":"2026-12-15"}],"form":{"what":[["Своя идея","My own idea"],["По эскизу","From a sketch"],["Перекрытие","Cover-up"]],"city":[["Алматы","Almaty"],["Астана","Astana"],["Другой город","Another city"]],"zone":[["Предплечье","Forearm"],["Плечо","Upper arm"],["Голень","Calf"],["Бедро","Thigh"],["Грудь","Chest"],["Спина","Back"],["Пока не знаю","Not sure yet"]],"size":[["С ладонь","Palm size"],["Больше ладони","Bigger than a palm"],["Рукав или проект","Sleeve or project"],["Пока не знаю","Not sure yet"]]},"samples":[{"name":"Марат","what":"По эскизу","sketch":"robot","city":"Алматы","zone":"Голень","size":"Больше ладони","idea":"Хочу робота, можно добавить свой тег?","source":"reels","status":"new","ago":0},{"name":"Jiwoo","what":"Своя идея","city":"Другой город","zone":"Предплечье","size":"С ладонь","idea":"When are you back in Seoul?","source":"instagram","status":"new","ago":1},{"name":"Алина","what":"Своя идея","city":"Астана","zone":"Плечо","size":"Больше ладони","idea":"Портрет моей собаки, фото пришлю","source":"reklama","status":"talk","ago":2},{"name":"Тимур","what":"Перекрытие","city":"Алматы","zone":"Предплечье","size":"Больше ладони","idea":"Перекрыть старую надпись","source":"reklama","status":"booked","ago":5,"dateIn":4}]};</script>
+<script src="store.js"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
