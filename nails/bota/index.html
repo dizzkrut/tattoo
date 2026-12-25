@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Бота · запись на маникюр в Астане (демо)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Noto+Serif+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f3,#171312);--card:light-dark(#fffdfb,#1f1a19);--raised:light-dark(#f2e9e3,#2a2322);
+--ink:light-dark(#251a19,#f3ebe6);--ink2:light-dark(#66534f,#b5a6a1);--mute:light-dark(#7d6a65,#968783);
+--line:light-dark(rgba(37,26,25,.1),rgba(243,235,230,.1));
+--acc:light-dark(#6e1a24,#e3a29c);--on-acc:light-dark(#fff,#2a0d10);
+--ok:light-dark(#16794a,#4cc38a);--bad:light-dark(#b42318,#f07074);
+--serif:'Noto Serif Display',Georgia,serif;
+--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h2{font-family:var(--serif);font-size:28px;line-height:1.2;font-weight:500}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.demo{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.demo .wrap{display:flex;align-items:center;gap:12px;height:52px}
+.demo small{color:var(--mute);font-size:13px;margin-right:auto}
+.seg{display:flex;background:var(--raised);border-radius:10px;padding:3px;gap:2px}
+.seg a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:7px;color:var(--ink2);transition:background-color .15s var(--ease),color .15s var(--ease);white-space:nowrap}
+.seg button{border:0;background:none;font-size:14px;padding:6px 10px;border-radius:7px;color:var(--ink2);line-height:1.55}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media(max-width:479px){.demo small{font-size:0}.demo .wrap{gap:8px}.seg a{padding:6px 8px;font-size:13px}.seg button{padding:6px 8px;font-size:13px}}
+.seg a[aria-current]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hero .wrap{display:grid;gap:32px;padding-top:32px;padding-bottom:16px;align-items:center}
+.brand{font-family:var(--serif);font-size:20px}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,8vw,52px);line-height:1.1;text-wrap:balance;font-weight:500;margin-top:24px;max-width:12em}
+.hero p.sub{font-size:18px;color:var(--ink2);margin-top:16px;max-width:28em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14px;color:var(--ink2)}
+.meta span{display:inline-flex;align-items:center;gap:8px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:0;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease),transform .12s var(--ease),opacity .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);color:var(--on-acc)}
+.btn.pri:hover{opacity:.92}
+.btn.sec{background:var(--raised);color:var(--ink)}
+.btn.sec:hover{background:var(--line)}
+.btn[disabled]{opacity:.4;cursor:default}
+.arch{margin:0;width:100%;max-width:400px;justify-self:center}
+.arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 16px 16px / 30% 30% 16px 16px}
+.note{font-size:13px;color:var(--mute)}
+.hero .note{margin-top:16px}
+section.s{padding:48px 0}
+section.s+section.s{padding-top:16px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px}
+.head .note{text-align:right}
+.grid2{display:grid;gap:32px}
+.list{background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 20px;border-top:1px solid var(--line);align-items:center}
+.svc:first-child{border-top:0}
+.svc b{font-weight:500}
+.svc .p{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.svc .d{color:var(--ink2);font-size:14px}
+.svc button{grid-column:2;grid-row:2;justify-self:end;background:none;border:0;color:var(--acc);font-size:14px;padding:4px 0;font-weight:500}
+.svc button:hover{text-decoration:underline}
+.book{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:20px;scroll-margin-top:68px}
+.steps{display:flex;gap:6px;margin:12px 0 20px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--raised)}
+.steps i.on{background:var(--acc)}
+.book h3{font-size:18px;font-weight:500}
+.book .back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink2);font-size:14px;padding:0;margin-bottom:8px}
+.opts{display:grid;gap:8px;max-height:min(420px,55vh);overflow-y:auto;padding:2px}
+.cat{font-size:14px;color:var(--ink2);margin-top:8px}
+.cat:first-child{margin-top:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:light-dark(#f8ecea,#2f1f1f)}
+.opt small{color:var(--ink2);font-size:13px}
+.opt .p{font-variant-numeric:tabular-nums}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -4px;padding-inline:4px}
+.day{flex:none;scroll-snap-align:start;width:64px;height:72px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:grid;place-content:center;text-align:center;gap:2px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.day small{font-size:12px;color:var(--ink2)}
+.day b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.day[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.day[aria-pressed=true] small{color:inherit;opacity:.85}
+.day[disabled]{opacity:.4;cursor:default}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:16px}
+.t{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-variant-numeric:tabular-nums;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.t:hover:not([disabled]){border-color:var(--mute)}
+.t[disabled]{color:var(--mute);text-decoration:line-through;background:transparent;cursor:default}
+.t[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+label.f{display:grid;gap:6px;font-size:14px;color:var(--ink2);margin-top:14px}
+label.f input{height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;color:var(--ink)}
+label.f input:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
+.sum{background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:4px;font-size:15px;display:grid;gap:2px}
+.sum span{color:var(--ink2);font-size:14px}
+.row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.row .btn{flex:1 1 160px}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:20px}
+.done{text-align:center;padding:12px 0}
+.done .ic{width:48px;height:48px;border-radius:50%;background:light-dark(#e6f4ec,#173024);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:600px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.works figure{margin:0}
+.works img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--raised)}
+.works figure:last-child{grid-column:1/-1}
+.works figure:last-child img{aspect-ratio:2/1}
+.works figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.group{padding:16px 20px 4px;font-family:var(--serif);font-size:20px;border-top:1px solid var(--line)}
+.group:first-child{border-top:0}
+.group+.svc{border-top:0}
+.place a{color:var(--ink);text-underline-offset:3px}
+.empty{border:1px dashed light-dark(rgba(31,27,22,.2),rgba(239,233,222,.2));border-radius:16px;padding:28px 20px;color:var(--ink2);text-align:center}
+.place{display:grid;gap:10px}
+.place div{display:flex;gap:10px;align-items:flex-start;color:var(--ink2)}
+.place svg{margin-top:3px}
+footer{padding:32px 0 48px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);margin-top:32px}
+.cab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 8px}
+.cab-top h1{font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.15}
+.login{max-width:400px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.login h1{font-family:var(--serif);font-size:28px;font-weight:500}
+.login p{color:var(--ink2);margin-top:6px;font-size:15px}
+.hint{background:var(--raised);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:16px;color:var(--ink2)}
+.hint code{font-family:inherit;color:var(--ink);font-weight:500}
+.counts{display:flex;gap:24px;margin:8px 0 20px}
+.counts div{display:grid}
+.counts b{font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1}
+.counts span{font-size:13px;color:var(--ink2)}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}
+.filters button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--ink2);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cab{display:grid;gap:24px}
+.bk{display:grid;gap:12px}
+.dlabel{font-size:14px;color:var(--ink2);margin:8px 0 -4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;animation:rise .4s var(--ease) both}
+.card.fresh{border-color:var(--acc)}
+.ctop{display:flex;align-items:baseline;gap:12px}
+.ctop .tm{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.ctop .sv{flex:1}
+.st{font-size:13px;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.st.new{background:light-dark(#f8ecea,#2f1f1f);color:var(--acc)}
+.st.ok{background:light-dark(#e6f4ec,#173024);color:var(--ok)}
+.st.no{background:var(--raised);color:var(--mute)}
+.cl{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--ink2);font-size:15px}
+.cl a{text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.tag{font-size:12px;color:var(--mute)}
+.acts{display:flex;gap:8px}
+.acts .btn{height:40px;flex:1;font-size:15px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;align-self:start}
+.tg h3{font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.bubble{margin-top:12px;background:light-dark(#eef3f8,#1b2430);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;line-height:1.5;white-space:pre-line}
+.bubble b{font-weight:600}
+.reset{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:0;margin-top:16px}
+[hidden]{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding-top:48px;padding-bottom:56px}
+ .grid2{grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:start}
+ .book{position:sticky;top:68px}
+ .cab{grid-template-columns:minmax(0,1fr) 340px}
+ .tg{position:sticky;top:68px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo"><div class="wrap">
+  <small data-kk="Демо">Демо</small>
+  <nav class="seg" aria-label="Что показать">
+    <a href="#" id="toClient" data-kk="Клиент беті">Вид клиентки</a>
+    <a href="#kabinet" id="toCab" data-kk="Шебер беті">Кабинет мастера</a>
+  </nav>
+  <div class="seg" id="lang" role="group" aria-label="Язык / Тіл">
+    <button type="button" data-lang="ru" lang="ru">RU</button>
+    <button type="button" data-lang="kk" lang="kk">KZ</button>
+  </div>
+</div></div>
+
+<main id="client">
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <div class="brand" data-kk="Бота">Бота</div>
+        <h1 data-kk="Астанадағы Бота: маникюр, кірпік және шугаринг">Маникюр, ресницы и шугаринг у&nbsp;Боты в&nbsp;Астане</h1>
+        <p class="sub" data-kk="Қызмет пен бос уақытты таңдап, атыңыз бен телефоныңызды қалдырыңыз. Бос уақытты білу үшін хат жазысудың қажеті жоқ.">Выберите услугу и свободное время, оставьте имя и телефон. Переписываться, чтобы узнать, когда свободно, не придётся.</p>
+        <div class="meta">
+          <span><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-kk="Таскескен, 17б, «Хабар» ТК">Таскескен, 17б, ЖК «Хабар»</span></span>
+          <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-kk="Күн сайын, 10:00–20:00">Ежедневно, 10:00–20:00</span></span>
+        </div>
+        <div class="cta">
+          <a class="btn pri" href="#zapis" id="heroBook" data-kk="Жазылу">Записаться</a>
+          <a class="btn sec" href="#uslugi" data-kk="Қызметтер мен бағалар">Услуги и цены</a>
+        </div>
+        <p class="note" data-kk="Демо-сайт. Бағалар мен жұмыс уақыты мысал ретінде алынған">Демо-сайт. Цены и часы работы взяты для примера</p>
+      </div>
+      <figure class="arch"><img src="img/wine.jpg" width="480" height="640" alt="Миндальные ногти с бордовым лаком и точками, работа Боты"></figure>
+    </div>
+  </header>
+
+  <section class="s" id="uslugi"><div class="wrap grid2">
+    <div>
+      <div class="head"><h2 data-kk="Қызметтер мен бағалар">Услуги и цены</h2><span class="note" data-kk="Бағалар мысал ретінде">Цены для примера</span></div>
+      <div class="list" id="svcList"></div>
+
+      <div class="head" style="margin-top:48px" id="raboty"><h2 data-kk="Жұмыстар">Работы</h2><span class="note"><a href="https://www.instagram.com/bota_9406/" target="_blank" rel="noopener" data-kk="Instagram-да толығырақ">Больше в Instagram</a></span></div>
+      <div class="works" id="works"></div>
+
+      <div class="head" style="margin-top:48px"><h2 data-kk="Қалай жетуге болады">Как добраться</h2></div>
+      <div class="place">
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span data-kk="Астана, Таскескен көшесі, 17б, «Хабар» ТК, «МК» сұлулық салоны">Астана, ул. Таскескен, 17б, ЖК «Хабар», салон красоты «МК»</span><br><a href="https://2gis.kz/astana/search/%D0%A2%D0%B0%D1%81%D0%BA%D0%B5%D1%81%D0%BA%D0%B5%D0%BD%2017%D0%B1" target="_blank" rel="noopener" data-kk="2ГИС-те ашу">Открыть в 2ГИС</a></span></div>
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><a href="https://wa.me/77786408972" target="_blank" rel="noopener">WhatsApp +7 778 640 89 72</a></span></div>
+      </div>
+    </div>
+
+    <aside class="book" id="zapis" aria-live="polite">
+      <h2 data-kk="Онлайн жазылу">Онлайн-запись</h2>
+      <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+      <div id="bookBody"></div>
+    </aside>
+  </div></section>
+
+  <footer><div class="wrap" data-kk="Ботаға арналған онлайн жазылу демо-сайты. Бағалар, жұмыс уақыты және жазбалар мысал ретінде ойдан алынған">Демо-сайт с онлайн-записью для Боты. Цены, часы и записи клиенток придуманы для примера</div></footer>
+</main>
+
+<main id="cabinet" hidden>
+  <div class="wrap">
+    <div id="login" class="login">
+      <h1 data-kk="Шебер кабинеті">Кабинет мастера</h1>
+      <p data-kk="Бота сайттан түскен жазбаларды осы жерден көріп, телефоннан жауап береді">Здесь Бота видит записи с сайта и отвечает на них с телефона</p>
+      <label class="f"><span data-kk="Телефон">Телефон</span><input id="lp" value="+7 700 000 00 00" readonly inputmode="tel"></label>
+      <label class="f"><span data-kk="Құпиясөз">Пароль</span><input id="lw" value="demo" readonly></label>
+      <div class="hint" data-kk="Демо-кіру деректері жазылып қойған: телефон &lt;code&gt;+7 700 000 00 00&lt;/code&gt;, құпиясөз &lt;code&gt;demo&lt;/code&gt;">Демо-доступ уже вписан: телефон <code>+7 700 000 00 00</code>, пароль <code>demo</code></div>
+      <div class="row"><button class="btn pri" id="loginBtn" data-kk="Кіру">Войти</button></div>
+    </div>
+
+    <div id="cabMain" hidden>
+      <div class="cab-top">
+        <h1 data-kk="Жазбалар">Записи</h1>
+        <button class="btn sec" id="logout" style="height:36px;font-size:14px" data-kk="Шығу">Выйти</button>
+      </div>
+      <div class="counts" id="counts"></div>
+      <div class="filters" id="filters"></div>
+      <div class="cab">
+        <div class="bk" id="bkList"></div>
+        <aside class="tg">
+          <h3><svg class="i" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 7-5"/></svg><span data-kk="Telegram хабарламасы">Уведомление в Telegram</span></h3>
+          <div class="bubble" id="tgMsg"></div>
+          <p class="note" style="margin-top:10px" data-kk="Жаңа жазба туралы хабарлама осылай көрінеді. Демода ол ешқайда жіберілмейді">Так будет выглядеть сообщение о новой записи. В демо оно никуда не отправляется</p>
+          <button class="reset" id="reset" data-kk="Демо-жазбаларды тазарту">Сбросить демо-записи</button>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const LKEY='bota-demo-lang';
+let LANG=new URLSearchParams(location.search).get('lang');
+if(!LANG){try{LANG=localStorage.getItem(LKEY)}catch(e){}}
+LANG=LANG==='kk'||LANG==='kz'?'kk':'ru';
+const T=(ru,kk)=>LANG==='kk'?kk:ru;
+const KK_WD=['жс','дс','сс','ср','бс','жм','сб'];
+const KK_MON=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+const KK_MS=['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'];
+const SV=[
+ {id:'m',c:'Маникюр',n:'Маникюр без покрытия',k:'Жабынсыз маникюр',d:45,p:4000},
+ {id:'g',c:'Маникюр',n:'Маникюр с гель-лаком',k:'Гель-лакпен маникюр',d:90,p:7000},
+ {id:'e',c:'Маникюр',n:'Наращивание ногтей',k:'Тырнақ өсіру',d:150,p:12000},
+ {id:'mm',c:'Маникюр',n:'Мужской маникюр',k:'Ерлер маникюрі',d:45,p:5000},
+ {id:'p',c:'Педикюр',n:'Педикюр с покрытием',k:'Жабынмен педикюр',d:90,p:10000},
+ {id:'lc',c:'Ресницы',n:'Наращивание ресниц, классика',k:'Кірпік өсіру, классика',d:120,p:8000},
+ {id:'lv',c:'Ресницы',n:'Наращивание ресниц, объём 2D',k:'Кірпік өсіру, 2D көлем',d:150,p:10000},
+ {id:'sl',c:'Шугаринг',n:'Шугаринг: ноги полностью',k:'Шугаринг: аяқ толық',d:60,p:6000},
+ {id:'sb',c:'Шугаринг',n:'Шугаринг: бикини',k:'Шугаринг: бикини',d:45,p:5000},
+ {id:'sa',c:'Шугаринг',n:'Шугаринг: подмышки',k:'Шугаринг: қолтық асты',d:20,p:2000}
+];
+const CATS=[...new Set(SV.map(s=>s.c))];
+const CAT_KK={'Ресницы':'Кірпік'};
+const cn=c=>LANG==='kk'&&CAT_KK[c]||c;
+const sn=s=>T(s.n,s.k);
+const WORKS=[
+ ['red','Бордовый с белой линией','Ақ сызықты бордо'],
+ ['french','Френч на нюдовой базе','Нюд негіздегі френч'],
+ ['almond','Миндаль с серебряными линиями','Күміс сызықты бадам пішін','center bottom'],
+ ['dots','Френч и мелкий горошек','Френч және ұсақ нүктелер'],
+ ['white','Белый с рисунком','Суретті ақ'],
+ ['blue','Голубой нюд','Көгілдір нюд'],
+ ['lashes','Ресницы','Кірпік']
+];
+const HOURS=[10,11,12,13,14,15,16,17,18,19];
+const KEY='bota-demo-bookings-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const price=n=>n.toLocaleString('ru-RU')+' ₸';
+const dur=m=>m<60?m+' мин':Math.floor(m/60)+T(' ч',' сағ')+(m%60?' '+m%60+' мин':'');
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromYmd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const wd=d=>LANG==='kk'?KK_WD[d.getDay()]:new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(d);
+const mon=d=>LANG==='kk'?KK_MS[d.getMonth()]:new Intl.DateTimeFormat('ru-RU',{month:'short'}).format(d).replace('.','');
+const fDay=s=>{const d=fromYmd(s);return LANG==='kk'?`${KK_WD[d.getDay()]}, ${d.getDate()} ${KK_MON[d.getMonth()]}`:new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'long'}).format(d)};
+const addDays=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d};
+const svc=id=>SV.find(s=>s.id===id);
+function seed(){return[
+ {id:'s1',svc:'g',date:ymd(addDays(1)),time:'12:00',name:'Мадина',phone:'+7 701 234 56 78',st:'new',sample:1,at:Date.now()-36e5},
+ {id:'s2',svc:'r',date:ymd(addDays(2)),time:'15:00',name:'Алия',phone:'+7 747 555 12 34',st:'ok',sample:1,at:Date.now()-72e5}
+]}
+let mem=null;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))return v}catch(e){}return mem||(mem=seed())}
+function save(list){mem=list;try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+function renderLists(){
+$('svcList').innerHTML=CATS.map(c=>`<div class="group">${cn(c)}</div>`+SV.filter(s=>s.c===c).map(s=>`<div class="svc"><b>${sn(s)}</b><span class="p">${price(s.p)}</span><span class="d">${dur(s.d)}</span><button data-svc="${s.id}">${T('Записаться','Жазылу')}</button></div>`).join('')).join('');
+$('works').innerHTML=WORKS.map(([f,ru,kk,pos])=>{const t=T(ru,kk);return`<figure><img src="img/${f}.jpg" alt="${t}" loading="lazy"${pos?` style="object-position:${pos}"`:''}><figcaption>${t}</figcaption></figure>`}).join('');
+}
+let st={step:1,svc:null,date:null,time:null,name:'',phone:'',view:'client',authed:false,filter:'all',fresh:null};
+const days=()=>Array.from({length:14},(_,i)=>addDays(i));
+function taken(date){
+ const set=new Set(load().filter(b=>b.date===date&&b.st!=='no').map(b=>b.time));
+ const n=date.split('-').reduce((a,b)=>a*31+Number(b),7);
+ HOURS.forEach((h,i)=>{if((n+i*7)%5<2)set.add(h+':00')});
+ const today=ymd(new Date());
+ if(date===today){const now=new Date().getHours();HOURS.forEach(h=>{if(h<=now)set.add(h+':00')})}
+ return set;
+}
+const closed=()=>false;
+function renderBook(){
+ const b=$('bookBody');
+ [...$('steps').children].forEach((el,i)=>el.classList.toggle('on',i<Math.min(st.step,4)));
+ const back=`<button class="back" data-back><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>${T('Назад','Артқа')}</button>`;
+ if(st.step===1){
+  b.innerHTML=`<h3>${T('Услуга','Қызмет')}</h3><div class="opts" style="margin-top:12px">${CATS.map(c=>`<div class="cat">${cn(c)}</div>`+SV.filter(s=>s.c===c).map(s=>`<button class="opt" data-pick="${s.id}" aria-pressed="${st.svc===s.id}"><span>${sn(s)}</span><span class="p">${price(s.p)}</span><small>${dur(s.d)}</small></button>`).join('')).join('')}</div>`;
+ }else if(st.step===2){
+  const ds=days();if(!st.date){const f=ds.find(d=>!closed(d)&&taken(ymd(d)).size<HOURS.length);st.date=f?ymd(f):null}
+  const tk=st.date?taken(st.date):new Set();
+  b.innerHTML=`${back}<h3>${T('День и время','Күні мен уақыты')}</h3><p class="note" style="margin-top:2px">${sn(svc(st.svc))}, ${dur(svc(st.svc).d)}</p>
+  <div class="days" style="margin-top:14px">${ds.map(d=>{const k=ymd(d),c=closed(d);return`<button class="day" data-day="${k}" aria-pressed="${st.date===k}" ${c?'disabled':''}><small>${wd(d)}</small><b>${d.getDate()}</b><small>${mon(d)}</small></button>`}).join('')}</div>
+  <div class="times">${HOURS.map(h=>{const t=h+':00',x=tk.has(t);return`<button class="t" data-time="${t}" aria-pressed="${st.time===t}" ${x?'disabled aria-label="'+t+T(' занято',' бос емес')+'"':''}>${t}</button>`}).join('')}</div>
+  <p class="note" style="margin-top:10px">${T('Зачёркнутое время уже занято','Сызылған уақыт бос емес')}</p>
+  <div class="row"><button class="btn pri" data-next ${st.time?'':'disabled'}>${T('Дальше','Әрі қарай')}</button></div>`;
+  const sel=b.querySelector('.day[aria-pressed=true]');sel&&sel.scrollIntoView({block:'nearest',inline:'center'});
+ }else if(st.step===3){
+  const s=svc(st.svc);
+  b.innerHTML=`${back}<h3>${T('Ваши контакты','Байланыс деректеріңіз')}</h3>
+  <div class="sum" style="margin-top:12px">${sn(s)}, ${price(s.p)}<span>${fDay(st.date)}, ${st.time}</span></div>
+  <label class="f">${T('Имя','Атыңыз')}<input id="nm" autocomplete="given-name" value="${esc(st.name)}"></label>
+  <label class="f">${T('Телефон','Телефон')}<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" value="${esc(st.phone)}"></label>
+  <p class="note" style="margin-top:8px">${T('Регистрация не нужна. Мастер подтвердит запись по этому номеру','Тіркелудің қажеті жоқ. Шебер жазбаны осы нөмір арқылы растайды')}</p>
+  <div class="err" id="er"></div>
+  <div class="row"><button class="btn pri" data-send>${T('Записаться','Жазылу')}</button></div>`;
+ }else{
+  const s=svc(st.svc);
+  b.innerHTML=`<div class="done"><div class="ic"><svg class="i" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M5 12l5 5 9-10"/></svg></div>
+  <h3>${T('Заявка у мастера','Өтінім шеберге жетті')}</h3><p class="note" style="margin-top:6px">${sn(s)}<br>${fDay(st.date)}, ${st.time}</p>
+  <p style="margin-top:16px;color:var(--ink2);font-size:15px">${T('Бота увидит заявку в кабинете и подтвердит запись','Бота өтінімді кабинеттен көріп, жазбаны растайды')}</p>
+  <div class="row"><a class="btn pri" href="#kabinet">${T('Как это видит мастер','Шеберге қалай көрінеді')}</a><button class="btn sec" data-again>${T('Новая запись','Жаңа жазба')}</button></div></div>`;
+ }
+}
+function fmtPhone(v){let d=v.replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d&&d[0]!=='7')d='7'+d;d=d.slice(0,11);const p=[d.slice(0,1),d.slice(1,4),d.slice(4,7),d.slice(7,9),d.slice(9,11)].filter(Boolean);return p.length?'+'+p.join(' '):''}
+$('zapis').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.pick){st.svc=t.dataset.pick;st.step=2;st.time=null;renderBook()}
+ else if(t.dataset.day){st.date=t.dataset.day;st.time=null;renderBook()}
+ else if(t.dataset.time){st.time=t.dataset.time;renderBook()}
+ else if('next' in t.dataset){st.step=3;renderBook();$('nm').focus()}
+ else if('back' in t.dataset){st.step--;renderBook()}
+ else if('send' in t.dataset){
+  st.name=$('nm').value.trim();st.phone=$('ph').value.trim();
+  if(!st.name){$('er').textContent=T('Напишите имя','Атыңызды жазыңыз');return}
+  if(st.phone.replace(/\D/g,'').length<11){$('er').textContent=T('Проверьте номер телефона','Телефон нөмірін тексеріңіз');return}
+  if(taken(st.date).has(st.time)){$('er').textContent=T('Это время только что заняли, выберите другое','Бұл уақытты жаңа ғана алып қойды, басқасын таңдаңыз');st.step=2;st.time=null;setTimeout(renderBook,900);return}
+  const id='b'+Date.now();const list=load();list.push({id,svc:st.svc,date:st.date,time:st.time,name:st.name,phone:st.phone,st:'new',at:Date.now()});save(list);st.fresh=id;st.step=4;renderBook();
+ }
+ else if('again' in t.dataset){Object.assign(st,{step:1,svc:null,date:null,time:null});renderBook()}
+});
+$('zapis').addEventListener('input',e=>{if(e.target.id==='ph'){const v=fmtPhone(e.target.value);e.target.value=v;st.phone=v}if(e.target.id==='nm')st.name=e.target.value});
+$('svcList').addEventListener('click',e=>{const t=e.target.closest('button[data-svc]');if(!t)return;st.svc=t.dataset.svc;st.step=2;st.time=null;st.date=null;renderBook();$('zapis').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+$('heroBook').addEventListener('click',e=>{e.preventDefault();$('zapis').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelector('a[href="#uslugi"]').addEventListener('click',e=>{e.preventDefault();$('uslugi').scrollIntoView({behavior:'smooth'})});
+const FILT=[['new','Новые','Жаңа'],['ok','Подтверждённые','Расталған'],['all','Все','Барлығы'],['no','Отменённые','Бас тартылған']];
+const STL={new:['new','Новая','Жаңа'],ok:['ok','Подтверждена','Расталды'],no:['no','Отменена','Бас тартылды']};
+function renderCab(){
+ $('login').hidden=st.authed;$('cabMain').hidden=!st.authed;if(!st.authed)return;
+ const list=load(),today=ymd(new Date());
+ const upcoming=list.filter(b=>b.date>=today);
+ const c=k=>upcoming.filter(b=>b.st===k).length;
+ $('counts').innerHTML=`<div><b>${c('new')}</b><span>${T('ждут ответа','жауап күтуде')}</span></div><div><b>${c('ok')}</b><span>${T('подтверждены','расталған')}</span></div>`;
+ $('filters').innerHTML=FILT.map(([k,ru,kk])=>`<button data-f="${k}" aria-pressed="${st.filter===k}">${T(ru,kk)}</button>`).join('');
+ const shown=upcoming.filter(b=>st.filter==='all'||b.st===st.filter).sort((a,b)=>(a.date+a.time.padStart(5,'0')).localeCompare(b.date+b.time.padStart(5,'0')));
+ let last='',h='';
+ shown.forEach(b=>{const s=svc(b.svc);if(b.date!==last){h+=`<div class="dlabel">${b.date===today?T('Сегодня, ','Бүгін, '):''}${fDay(b.date)}</div>`;last=b.date}
+  const[sc,slRu,slKk]=STL[b.st],sl=T(slRu,slKk);
+  h+=`<div class="card${b.id===st.fresh?' fresh':''}"><div class="ctop"><span class="tm">${esc(b.time)}</span><span class="sv">${esc(s?sn(s):'')}</span><span class="st ${sc}">${sl}</span></div>
+  <div class="cl"><span>${esc(b.name)}</span><a href="tel:${esc(b.phone.replace(/\s/g,''))}">${esc(b.phone)}</a><span>${s?price(s.p):''}</span>${b.sample?`<span class="tag">${T('пример','мысал')}</span>`:''}${b.id===st.fresh?`<span class="tag" style="color:var(--acc)">${T('ваша запись с сайта','сайттағы жазбаңыз')}</span>`:''}</div>
+  <div class="acts">${b.st==='new'?`<button class="btn pri" data-ok="${b.id}">${T('Подтвердить','Растау')}</button><button class="btn sec" data-no="${b.id}">${T('Отменить','Бас тарту')}</button>`:b.st==='ok'?`<button class="btn sec" data-no="${b.id}">${T('Отменить запись','Жазбадан бас тарту')}</button>`:`<button class="btn sec" data-ret="${b.id}">${T('Вернуть','Қайтару')}</button>`}</div></div>`});
+ $('bkList').innerHTML=h||`<div class="empty">${T('Здесь пока пусто. Запишитесь на вкладке «Вид клиентки», и заявка появится тут','Әзірге бос. «Клиент беті» бөлімінде жазылсаңыз, өтінім осында шығады')}</div>`;
+ const nb=[...list].sort((a,b)=>b.at-a.at).find(b=>b.st==='new')||[...list].sort((a,b)=>b.at-a.at)[0];
+ const ns=nb&&svc(nb.svc);
+ $('tgMsg').innerHTML=nb?`<b>${T('Новая запись','Жаңа жазба')}</b>\n${esc(ns?sn(ns):'')}, ${ns?price(ns.p):''}\n${fDay(nb.date)}, ${esc(nb.time)}\n${esc(nb.name)}, ${esc(nb.phone)}`:T('Новых записей нет','Жаңа жазба жоқ');
+}
+$('loginBtn').addEventListener('click',()=>{st.authed=true;renderCab()});
+$('logout').addEventListener('click',()=>{st.authed=false;renderCab()});
+$('cabMain').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const list=load(),f=id=>list.find(b=>b.id===id);
+ if(t.dataset.f){st.filter=t.dataset.f}
+ else if(t.dataset.ok){f(t.dataset.ok).st='ok';save(list)}
+ else if(t.dataset.no){f(t.dataset.no).st='no';save(list)}
+ else if(t.dataset.ret){f(t.dataset.ret).st='new';save(list)}
+ else if(t.id==='reset'){mem=null;try{localStorage.removeItem(KEY)}catch(e){}st.fresh=null}
+ else return;
+ renderCab();
+});
+function route(){
+ const cab=location.hash==='#kabinet';st.view=cab?'cab':'client';
+ $('client').hidden=cab;$('cabinet').hidden=!cab;
+ $('toClient').toggleAttribute('aria-current',!cab);$('toCab').toggleAttribute('aria-current',cab);
+ if(cab){if(st.fresh)st.filter='new';renderCab()}else renderBook();
+ window.scrollTo(0,0);
+}
+const ALT=['Миндальные ногти с бордовым лаком и точками, работа Боты','Бордо лак пен нүктелері бар бадам пішінді тырнақ, Ботаның жұмысы'];
+const TITLE=['Бота · запись на маникюр в Астане (демо)','Бота · Астанада маникюрге жазылу (демо)'];
+function applyLang(){
+ document.documentElement.lang=LANG;document.title=T(...TITLE);
+ document.querySelectorAll('[data-kk]').forEach(el=>{if(el.dataset.ru===undefined)el.dataset.ru=el.innerHTML;el.innerHTML=T(el.dataset.ru,el.dataset.kk)});
+ document.querySelector('.arch img').alt=T(...ALT);
+ $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+ renderLists();
+}
+$('lang').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-lang]');if(!b)return;
+ LANG=b.dataset.lang;try{localStorage.setItem(LKEY,LANG)}catch(e){}
+ const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);
+ applyLang();st.view==='cab'?renderCab():renderBook();
+});
+$('toClient').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);route()});
+addEventListener('hashchange',route);
+applyLang();route();
+}
+</script>
+</body>
+</html>
