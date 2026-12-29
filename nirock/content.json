@@ -25,7 +25,6 @@
     { "img": "dragon-lily", "group": "dragon", "name": "Дракон и паучьи лилии" },
     { "img": "katana", "group": "demon", "name": "Катана" },
     { "img": "snake-cover", "group": "snake", "name": "Чёрная змея", "note": "Перекрытие старой татуировки" },
-    { "img": "kanji", "group": "line", "name": "Надпись на японском" },
     { "img": "tiger-mask", "group": "demon", "name": "Тигр в огне" },
     { "img": "beetle", "group": "demon", "name": "Королева жуков" }
   ],

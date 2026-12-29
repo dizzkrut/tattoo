@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>nirock: тату в Алматы, Николь</title>
+<meta name="description" content="Николь, тату-мастер в Алматы. Чёрная графика, кисточные линии, драконы, змеи и демоны.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Piazzolla:wght@500;800;900&display=swap">
+<style>
+:root {
+  --bone: #f1dcc5; --dim: #b99a80; --lamp: #e8b58a; --ink: #0b0706; --lily: #c22a35;
+  --head: Piazzolla, Georgia, serif; --text: "Alegreya Sans", "Segoe UI", sans-serif;
+  --side: clamp(20px, 5vw, 84px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; background: #000; }
+body { background: #000; color: var(--bone); font: 400 19px/1.5 var(--text); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 900; line-height: .98; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(46px, 6.4vw, 96px); }
+h3 { font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+.pad { padding: clamp(72px, 9vw, 140px) var(--side); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 28px; border: 1.5px solid var(--bone); background: var(--bone); color: var(--ink); font-weight: 700; font-size: 19px; text-align: center; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.btn.line { background: #000; color: var(--bone); border-color: #f1dcc580; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 46px; padding: 8px 18px; border: 1.5px solid #f1dcc580; background: transparent; font-size: 18px; transition: background .2s, color .2s; }
+.chip[aria-pressed="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+
+/* Кисточная линия: лежит под содержимым разделов, фото растворяются поверх неё */
+main { position: relative; }
+main > section { position: relative; }
+main > section > :not(.thread, .sky) { position: relative; z-index: 1; }
+.thread { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero > .thread { z-index: 1; }
+.thread path { fill: none; stroke: #cd7a4b; stroke-linejoin: round; }
+
+/* Полоса демо и шапка */
+.demo { padding: 9px var(--side); font-size: 16px; line-height: 1.3; display: flex; justify-content: space-between; gap: 16px; color: var(--dim); }
+.demo a { color: var(--bone); white-space: nowrap; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 26px; padding: 8px var(--side); background: linear-gradient(#000 60%, #0000); }
+.logo { font: 900 27px/1 var(--head); text-decoration: none; letter-spacing: -.03em; margin-right: auto; padding: 8px 0; }
+.top nav { display: flex; gap: 26px; }
+.top nav a { text-decoration: none; padding: 10px 0; }
+.top .go { font-weight: 700; padding: 10px 0; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--lily); }
+
+/* Первый экран */
+.hero { min-height: calc(100svh - 98px); padding: 24px var(--side) clamp(28px, 6vh, 72px); display: flex; flex-direction: column; justify-content: flex-end; }
+.sky { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; }
+.hero h1 { z-index: 2; font-size: clamp(56px, 10.6vw, 180px); line-height: .86; letter-spacing: -.045em; pointer-events: none; }
+.hero .who { max-width: 23em; margin: 36px 0 26px; font-size: clamp(19px, 1.6vw, 23px); }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+main > .hero > .beast { position: absolute; right: max(7vw, calc(50vw - 780px)); top: 0; height: min(calc(100svh - 120px), 900px); aspect-ratio: 900 / 1477; touch-action: pan-y; cursor: grab; }
+.beast img { width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-select: none; }
+.no-gl .beast { background: linear-gradient(#edbd8c, #cc784a); -webkit-mask: url(img/ink/dragon.webp) center / 100% 100%; mask: url(img/ink/dragon.webp) center / 100% 100%; }
+main > .hero > .hint { position: absolute; right: calc(max(7vw, 50vw - 780px) + min(61svh - 73px, 548px)); top: 13%; font: 500 21px/1.15 var(--head); color: var(--lamp); pointer-events: none; transition: color .6s; }
+main > .hero > .hint.done { color: #fff; font-weight: 800; }
+
+/* Работы: чёрный фон снимков продолжает чёрный страницы, края уходят в темноту */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 22px 0 clamp(28px, 4vw, 56px); }
+.tabs button, .tabs a { border: 0; background: transparent; padding: 8px 0; min-height: 46px; font-size: 20px; color: var(--dim); text-decoration: none; display: inline-flex; align-items: center; transition: color .2s; }
+.tabs [aria-pressed="true"] { color: var(--bone); font-weight: 700; box-shadow: inset 0 -2px var(--lily); }
+.shots { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(40px, 5vw, 84px) 0; align-items: start; }
+.shot { grid-column: span 4; }
+.shot button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.shot img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+.fade { -webkit-mask: linear-gradient(90deg, #0000, #000 11%, #000 89%, #0000), linear-gradient(#0000, #000 9%, #000 88%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 11%, #000 89%, #0000), linear-gradient(#0000, #000 9%, #000 88%, #0000); mask-composite: intersect; }
+.shot strong { display: block; font: 800 24px/1.15 var(--head); letter-spacing: -.01em; margin: 4px 11% 0; }
+.shot em { display: block; font-style: normal; color: var(--dim); font-size: 18px; line-height: 1.35; margin: 6px 11% 0; max-width: 24em; }
+.shot button:focus-visible { outline-offset: 6px; }
+/* Ритм: крупная, две поменьше, снова крупная с другой стороны */
+.shot:nth-child(5n + 1) { grid-column: 1 / span 7; }
+.shot:nth-child(5n + 2) { grid-column: 8 / span 5; margin-top: 22%; }
+.shot:nth-child(5n + 3) { grid-column: 1 / span 4; }
+.shot:nth-child(5n + 4) { grid-column: 5 / span 4; margin-top: 34%; }
+.shot:nth-child(5n) { grid-column: 9 / span 4; margin-top: 8%; }
+.duo .shot:nth-child(n) { margin-top: 0; }
+.duo .shot:nth-child(4n + 1) { grid-column: 1 / span 7; }
+.duo .shot:nth-child(4n + 2) { grid-column: 8 / span 5; margin-top: 22%; }
+.duo .shot:nth-child(4n + 3) { grid-column: 1 / span 5; }
+.duo .shot:nth-child(4n) { grid-column: 6 / span 7; margin-top: 12%; }
+.more { margin-top: 52px; text-align: center; }
+
+/* Аниме и игры */
+.otaku-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: end; margin-bottom: clamp(28px, 5vw, 72px); }
+.otaku-head h2 { font-size: clamp(58px, 9.4vw, 150px); line-height: .88; letter-spacing: -.04em; }
+.otaku-head blockquote { font: 500 clamp(21px, 1.9vw, 28px)/1.3 var(--head); }
+
+/* О Николь: только её слова */
+.about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 11%; align-items: end; }
+.about h2 { font-size: clamp(44px, 6.6vw, 108px); line-height: .92; }
+.about blockquote { font: 500 clamp(22px, 1.9vw, 28px)/1.32 var(--head); }
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 36px 11%; margin-top: 24px; }
+.facts h3 { margin-bottom: 8px; }
+.facts p { max-width: 26em; }
+.go2 { display: inline-flex; align-items: center; min-height: 46px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-decoration-color: var(--lily); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Перекрытия */
+.tale { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; margin-top: clamp(48px, 6vw, 90px); }
+.tale > .pic { grid-column: 1 / span 6; grid-row: 1; }
+.tale > .txt { grid-column: 8 / span 5; grid-row: 1; }
+.tale:nth-of-type(even) > .pic { grid-column: 7 / span 6; }
+.tale:nth-of-type(even) > .txt { grid-column: 1 / span 5; }
+.tale img { width: 100%; height: auto; }
+.tale q { font: 500 clamp(23px, 2vw, 30px)/1.28 var(--head); display: block; margin-bottom: 12px; quotes: none; }
+.tale p { max-width: 28em; color: var(--dim); }
+.tale .btn { margin-top: 24px; }
+/* Шторка: «стало» лежит сверху и открывается справа от черты */
+.swap { position: relative; --x: 50%; }
+.swap img { user-select: none; -webkit-user-select: none; }
+.swap .now { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x)); }
+.swap::after { content: ""; position: absolute; top: 5%; bottom: 7%; left: var(--x); width: 2px; margin-left: -1px; background: var(--bone); pointer-events: none; }
+.swap .grip { position: absolute; left: var(--x); top: 56%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: var(--bone); color: var(--ink); display: grid; place-items: center; pointer-events: none; z-index: 1; }
+.swap .grip svg { width: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
+.swap input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; z-index: 2; }
+.swap:focus-within .grip { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.swap b { position: absolute; bottom: 1%; font: 800 20px/1 var(--head); pointer-events: none; }
+.swap b:first-of-type { left: 11%; }
+.swap b:last-of-type { right: 11%; }
+
+/* Свободные эскизы: та же тушь, только светлая на чёрном */
+.inks { list-style: none; padding: 0; margin: 48px 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 28px; }
+.inks li { display: flex; flex-direction: column; gap: 6px; }
+.inks .pic { height: clamp(230px, 27vw, 420px); margin-bottom: 12px; }
+.inks .pic img { width: 100%; height: 100%; object-fit: contain; object-position: left center; filter: invert(1) sepia(.6) hue-rotate(-22deg) saturate(1.5) brightness(.9); transition: opacity .3s; }
+.tint { display: block; width: 100%; height: 100%; background: var(--bone); -webkit-mask: var(--ink-pic) left center / contain no-repeat; mask: var(--ink-pic) left center / contain no-repeat; transition: opacity .3s; }
+.pics .tint { width: 104px; height: 130px; }
+.inks .gone .pic > * { opacity: .25; }
+.inks .chip { margin-top: 8px; align-self: flex-start; }
+.inks .chip:disabled { cursor: default; border-style: dashed; color: var(--dim); }
+.small { font-size: 17px; max-width: 40em; color: var(--dim); }
+
+/* Студия */
+.studio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 100px); align-items: center; }
+.studio img { width: 100%; height: auto; }
+.studio address { font: 500 clamp(23px, 2.2vw, 32px)/1.3 var(--head); margin: 22px 0 16px; }
+.studio p { max-width: 32em; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 10px; }
+.links a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 5px; }
+.room { margin-top: 38px; }
+.room h3 { margin-bottom: 8px; }
+.room .btn { margin-top: 18px; }
+
+/* Запись: три коротких шага */
+.book { max-width: 760px; margin: 0 auto; }
+.book h2 { width: max-content; max-width: 100%; }
+.count { margin: 40px 0 6px; color: var(--dim); }
+.step > h3 { font-size: clamp(28px, 3vw, 38px); font-weight: 900; margin-bottom: 26px; }
+.step > h3:focus { outline: none; }
+fieldset { border: 0; padding: 0; margin: 0 0 30px; min-width: 0; }
+legend, .lab { font: 800 21px/1.2 var(--head); margin-bottom: 12px; padding: 0; display: block; }
+.lab small { font: 400 17px/1.3 var(--text); color: var(--dim); letter-spacing: 0; }
+.field { width: 100%; padding: 13px 16px; border: 1.5px solid #f1dcc580; background: #120c09; color: #fff; min-height: 54px; }
+.field::placeholder { color: var(--dim); opacity: 1; }
+.field[aria-invalid="true"] { border-color: #ff8d86; }
+.err { color: #ff9d96; font-weight: 500; }
+.err:not(:empty) { margin: 8px 0 0; }
+.drop { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 120px; padding: 18px; border: 1.5px dashed #f1dcc599; cursor: pointer; font-weight: 700; font-size: 20px; text-align: center; transition: background .2s; }
+.drop svg { width: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.drop:focus-within { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pics { display: flex; flex-wrap: wrap; gap: 12px; }
+.pics:not(:empty) { margin-bottom: 14px; }
+.pics div { position: relative; }
+.pics img { width: 104px; height: 130px; object-fit: cover; }
+.pics .ink img { object-fit: contain; filter: invert(1) sepia(.6) hue-rotate(-22deg) saturate(1.5) brightness(.9); }
+.pics button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: #000c; color: #fff; display: grid; place-items: center; padding: 0; }
+.pics svg, .sq svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.day { min-height: 74px; padding: 8px 4px; border: 1.5px solid #f1dcc580; background: transparent; line-height: 1.15; transition: background .2s, color .2s; }
+.day b { display: block; font: 800 25px/1.1 var(--head); }
+.day small { font-size: 16px; color: var(--dim); }
+.day[aria-pressed="true"] { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.day[aria-pressed="true"] small { color: inherit; }
+.walk { display: flex; gap: 10px; margin-top: 34px; }
+.walk .btn:last-child { flex: 1; max-width: 340px; }
+.done h3 { font-size: clamp(42px, 6vw, 72px); font-weight: 900; margin: 40px 0 14px; }
+.done dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 24px 0; }
+.done dt { color: var(--dim); }
+.done dd { margin: 0; overflow-wrap: anywhere; }
+.done .btn { width: 100%; max-width: 420px; }
+.done .row { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 14px 0; }
+.sq { width: 46px; height: 46px; border: 1.5px solid currentColor; background: transparent; display: grid; place-items: center; padding: 0; }
+
+footer { position: relative; display: flex; flex-wrap: wrap; gap: 12px 36px; justify-content: space-between; padding: 40px var(--side); }
+
+/* Просмотр работы */
+dialog { border: 0; padding: 0; margin: auto; background: transparent; color: var(--bone); max-width: none; max-height: none; }
+dialog::backdrop { background: #000000f2; }
+dialog .btn { width: 100%; }
+.v-box { display: grid; grid-template-columns: auto minmax(240px, 340px); gap: 36px; align-items: end; padding: 20px; }
+.v-box img { height: min(86vh, 950px); width: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+.v-box h3 { font-size: 36px; }
+.v-box p { margin: 14px 0 24px; }
+.v-nav { display: flex; gap: 8px; margin-bottom: 14px; }
+
+@media (hover: hover) {
+  .btn:hover { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
+  .btn.line:hover { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+  .chip:not([aria-pressed="true"]):not(:disabled):hover, .sq:hover, .day:not([aria-pressed="true"]):hover, .drop:hover { background: #f1dcc52e; }
+  .tabs button:hover, .tabs a:hover { color: var(--bone); }
+  .shot img { transition: filter .4s; }
+  .shot button:hover img { filter: brightness(1.18); }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+}
+@media (max-width: 1000px) {
+  .top nav { display: none; }
+  .inks { grid-template-columns: 1fr 1fr; }
+  .studio, .otaku-head, .about, .facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  .hero { justify-content: flex-start; min-height: 0; padding-top: 10px; padding-bottom: 34px; }
+  .hero h1 { font-size: 16.6vw; }
+  main > .hero > .beast { position: relative; right: auto; top: auto; height: auto; width: clamp(190px, calc((100svh - 352px) * .61), 82vw); margin: -14px -2px 0 auto; }
+  main > .hero > .hint { right: auto; left: var(--side); top: 31%; max-width: 4.6em; font-size: 19px; }
+  .hero .who { margin: 4px 0 20px; max-width: 19em; line-height: 1.35; }
+  .acts { flex-wrap: nowrap; gap: 8px; }
+  .acts .btn { flex: 1; padding: 10px 6px; font-size: 18px; }
+  .tabs { gap: 0 22px; margin: 14px 0 24px; }
+  .tabs button, .tabs a { font-size: 19px; }
+  .shots { grid-template-columns: 1fr 1fr; margin: 0 calc(var(--side) * -1); gap: 34px 0; }
+  .shots .shot:nth-child(n) { grid-column: span 1; margin-top: 0; }
+  .shots .shot:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .shots .shot:nth-child(3n) { margin-top: 44%; }
+  .shot strong { font-size: 19px; margin: 0 8% 0 var(--side); }
+  .shot:nth-child(3n) strong { margin-left: 11%; }
+  .shot:nth-child(3n + 1) strong { font-size: 26px; }
+  .shot em { display: none; }
+  .shot:nth-child(3n + 1) em { display: block; margin: 5px 48px 0 var(--side); }
+  .otaku-head blockquote { max-width: 86%; }
+  .about blockquote, .facts p, .tale .txt, .studio .info, .small { max-width: 88%; }
+  .facts { gap: 28px; margin-top: 8px; }
+  .tale { display: block; margin-top: 40px; }
+  .tale + .tale { margin-top: 64px; }
+  .tale .pic { margin: 0 calc(var(--side) * -1) 14px; }
+  .inks { gap: 40px 16px; margin-top: 34px; }
+  .inks .pic { height: 210px; }
+  .studio img { width: calc(100% + var(--side) * 2); max-width: none; margin: 0 calc(var(--side) * -1); }
+  .count { margin-top: 36px; }
+  .walk .btn:last-child { max-width: none; }
+  .v-box { grid-template-columns: 1fr; gap: 16px; width: 100vw; padding: 12px 20px; }
+  .v-box img { height: auto; width: 100%; max-height: 62vh; }
+  .v-box h3 { font-size: 28px; }
+  .v-box p { margin: 6px 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="demo"><span>Николь, это демо для вас</span><a href="admin.html">Ваш кабинет</a></div>
+<header class="top">
+  <a class="logo" href="#top">nirock</a>
+  <nav aria-label="Разделы"><a href="#works">Работы</a><a href="#anime">Аниме и игры</a><a href="#about">О Николь</a><a href="#cover">Перекрытия</a><a href="#inks">Эскизы</a><a href="#studio">Студия</a></nav>
+  <a class="go" href="#book">Записаться</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" data-line="96,61 97.6,76 95,90 62,99" data-line-wide="96,72 90,88 74,99">
+    <h1>Приручаю<br>драконов</h1>
+    <div class="beast" id="beast"><img src="img/ink/dragon.webp" width="900" height="1477" alt="Дракон тушью, рисунок с татуировки Николь" draggable="false"></div>
+    <div class="hint" id="hint" aria-hidden="true">Погладьте его</div>
+    <p class="who">Николь, тату-мастер в Алматы. Чёрная графика, кисточные линии, глубокие тени.</p>
+    <div class="acts"><a class="btn" href="#book">Записаться</a><a class="btn line" href="#works">Смотреть работы</a></div>
+  </section>
+
+  <section class="pad" id="works" data-line>
+    <h2>Работы</h2>
+    <div class="tabs" id="filters" role="group" aria-label="Фильтр работ"></div>
+    <ul class="shots" id="grid"></ul>
+    <div class="more" id="more"></div>
+  </section>
+
+  <section class="pad" id="anime" data-line>
+    <div class="otaku-head">
+      <h2>Аниме<br>и игры</h2>
+      <blockquote>«Думаю сделать ещё пару работ по аниме, хочется больше таких атмосферных историй на коже»</blockquote>
+    </div>
+    <ul class="shots duo" id="animeGrid"></ul>
+  </section>
+
+  <section class="pad" id="about" data-line>
+    <div class="about">
+      <h2>«Делаю татуировки, которые цепляют»</h2>
+      <blockquote>«Мне нравятся работы, над которыми можно долго сидеть, буквально ковыряться в каждой маленькой детали и собирать всё в одну красоту»</blockquote>
+      <div class="facts">
+        <div><h3>Основала студию «Не просто»</h3><a class="go2" href="#studio">Где это в Алматы</a></div>
+        <div><h3>Берёт учеников</h3><button type="button" class="go2" data-want="Обучение">Хочу учиться</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="cover" data-line>
+    <h2>Было одно,<br>стало другое</h2>
+    <article class="tale">
+      <div class="pic"><div class="swap" id="swap">
+        <img class="fade" src="img/cover-before.webp" width="760" height="950" loading="lazy" alt="Было: старая надпись у локтя, поверх маркером намечена сколопендра" draggable="false">
+        <div class="now"><img class="fade" src="img/cover-after.webp" width="760" height="950" loading="lazy" alt="Стало: готовая чёрная сколопендра от локтя до запястья" draggable="false"></div>
+        <span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        <b aria-hidden="true">Было</b><b aria-hidden="true">Стало</b>
+        <input type="range" min="4" max="96" value="50" aria-label="Сдвинуть шторку между «было» и «стало»">
+      </div></div>
+      <div class="txt"><q>«Перекрыли старую надпись и превратили её в полурукав»</q><p>Потяните шторку. Слева ещё видна надпись у локтя, а поверх неё разметка маркером.</p></div>
+    </article>
+    <article class="tale">
+      <div class="pic"><img class="fade" src="img/snake-cover-full.webp" width="760" height="950" loading="lazy" alt="Чёрная змея с лилиями обвивает всю руку от плеча до кисти"></div>
+      <div class="txt"><q>«В области запястья была сколопендра с паучьей лилией, а теперь её полностью скрывает черная змея»</q><p>Лилии добавили по желанию клиентки: нежность цветов рядом с мощной змеёй.</p></div>
+    </article>
+    <article class="tale">
+      <div class="pic"><img class="fade" src="img/tiger.webp" width="760" height="950" loading="lazy" alt="Цветной тигр с паучьими лилиями на предплечье"></div>
+      <div class="txt"><q>«Плюс удалось красиво перекрыть шрамы»</q><p>Индивидуальный проект: тигр, паучьи лилии и абстракция. Цвет Николь делает нечасто, но если идея цепляет, всегда за.</p><button type="button" class="btn" data-want="Перекрытие">Хочу перекрыть</button></div>
+    </article>
+  </section>
+
+  <section class="pad" id="inks" data-line>
+    <h2>Свободные эскизы можно забрать</h2>
+    <ul class="inks" id="inkList"></ul>
+    <p class="small">Для демо взяты рисунки с готовых работ. Свои эскизы Николь добавит в кабинете, и они сразу появятся здесь.</p>
+  </section>
+
+  <section class="pad" id="studio" data-line>
+    <div class="studio">
+      <img class="fade" src="img/studio.webp" width="760" height="950" loading="lazy" alt="Неоновая вывеска TATTOO и стерилизатор в студии">
+      <div class="info">
+        <h2>Студия<br>«Не просто»</h2>
+        <address>Алматы, Назарбаева 103,<br>8 этаж, кабинет 805</address>
+        <p>Работают по предварительной записи. Есть зона ожидания, кондиционер, вода, Wi-Fi и тапочки для гостей.</p>
+        <p class="links"><a href="https://2gis.kz/almaty/search/%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%20103" target="_blank" rel="noopener">Открыть в 2ГИС</a><a href="https://www.instagram.com/stneprosto/" target="_blank" rel="noopener">@stneprosto</a></p>
+        <div class="room" id="place"><h3>Есть место для мастера</h3><p>Доступ 24/7, кушетки, принтеры, сухожар и расходники. <span class="nb">50&nbsp;000&nbsp;₸</span> в месяц.</p><button type="button" class="btn line" data-want="Место в студии">Хочу место</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="book" data-line>
+    <div class="book">
+      <h2>Записаться</h2>
+      <form id="form" novalidate>
+        <p class="count" id="count"></p>
+        <div class="step" data-step="1">
+          <h3 tabindex="-1">Что и где</h3>
+          <fieldset><legend>Что делаем</legend><div class="chips" data-pick="what"></div></fieldset>
+          <div data-tattoo>
+            <fieldset><legend>Где будет тату</legend><div class="chips" data-pick="zone"></div><p class="err" id="zoneErr" role="alert"></p></fieldset>
+            <fieldset><legend>Какой размер</legend><div class="chips" data-pick="size"></div></fieldset>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <h3 tabindex="-1">Фото-пример и идея</h3>
+          <fieldset><span class="lab" id="photoLab"></span>
+            <div class="pics" id="pics"></div>
+            <label class="drop" id="drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 100-8 4 4 0 000 8z"/></svg><span id="dropText"></span><input type="file" id="file" accept="image/*" multiple aria-describedby="photoErr"></label>
+            <p class="err" id="photoErr" role="alert"></p>
+          </fieldset>
+          <fieldset><label class="lab" for="idea">Идея <small>пара слов, если есть</small></label><textarea class="field" id="idea" rows="3" maxlength="500" placeholder="Расскажите своими словами"></textarea></fieldset>
+        </div>
+        <div class="step" data-step="3">
+          <h3 tabindex="-1" id="lastTitle">День и имя</h3>
+          <fieldset data-tattoo><legend>Ближайшие свободные дни</legend><div class="days" id="days"></div><button type="button" class="go2" id="moreDays">Показать ещё дни</button><p class="err" id="dayErr" role="alert"></p></fieldset>
+          <fieldset><label class="lab" for="name">Как вас зовут</label><input class="field" id="name" maxlength="40" autocomplete="given-name" aria-describedby="nameErr"><p class="err" id="nameErr" role="alert"></p></fieldset>
+          <fieldset><label class="lab" for="contact">Куда вам ответить</label><input class="field" id="contact" maxlength="60" autocapitalize="none" placeholder="Ник в Instagram или телефон" aria-describedby="contactErr"><p class="err" id="contactErr" role="alert"></p></fieldset>
+        </div>
+        <div class="walk"><button type="button" class="btn line" id="back">Назад</button><button type="submit" class="btn" id="next"></button></div>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer ><span>Николь, тату в Алматы</span><a href="https://www.instagram.com/tattoo.nirock/" target="_blank" rel="noopener">@tattoo.nirock</a><a href="admin.html">Кабинет (демо)</a></footer>
+
+<dialog id="viewer" aria-label="Просмотр работы"><div class="v-box">
+  <img id="vImg" alt="">
+  <div><h3 id="vName"></h3><p id="vNote"></p>
+    <div class="v-nav"><button type="button" class="sq" data-v="prev" aria-label="Предыдущая"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="sq" data-v="next" aria-label="Следующая"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button type="button" class="sq" data-v="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <button type="button" class="btn" data-v="like">Хочу в таком духе</button></div>
+</div></dialog>
+
+<script>const DATA = {"ig":"tattoo.nirock","filters":[{"id":"dragon","name":"Драконы"},{"id":"snake","name":"Змеи и пауки"},{"id":"demon","name":"Демоны и герои"},{"id":"line","name":"Цветы и линии"},{"id":"anime","name":"Аниме и игры"}],"works":[{"img":"dragon-brush","group":"dragon","name":"Дракон кистью","note":"«Можно долго сидеть, буквально ковыряться в каждой маленькой детали»"},{"img":"snake-lilies","group":"snake","name":"Змея и красные лилии","note":"Фото на этапе заживления"},{"img":"skull","group":"demon","name":"Череп с рогами","note":"«Около 8 часов работы с перерывами»"},{"img":"dragon-shoulder","group":"dragon","name":"Дракон на плече","note":"Индивидуальный эскиз, 2 сеанса"},{"img":"rose","group":"line","name":"Роза и сердце","note":"«Роза, сердце и немного хаоса в линиях»"},{"img":"spider","group":"snake","name":"Паук","note":"Парная работа. На второй стороне пары скорпион"},{"img":"sakura","group":"line","name":"Сакура","note":"Первый сеанс рукава, от локтя до запястья"},{"img":"hannya","group":"demon","name":"Маска демона"},{"img":"snake-arm","group":"snake","name":"Змея на предплечье","note":"«Иногда красота это не идеальная форма»"},{"img":"dragon-tamed","group":"dragon","name":"Дракон с лилией","note":"«Приручаю драконов»"},{"img":"tiger","group":"demon","name":"Тигр и паучьи лилии","note":"«Плюс удалось красиво перекрыть шрамы»"},{"img":"smoke","group":"line","name":"Дым и бабочки","note":"«Что-то между дымом и линиями»"},{"img":"sun-knight","group":"demon","name":"Рыцарь-солнце","note":"«Солнечная часть большого индивидуального проекта»"},{"img":"snake-brush","group":"snake","name":"Змея кистью"},{"img":"chrysanthemum","group":"line","name":"Хризантема","note":"«Объёмная, живая, с движением». Второй сеанс рукава"},{"img":"geisha","group":"demon","name":"Гейша"},{"img":"dragon-lily","group":"dragon","name":"Дракон и паучьи лилии"},{"img":"katana","group":"demon","name":"Катана"},{"img":"snake-cover","group":"snake","name":"Чёрная змея","note":"Перекрытие старой татуировки"},{"img":"tiger-mask","group":"demon","name":"Тигр в огне"},{"img":"beetle","group":"demon","name":"Королева жуков"},{"img":"a-solo","group":"anime","name":"Solo Leveling","note":"«Жёсткий вайб, обожаю такие работы»"},{"img":"a-reze","group":"anime","name":"Резе, Chainsaw Man","note":"«История Резе короткая, но цепляет сильнее, чем кажется»"},{"img":"a-green","group":"anime","name":"Девушка с зелёными хвостами","note":"Модельная татуировка в цвете"},{"img":"a-berserk","group":"anime","name":"Меч из Berserk"},{"img":"a-fuin","group":"anime","name":"Печать, Naruto","note":"В подписи: Fūin Jutsu"},{"img":"a-onepiece","group":"anime","name":"Череп в соломенной шляпе","note":"«Символ, а не портрет»"}],"sketches":[{"id":"spider","name":"Паук","size":"бок, бедро"},{"id":"snake","name":"Змея","size":"бок, спина"},{"id":"rose","name":"Роза","size":"рёбра, бедро"},{"id":"dragon","name":"Дракон","size":"спина, бок"}],"what":["Новая работа","Свободный эскиз","Перекрытие","Продолжить рукав","Обучение","Место в студии"],"zones":["Предплечье","Плечо","Весь рукав","Спина","Рёбра, бок","Грудь","Нога","Шея","Другое"],"sizes":["до 10 см","10–20 см","20–35 см","ещё крупнее"],"samples":[{"name":"Аружан","what":"Продолжить рукав","zone":"Весь рукав","size":"ещё крупнее","idea":"Есть хризантема на плече, хочу довести до запястья","photos":["img/s/chrysanthemum.webp"],"status":"new","ago":0},{"name":"Ерлан","what":"Обучение","idea":"Рисую давно, машинку ни разу не держал. С чего начать?","status":"new","ago":1},{"name":"Дана","what":"Перекрытие","zone":"Предплечье","size":"10–20 см","idea":"Старая надпись, хочу спрятать под змею","status":"talk","ago":2},{"name":"Тимур","what":"Новая работа","zone":"Предплечье","size":"20–35 см","idea":"Дракон, как на боку в вашем посте","photos":["img/s/dragon-brush.webp"],"status":"booked","ago":9,"dateIn":1,"time":"14:00"},{"name":"Камила","what":"Новая работа","zone":"Рёбра, бок","size":"20–35 см","idea":"Ветка сакуры с чёрными тенями","photos":["img/s/sakura.webp"],"status":"booked","ago":12,"dateIn":5,"time":"12:00"},{"name":"Мадина","what":"Новая работа","zone":"Плечо","size":"10–20 см","idea":"Лотос","status":"done","ago":45,"dateIn":-31,"time":"13:00"}],"shoots":[{"name":"Змея на лопатке","stage":0},{"name":"Сакура, готовый рукав","stage":1},{"name":"Маска на икре","stage":2}],"masters":[{"name":"Мастер 1","rent":50000,"paid":true},{"name":"Мастер 2","rent":50000,"paid":false}],"guests":[{"name":"Гостевой мастер","fromIn":8,"toIn":12}],"memo":{"Фон":"Чёрная ткань","Свет":"Одна лампа сбоку, чуть выше тату","Расстояние":"Вытянутая рука, зум 2×","Ракурс":"Камера ровно напротив центра работы","Обработка":"Тёплый тон, чёрный сильнее, зерна чуть-чуть"}};</script>
+<script src="store.js"></script>
+<script src="hero.js"></script>
+<script src="line.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
